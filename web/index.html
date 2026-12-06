@@ -249,10 +249,40 @@
 .side-foot .nav-item,.side-foot .ai-card,.side-foot .me-btn,.side-foot .icon-btn.bell{
   width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;
   display:grid!important;place-items:center!important;flex:none!important;
+  border-radius:14px!important;background:transparent!important;border:0!important;color:var(--text)!important;
+  transition:background-color .15s ease,color .15s ease;
 }
-.side-foot .me{display:flex!important;align-items:center!important;gap:2px!important;height:44px!important;width:auto!important;margin:0!important;padding:0!important}
-.side-foot .ai-card .ai-ic{display:grid!important;place-items:center!important}
-.side-foot .me-btn img,.side-foot .me-btn .av,.side-foot .me-btn span.av{width:26px!important;height:26px!important;border-radius:50%!important}
+.side-foot .me{display:flex!important;align-items:center!important;gap:2px!important;height:44px!important;width:auto!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+/* Same glyph weight/size/color as the main dock icons */
+.side-foot .nav-item svg,.side-foot .ai-card svg,.side-foot .me-btn svg,.side-foot .icon-btn.bell svg{
+  width:20px!important;height:20px!important;color:var(--dim)!important;
+}
+.side-foot .ai-card .ai-ic{
+  display:contents!important;width:auto!important;height:auto!important;padding:0!important;
+  background:transparent!important;border-radius:0!important;color:inherit!important;
+}
+.side-foot .nav-item:hover,.side-foot .ai-card:hover,.side-foot .me-btn:hover,.side-foot .icon-btn.bell:hover{
+  background:rgba(229,230,221,.1)!important;color:var(--text)!important;
+}
+.side-foot .nav-item:hover svg,.side-foot .ai-card:hover svg,.side-foot .me-btn:hover svg,.side-foot .icon-btn.bell:hover svg{
+  color:var(--text)!important;
+}
+.side-foot .nav-item.on,.side-foot .ai-card.on{
+  background:rgba(229,230,221,.92)!important;color:var(--brand-ink)!important;
+}
+.side-foot .nav-item.on svg,.side-foot .ai-card.on svg{color:var(--brand-ink)!important}
+.side-foot .icon-btn.bell{position:relative!important}
+.side-foot .icon-btn.bell .label{
+  position:absolute!important;left:50%!important;bottom:calc(100% + 10px)!important;
+  transform:translateX(-50%) translateY(4px)!important;
+  display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  white-space:nowrap!important;padding:5px 10px!important;border-radius:8px!important;
+  background:rgba(12,12,16,.92)!important;border:1px solid rgba(229,230,221,.16)!important;
+  color:#E5E6DD!important;font-size:12px!important;font-weight:600!important;
+  letter-spacing:0!important;text-transform:none!important;
+  transition:opacity .15s ease,transform .15s ease,visibility .15s ease;z-index:70!important;
+}
+.side-foot .icon-btn.bell:hover .label{opacity:1!important;visibility:visible!important;transform:translateX(-50%) translateY(0)!important}
 .empty>img[src*="favicon"]{width:48px!important;height:48px!important;border-radius:14px!important;object-fit:contain!important;background:rgba(229,230,221,.06)!important;padding:8px!important;box-sizing:border-box!important}
 .composer-bar .btn.primary,#goBtn,.btn.primary{
   border-radius:999px!important;background:var(--brand)!important;color:var(--brand-ink)!important;
@@ -423,7 +453,7 @@ const I = {
  "menu": "<path d=\"M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z\"/>",
  "sidebar": "<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z\"/>",
  "plusc": "<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm48-88a8,8,0,0,1-8,8H136v32a8,8,0,0,1-16,0V136H88a8,8,0,0,1,0-16h32V88a8,8,0,0,1,16,0v32h32A8,8,0,0,1,176,128Z\"/>",
- "user": "<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z\"/>",
+ "user": "<path d=\"M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z\"/>",
  "bolt": "<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>",
  "bell": "<path d=\"M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z\"/>",
  "plug": "<path d=\"M237.66,18.34a8,8,0,0,0-11.32,0l-52.4,52.41-5.37-5.38a32.05,32.05,0,0,0-45.26,0L100,88.69l-6.34-6.35A8,8,0,0,0,82.34,93.66L88.69,100,65.37,123.31a32,32,0,0,0,0,45.26l5.38,5.37-52.41,52.4a8,8,0,0,0,11.32,11.32l52.4-52.41,5.37,5.38a32,32,0,0,0,45.26,0L156,167.31l6.34,6.35a8,8,0,0,0,11.32-11.32L167.31,156l23.32-23.31a32,32,0,0,0,0-45.26l-5.38-5.37,52.41-52.4A8,8,0,0,0,237.66,18.34Zm-116.29,161a16,16,0,0,1-22.62,0L76.69,157.25a16,16,0,0,1,0-22.62L100,111.31,144.69,156Zm57.94-57.94L156,144.69,111.31,100l23.32-23.31a16,16,0,0,1,22.62,0l22.06,22A16,16,0,0,1,179.31,121.37ZM88.57,35A8,8,0,0,1,103.43,29l8,20A8,8,0,0,1,96.57,55ZM24.57,93A8,8,0,0,1,35,88.57l20,8A8,8,0,0,1,49,111.43l-20-8A8,8,0,0,1,24.57,93ZM231.43,163a8,8,0,0,1-10.4,4.46l-20-8A8,8,0,1,1,207,144.57l20,8A8,8,0,0,1,231.43,163Zm-64,58.06A8,8,0,0,1,152.57,227l-8-20A8,8,0,0,1,159.43,201Z\"/>",
@@ -505,8 +535,8 @@ function startTour() {
      chips: [["link", "Paste a link"], ["scissors", "Get clips", 1], ["radio", "Live streams"]]},
     {t: "Start with any video", x: "Paste a YouTube, Twitch or Kick link, or upload a file. SAWPD finds the best moments and makes each one a captioned short.",
      sel: "#addform", dock: "bottom", chips: [["link", "Paste a link"], ["up", "Upload"], ["scissors", "Clip", 1]]},
-    {t: "Creators", x: "See who is live right now and the biggest names. Press Start live cut, or save a creator and SAWPD clips them every time they go live.",
-     sel: '#nav [data-v="discover"]', dock: "bottom", chips: [["radio", "Live now", 1], ["plus", "Save"], ["bolt", "Auto-clip"]]},
+    {t: "Creators", x: "Add your favourite creators with a YouTube, Twitch or Kick channel link. SAWPD can record them whenever they go live.",
+     sel: '#nav [data-v="discover"]', dock: "bottom", chips: [["plus", "Add by link", 1], ["radio", "Auto-record"], ["scissors", "Clips"]]},
     {t: "Deals", x: "Cutting for a paid deal? Add its logo, hashtags and rules once, and every new cut follows them.",
      sel: '#nav [data-v="campaigns"]', dock: "bottom", chips: [["coins", "Deals", 1], ["sliders", "Rules"], ["check", "Every cut"]]},
     {t: "Analytics", x: "See clips, posts, views and AI use. Charts and tables for how your cutting is going live here.",
@@ -938,18 +968,18 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
     (S.status.user?.role === "admin" && S.status.accounts !== false ? `<a class="nav-item" href="/admin" title="Admin" aria-label="Admin" style="text-decoration:none">${ic("shield")}<span class="label" aria-hidden="true">Admin</span></a>` : ""));
   const st = S.status;
   const k = S.status.ai;
-  put($("#foot"), (st.user ? nav("styles", ic("sliders"), "Looks") + nav("settings", ic("cog"), "Setup") : "") + (k ? `<button class="ai-card ${S.view === "usage" ? "on" : ""}" data-act="go" data-v="usage" title="${k.ready ? `AI: ${esc(k.provider || "ready")}, ${k.today_calls || 0} calls today` : "The AI is not set up"}" aria-label="AI usage">
+  put($("#foot"), (st.user ? nav("styles", navIc("sliders", "styles"), "Looks") + nav("settings", navIc("cog", "settings"), "Setup") : "") + (k ? `<button class="ai-card ${S.view === "usage" ? "on" : ""}" data-act="go" data-v="usage" title="${k.ready ? `AI: ${esc(k.provider || "ready")}, ${k.today_calls || 0} calls today` : "The AI is not set up"}" aria-label="AI usage">
       <span class="ai-ic">${ic("bolt")}</span><span class="label" aria-hidden="true">AI usage</span><span class="ai-tx"><small>AI</small><b>${k.ready ? esc(k.provider || "Ready") : "Not set up"}</b></span>${k.ready ? `<span class="ai-n">${(k.today_calls || 0).toLocaleString()} today</span>` : ""}</button>` : "") +
-    (S.status.user ? `<div class="me"><button class="me-btn" data-act="acctmenu" aria-haspopup="menu" aria-expanded="false" title="Account" aria-label="Account">${meAvatar(S.status.user)}<span class="label" aria-hidden="true">Account</span>
+    (S.status.user ? `<div class="me"><button class="me-btn" data-act="acctmenu" aria-haspopup="menu" aria-expanded="false" title="Account" aria-label="Account">${ic("user")}<span class="label" aria-hidden="true">Account</span>
       <span class="who">${S.status.accounts === false ? `<b>More</b><span>AI, tour, updates</span>` : `<b>${esc(S.status.user.name)}</b><span>${esc(S.status.user.email)}</span>`}</span></button>
-      <button class="icon-btn bell" data-act="bell" title="Alerts" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
+      <button class="icon-btn bell" data-act="bell" title="Alerts" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}<span class="label" aria-hidden="true">Alerts</span>${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
   const c = creator();
   const recording = S.creators.filter(x => x.live_job).length;
   let title = {overview:"Stage", library:"Library", settings:"Setup", styles:"Looks", usage:"AI", analytics:"Analytics", discover:"Creators", campaigns:"Deals", schedule:"Calendar", updates:"What's new"}[S.view] || "", sub = "", act = "";
   if (S.view === "usage") sub = "Your AI service and key.";
   if (S.view === "analytics") sub = "Clips, posts, views and AI use in one place.";
   if (S.view === "campaigns") sub = "Paid deals that brand your cuts.";
-  if (S.view === "discover") sub = "People you cut from, live or VOD.";
+  if (S.view === "discover") sub = "Add your favourites by channel link.";
   if (S.view === "schedule") sub = "When cuts leave the queue.";
   if (S.view === "overview") sub = `${greeting()}. ${S.creators.length} creator${S.creators.length === 1 ? "" : "s"}${recording ? `, ${recording} live now` : ""}.`;
   if (S.view === "library") sub = "Everything you have cut.";
@@ -957,11 +987,6 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   if (S.view === "styles") sub = "Caption looks and burn-in.";
   if (S.view === "analytics") act = `<button class="btn" data-act="go" data-v="usage">${ic("bolt")}AI key</button>`;
   let pic = "", subHtml = null, tabs = "";
-  if (S.view === "discover") {
-    const on = S.dzv === "mine" ? "mine" : "find", n = S.creators.length;
-    tabs = [["find", "Find creators", "search", 0], ["mine", "My creators", "user", n]].map(([k, l, i, x]) =>
-      `<button class="tabbtn ${on === k ? "on" : ""}" data-act="go" data-v="discover" data-t="${k}" role="tab" aria-selected="${on === k}">${ic(i)}${l}${x ? `<span class="n">${x}</span>` : ""}</button>`).join("");
-  }
   if (S.view === "campaigns") {
     const on = S.cpv === "find" || !S.cpv ? "find" : "mine", n = S.mc.list.length;
     tabs = [["find", "Find deals", "search", 0], ["mine", "My deals", "money", n]].map(([k, l, i, x]) =>
@@ -1007,7 +1032,8 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
    Who is live plays in one big player (muted) with a moving list of the others beside it; pick one to watch it.
    Twitch only plays a player that is at least 400x300, fully on screen and not covered, shrunk or faded, so the
    player is always full size and nothing sits on top of it. */
-S.dz = {group: "all", kind: "gaming", lang: (() => { try { return localStorage.getItem("dz_lang") || "en"; } catch { return "en"; } })(), fam: null, live: null, res: null, q: "", playing: null, index: new Map()};
+S.dz = {group: "all", kind: "gaming", lang: (() => { try { return localStorage.getItem("dz_lang") || "hi"; } catch { return "hi"; } })(), fam: null, live: null, youtube: null, kick: null, twitch: null, res: null, q: "", playing: null, index: new Map()};
+const DZ_PLATS = [["youtube", "YouTube"], ["kick", "Kick"], ["twitch", "Twitch"]];
 const dzKey = u => String(u || "").replace(/\/+$/, "").toLowerCase();
 function dzMine(r) {
   const want = new Set(Object.values(r?.channels || {}).map(dzKey));
@@ -1050,14 +1076,17 @@ function dzFamCard(r) {
       ${dzBtn(r)}</div></article>`;
 }
 const dzCard = r => r.live ? dzLiveCard(r) : dzFamCard(r);
-const dzStreamRow = r => ({...r, live: {platform: "twitch", viewers: r.viewers, game: r.game, title: r.title, thumb: r.thumb}});
-// who is live: famous streamers first, then the biggest streams on Twitch this minute (nobody twice)
-function dzTrending() {
-  const fam = Array.isArray(S.dz.fam) ? S.dz.fam.filter(r => r.live) : [];
-  const seen = new Set(fam.flatMap(r => Object.values(r.channels).map(dzKey)));
-  const top = Array.isArray(S.dz.live) ? S.dz.live.map(dzStreamRow).filter(r => !Object.values(r.channels).some(u => seen.has(dzKey(u)))) : [];
+const dzStreamRow = r => r.live ? r : ({...r, live: {platform: r.platform || "twitch", viewers: r.viewers, game: r.game, title: r.title, thumb: r.thumb, embed: r.embed, gated: r.gated}});
+// who is live on one platform: famous first, then that platform's top list (nobody twice)
+function dzPlatformLive(plat) {
+  const fam = Array.isArray(S.dz.fam) ? S.dz.fam.filter(r => r.live && r.live.platform === plat) : [];
+  const seen = new Set(fam.flatMap(r => Object.values(r.channels || {}).map(dzKey)));
+  const top = Array.isArray(S.dz[plat]) ? S.dz[plat].map(dzStreamRow).filter(r => !Object.values(r.channels || {}).some(u => seen.has(dzKey(u)))) : [];
   return [...fam, ...top];
 }
+const dzTrending = () => DZ_PLATS.flatMap(([p]) => dzPlatformLive(p));
+const dzLiveReady = () => DZ_PLATS.some(([p]) => Array.isArray(S.dz[p])) || Array.isArray(S.dz.fam);
+function dzClearLive() { S.dz.youtube = S.dz.kick = S.dz.twitch = S.dz.live = null; }
 const dzOffline = () => Array.isArray(S.dz.fam) ? S.dz.fam.filter(r => !r.live) : [];
 function dzSuggest() {
   // the five biggest streamers not added yet, live ones first: the name opens their stream in a popup, + adds them
@@ -1288,17 +1317,18 @@ function dzFill(root, list) {
 }
 function dzPlay(k) {
   S.dz.playing = k;
-  if (S.view === "overview") drawHomeLive(); else drawDiscover();
-  const fp = $(S.view === "overview" ? "#fp_home" : "#fp_page");
-  if (fp && fp.getBoundingClientRect().top < 0 || fp?.getBoundingClientRect().top > innerHeight * .6) fp.scrollIntoView({behavior: "smooth", block: "start"});
+  drawHomeLive();
+  const fp = [...document.querySelectorAll(".fp")].find(el => el.querySelector(".fp-player")?.dataset.k === k);
+  if (fp && (fp.getBoundingClientRect().top < 0 || fp.getBoundingClientRect().top > innerHeight * .6)) fp.scrollIntoView({behavior: "smooth", block: "start"});
 }
 
 function myStreamers() {
   const cs = [...S.creators].sort((a, b) => (!!b.live_job - !!a.live_job) || (liveOn(b).length - liveOn(a).length) || a.name.localeCompare(b.name));
-  if (!cs.length) return `<div class="empty"><img src="/brand/favicon.svg?v=2" alt=""><b>No creators yet</b>Find one and SAWPD clips them every time they go live.
-    <button class="btn primary" style="margin-top:12px" data-act="go" data-v="discover" data-t="find">${ic("search")}Find creators</button></div>`;
+  const tip = `<div class="note" style="margin:0 0 16px">${ic("plus")}<span>Add your favourite creators with their YouTube, Twitch or Kick channel link. SAWPD can record them whenever they go live.</span></div>`;
+  if (!cs.length) return `${tip}<div class="empty"><img src="/brand/favicon.svg?v=2" alt=""><b>No creators yet</b>Paste a channel link to add one. Each creator gets their own workspace, settings and clips.
+    <button class="btn primary" style="margin-top:12px" data-act="newcreator">${ic("plus")}Add creator</button></div>`;
   const n = cs.length;
-  return `<div class="mc-top"><b>${n} creator${n === 1 ? "" : "s"}</b><button class="btn sm" data-act="newcreator">${ic("plus")}Add by link</button></div>
+  return `${tip}<div class="mc-top"><b>${n} creator${n === 1 ? "" : "s"}</b><button class="btn sm" data-act="newcreator">${ic("plus")}Add by link</button></div>
     <div class="card mc-card"><div class="scroll"><table class="mc-table ms-table">
       <tr><th>Creator</th><th>Now</th><th>Auto-record</th><th>Campaign</th><th class="num">Videos</th><th class="num">Clips</th><th></th></tr>
       ${cs.map(c => { const js = S.jobs.filter(j => j.creator === c.id), clips = js.reduce((t, j) => t + j.clips.filter(x => x.status === "done").length, 0);
@@ -1312,87 +1342,8 @@ function myStreamers() {
           <td data-l="Videos" class="num">${js.length}</td><td data-l="Clips" class="num">${clips}</td>
           <td class="mc-go">${ic("arrowr")}</td></tr>`; }).join("")}</table></div></div>`;
 }
-function discoverPage() {
-  return `<div class="dz-bar"><label class="dz-search">${ic("search")}<input id="dz_q" type="search" autocomplete="off" placeholder="Search any creator: Kai Cenat, IShowSpeed, Marlon…" aria-label="Search creators"></label>
-      <div class="dz-tools"><span class="dz-tools" id="dz_kinds"></span><select id="dz_lang" aria-label="Language"></select></div></div>
-    <section class="dz-sec" id="dz_ressec" hidden><div class="dz-head"><h3 id="dz_resh">Results</h3></div><div id="dz_res"></div></section>
-    <section class="dz-sec"><div class="dz-head"><div><h3><span class="live-dot"></span>Live right now</h3><p>Pick one to watch.</p></div></div>
-      ${dzStage("fp_page")}<div id="dz_livesk"></div></section>
-    <section class="dz-sec"><div class="dz-head"><div><h3>All live</h3></div></div><div id="dz_live"></div></section>
-    <section class="dz-sec"><div class="dz-head"><div><h3>Creators to watch</h3><p>Save one and it's clipped when they go live.</p></div><div class="dz-tools" id="dz_groups"></div></div><div id="dz_fam"></div></section>`;
-}
-function discoverWire() {
-  const q = $("#dz_q"); let timer = 0, seq = 0;
-  q.value = S.dz.q;
-  q.addEventListener("input", () => {
-    clearTimeout(timer); const v = q.value.trim(), me = ++seq; S.dz.q = q.value;
-    if (v.replace(/[^a-z0-9]/gi, "").length < 2) { S.dz.res = null; return drawDiscover(); }
-    S.dz.res = "busy"; drawDiscover();
-    timer = setTimeout(async () => {
-      try { const r = await api("/api/discover/search?q=" + encodeURIComponent(v)); if (me === seq) { S.dz.res = r.results; drawDiscover(); } }
-      catch (e) { if (me === seq) { S.dz.res = {err: e.message}; drawDiscover(); } }
-    }, 350);
-  });
-  $("#dz_lang").addEventListener("change", e => { S.dz.lang = e.target.value; try { localStorage.setItem("dz_lang", S.dz.lang); } catch {} S.dz.live = null; drawDiscover(); loadDiscover(true); });
-}
-async function loadFamous() {
-  try { const r = await api("/api/discover/famous"); S.dz.fam = r.streamers; S.dz.groups = r.groups; S.dz.max = r.max_live; S.dz.famAt = Date.now(); }
-  catch (e) { S.dz.fam = S.dz.fam || {err: e.message}; }
-}
-async function loadLive() {
-  try { const r = await api(`/api/discover/live?lang=${encodeURIComponent(S.dz.lang)}&kind=${S.dz.kind}`); S.dz.live = r.streams; S.dz.langs = r.langs; S.dz.liveAt = Date.now(); }
-  catch (e) { S.dz.live = S.dz.live || {err: e.message}; }
-}
-async function loadDiscover(liveOnly) {
-  clearTimeout(window._dzT);
-  await Promise.all(liveOnly ? [loadLive()] : [loadLive(), loadFamous()]);
-  drawShell();
-  if (S.view !== "discover") return;
-  drawDiscover();
-  window._dzT = setTimeout(() => { if (S.view === "discover" && !document.hidden) loadDiscover(); }, 120000);   // live state changes; look again every 2 minutes
-}
-async function loadHomeLive() {
-  const old = t => Date.now() - (t || 0) > 120000;
-  await Promise.all([(!Array.isArray(S.dz.fam) || old(S.dz.famAt)) && loadFamous(), (!Array.isArray(S.dz.live) || old(S.dz.liveAt)) && loadLive()].filter(Boolean));
-  drawShell(); drawHomeLive();
-}
 function drawHomeLive() {
-  const box = $("#homeLive"); if (!box) return;
-  if (!box.querySelector("#fp_home")) box.innerHTML = `<section class="hl"><div class="dz-head"><div><h3><span class="live-dot"></span>Live right now</h3></div>
-      <button class="btn sm" data-act="go" data-v="discover">All live ${ic("arrowr")}</button></div>${dzStage("fp_home")}<div class="hl-sk"></div></section>
-    <section class="hl"><div class="dz-head"><div><h3>Creators to watch</h3><p>Save one and it's clipped when they go live.</p></div>
-      <button class="btn sm" data-act="go" data-v="discover">${ic("search")}Find a creator</button></div><div class="hl-fam"></div></section>`;
-  const ready = Array.isArray(S.dz.fam) || Array.isArray(S.dz.live), live = ready ? dzTrending() : [];
-  put(box.querySelector(".hl-sk"), !ready ? `<div class="dz-sk fp-sk"></div>` : live.length ? "" : `<div class="dz-empty">Nobody big is live right now. Save a creator below and SAWPD clips them the moment they go live.</div>`);
-  dzFill($("#fp_home"), live);
-  put(box.querySelector(".hl-fam"), !ready ? dzSk(5, "fc-grid") : `<div class="fc-grid">${dzOffline().slice(0, 10).map(dzFamCard).join("")}</div>`);
-}
-function drawDiscover() {
-  if (!$("#dz_fam")) return;
-  const res = S.dz.res;
-  $("#dz_ressec").hidden = !res;
-  put($("#dz_resh"), `Results for “${esc(S.dz.q.trim())}”`);
-  const resLive = Array.isArray(res) ? res.filter(r => r.live) : [], resOff = Array.isArray(res) ? res.filter(r => !r.live) : [];
-  put($("#dz_res"), !res ? "" : res === "busy" ? `<div class="dz-msg">Searching…</div>` : res.err ? `<div class="dz-msg">${esc(res.err)}</div>`
-    : !res.length ? `<div class="dz-msg">No creator found with that name. Try their channel name as it is on Twitch or Kick.</div>`
-    : (resLive.length ? `<div class="lc-grid">${resLive.map(dzLiveCard).join("")}</div>` : "") + (resOff.length ? `<div class="fc-grid"${resLive.length ? ` style="margin-top:14px"` : ""}>${resOff.map(dzFamCard).join("")}</div>` : ""));
-  put($("#dz_kinds"), [["gaming", "Gaming"], ["all", "Everything"]].map(([k, l]) => `<button class="chip${S.dz.kind === k ? " on" : ""}" data-act="dzkind" data-g="${k}">${l}</button>`).join(""));
-  const langs = S.dz.langs || {en: "English", any: "Any language"};
-  put($("#dz_lang"), Object.entries(langs).map(([k, l]) => `<option value="${k}"${S.dz.lang === k ? " selected" : ""}>${esc(l)}</option>`).join(""));
-  const lv = S.dz.live, trend = dzTrending();
-  put($("#dz_livesk"), !lv && !trend.length ? `<div class="dz-sk fp-sk"></div>` : lv?.err && !trend.length ? `<div class="dz-empty">${esc(lv.err)}</div>`
-    : !trend.length ? `<div class="dz-empty">Nobody is live in this language right now.</div>` : "");
-  dzFill($("#fp_page"), trend);
-  put($("#dz_live"), !trend.length ? (lv ? "" : dzSk(6, "lc-grid")) : `<div class="lc-grid">${trend.map(dzLiveCard).join("")}</div>`);
-  const groups = [["all", "All"], ...Object.entries(S.dz.groups || {})];
-  put($("#dz_groups"), groups.map(([k, l]) => `<button class="chip${S.dz.group === k ? " on" : ""}" data-act="dzgroup" data-g="${k}">${esc(l)}</button>`).join(""));
-  const fam = S.dz.fam;
-  if (!fam) put($("#dz_fam"), dzSk(8, "fc-grid"));
-  else if (fam.err) put($("#dz_fam"), `<div class="dz-empty">${esc(fam.err)}</div>`);
-  else {
-    const rows = dzOffline().filter(r => S.dz.group === "all" || r.group === S.dz.group);
-    put($("#dz_fam"), rows.length ? `<div class="fc-grid">${rows.map(dzFamCard).join("")}</div>` : `<div class="dz-empty">Everyone in this group is live right now. They're in Live right now above.</div>`);
-  }
+  const box = $("#homeLive"); if (box) put(box, "");
 }
 async function dzFollow(b, k) {    // Trending and Live now: the same as the suggestions' +: add, then one question
   return dzAdd(b, k);
@@ -1646,7 +1597,7 @@ function pathFor(v, tab) {
   if (v === "settings") return "/app/settings" + (tab ? "/" + tab : "");
   if (v === "campaigns") return "/app/campaigns" + (tab && tab !== "find" ? "/" + encodeURIComponent(tab) : "");
   if (v === "styles") return "/app/styles" + (tab ? "/" + encodeURIComponent(tab) : "");
-  if (v === "discover") return "/app/live" + (tab === "mine" ? "/mine" : "");
+  if (v === "discover") return "/app/live";
   return "/app" + (ROUTES[v] ? "/" + ROUTES[v] : "");
 }
 function fromPath(path) {
@@ -1658,7 +1609,7 @@ function fromPath(path) {
   if (/^\/app\/(settings\/ai|usage)\/?$/.test(path)) return ["usage"];      // where the key and AI usage used to be
   const st = path.match(/^\/app\/settings(?:\/(profile|security|apps|speech|storage|updates|app))?\/?$/);
   if (st) return ["settings", st[1] || null];
-  if (/^\/app\/live\/mine\/?$/.test(path)) return ["discover", "mine"];
+  if (/^\/app\/live(?:\/mine)?\/?$/.test(path)) return ["discover", "mine"];
   const cpm = path.match(/^\/app\/campaigns\/([\w-]{1,40})\/?$/);
   if (cpm) return ["campaigns", cpm[1]];
   const k = Object.keys(ROUTES).find(x => ROUTES[x] && path.replace(/\/$/, "") === "/app/" + ROUTES[x]);
@@ -1679,29 +1630,32 @@ function go(v, tab, fromHistory) {
   if (v === "styles") S.styv = tab || ""; else S.tplEdit = null;
   if (v === "styles" && !tab) S.tplEdit = null;
   if (v === "campaigns") S.cpv = tab && tab !== "clips" ? tab : S.cpv && !fromHistory ? S.cpv : "find";
-  if (v === "discover") S.dzv = tab === "mine" ? "mine" : "find";
+  if (v === "discover") S.dzv = "mine";
   if (!fromHistory) remember(v, v.startsWith("c:") ? S.ctab : v === "settings" ? S.stab : v === "campaigns" ? S.cpv : v === "discover" ? S.dzv : v === "styles" ? S.styv : null);
   localStorage.setItem("view", v);
   $("#app").classList.remove("open");
-  $("#app").classList.toggle("view-overview", v === "overview");
+  $("#app").classList.toggle("view-overview", v === "overview" || v === "library");
   const view = $("#view");
   if (window._gaStop) { window._gaStop(); window._gaStop = null; }
+  const heroAdd = v === "overview" || v === "library";
   $("#heroSlot").innerHTML = v === "overview" ? `<section class="hero"><div class="ga-bg" id="appAscii" aria-hidden="true"></div>${updCard()}<h2>Drop a link. Walk away with cuts.</h2>
-      <p>Paste a stream or upload files — captioned verticals come back ready to post.</p><div id="add"></div></section>` : "";
-  if (v === "overview") { view.innerHTML = `<div id="homeRise"></div><div id="homeLive"></div><div id="homeCamps"></div><div id="ov"></div>`; loadRising(); drawHomeLive(); loadHomeLive(); drawHomeCamps(); if (!S.cp.rows || Date.now() - (S.cp.at || 0) > 600000) loadCampaigns(); }
+      <p>Paste a stream or upload files — captioned verticals come back ready to post.</p><div id="add"></div></section>`
+    : v === "library" ? `<section class="hero"><div class="ga-bg" id="appAscii" aria-hidden="true"></div><h2>Every cut in one place.</h2>
+      <p>Paste another link to make more, or open a cut below to trim, caption and download.</p><div id="add"></div></section>`
+    : "";
+  if (v === "overview") { view.innerHTML = `<div id="homeRise"></div><div id="homeCamps"></div><div id="ov"></div>`; loadRising(); drawHomeCamps(); if (!S.cp.rows || Date.now() - (S.cp.at || 0) > 600000) loadCampaigns(); }
   else if (v === "analytics") { view.innerHTML = `<div id="ov"></div><div id="usage"></div>`; loadOverview(); loadUsage(); }
-  else if (v === "library") view.innerHTML = `<div id="add"></div><div id="jobs"></div>`;
+  else if (v === "library") view.innerHTML = `<div id="jobs"></div>`;
   else if (v === "settings") view.innerHTML = `<div id="sform"></div>`;
   else if (v === "usage") { view.innerHTML = `<div id="aikey"></div><div id="usage"></div>`; drawAiKey(); loadUsage(); }
   else if (v === "styles") view.innerHTML = `<div class="sty-page" id="setbody"><div class="set-load">Loading…</div></div>`;
-  else if (v === "discover" && S.dzv === "mine") view.innerHTML = myStreamers();
-  else if (v === "discover") { view.innerHTML = discoverPage(); discoverWire(); loadDiscover(); }
+  else if (v === "discover") view.innerHTML = myStreamers();
   else if (v === "campaigns") { view.innerHTML = campaignsPage(); campaignsWire(); loadCampaigns(); loadMyCamps().then(drawCampView); }
   else if (v === "updates") view.innerHTML = updatesPage();
   else if (v === "schedule") { view.innerHTML = `<div id="sched"></div>`; schMarkSeen(); loadSchedule(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
-  if ($("#add")) drawAdd(v === "overview" ? "hero" : "compact");
-  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#7C5CFF", "#46E0FF", "#FF6AD5", "#B6FF4A", "#000000"], shape: "horizon", lightMode: false, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} }
+  if ($("#add")) drawAdd(heroAdd ? "hero" : "compact");
+  if (heroAdd && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#7C5CFF", "#46E0FF", "#FF6AD5", "#B6FF4A", "#000000"], shape: "horizon", lightMode: false, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} }
   if (v === "settings") drawSettings();
   if (v === "styles") loadTpls().then(tplRoute);
   if (v.startsWith("c:")) setTab(S.ctab);
@@ -4323,8 +4277,7 @@ $("#clipdlg").addEventListener("click", e => { if (e.target === e.currentTarget)
 function render() {
   drawShell(); drawJobs(); drawStream(); drawSelBar();
   if (S.view === "overview") drawOverview();
-  if (S.view === "discover") drawDiscover();
-  if (S.view === "overview") drawHomeLive();
+  if (S.view === "discover") { const v = $("#view"); if (v) v.innerHTML = myStreamers(); }
   if ($("#clog")) drawLog();
   if (D.jid) drawClipDlg(false);
 }
@@ -4738,8 +4691,6 @@ document.addEventListener("click", async e => {
       return tick();
     }
     if (a === "dzplay") return dzPlay(d.k);
-    if (a === "dzgroup") { S.dz.group = d.g; return drawDiscover(); }
-    if (a === "dzkind") { S.dz.kind = d.g; S.dz.live = null; drawDiscover(); return loadDiscover(true); }
     if (a === "golive") {
       if (!creator().channel) { setTab("setup"); return toast("Connect one of their channels first, then press Start recording.", "bad"); }
       b.disabled = true; const was = b.innerHTML; b.innerHTML = `<span class="rdot"></span>Starting…`;
@@ -5012,11 +4963,9 @@ $("#main").addEventListener("scroll", () => $(".topbar").classList.toggle("stuck
   setTimeout(() => whatsNewOnce(false, firstTour), 700);
   checkNew(true);
   if (!S.cp.rows) loadCampaigns();          // for the count beside Campaigns in the sidebar
-  Promise.all([loadMyCamps(), loadTpls()]).then(() => { drawShell(); drawCampBar(); if (S.view === "campaigns") drawCampView(); if (creator() && S.ctab === "campaign") drawCreatorForm(); if ($("#add")) drawAdd(S.view === "overview" ? "hero" : "compact"); });
+  Promise.all([loadMyCamps(), loadTpls()]).then(() => { drawShell(); drawCampBar(); if (S.view === "campaigns") drawCampView(); if (creator() && S.ctab === "campaign") drawCreatorForm(); if ($("#add")) drawAdd(S.view === "overview" || S.view === "library" ? "hero" : "compact"); });
   setInterval(async () => { try { S.status = await api("/api/status"); drawShell(); if (S.view === "overview" || S.view === "analytics") drawOverview(); if (S.view === "analytics" && S.usage) drawUsage(); checkNew(); checkRelease(); } catch {} }, 15000);
   setInterval(() => { if (S.view === "schedule" && !document.hidden && !$("#formdlg").open && !$("#schdlg").open) loadSchedule(); }, 30000);   // posts going out, views coming in
-  if (S.view !== "overview" && S.view !== "discover") Promise.all([loadFamous(), loadLive()]).then(drawShell);
-  setInterval(() => { if (!document.hidden && S.view !== "overview" && S.view !== "discover") Promise.all([loadFamous(), loadLive()]).then(drawShell); }, 180000);
 })();
 </script>
 <script type="module" src="/islands/app.js"></script>
