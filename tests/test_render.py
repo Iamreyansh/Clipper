@@ -10,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, ".")
 
 with tempfile.TemporaryDirectory(prefix="pc-render-") as data:
-    os.environ.update(PEAKCUT_DATA=data, DATABASE_URL="")
+    os.environ.update(SAWPD_DATA=data, DATABASE_URL="")
 
     from studio import config, render
 

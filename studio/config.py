@@ -52,9 +52,9 @@ def _read_secret(var: str, file_var: str, pattern: str) -> str:
 
 
 # ---------------------------------------------------------------- where things live
-# Everything PeakCut keeps is in one folder. Which one: PEAKCUT_DATA in .env if it is set; otherwise the folder the
-# owner chose in Settings, Storage (kept in storage.json); otherwise "data" inside PeakCut's own folder.
-STORAGE_FILE = Path(env("PEAKCUT_STORAGE_FILE") or ROOT / "storage.json")
+# Everything SAWPD keeps is in one folder. Which one: SAWPD_DATA in .env if it is set; otherwise the folder the
+# owner chose in Settings, Storage (kept in storage.json); otherwise "data" inside SAWPD's own folder.
+STORAGE_FILE = Path(env("SAWPD_STORAGE_FILE") or ROOT / "storage.json")
 
 
 def _move_folder(old: Path, new: Path) -> bool:
@@ -65,7 +65,7 @@ def _move_folder(old: Path, new: Path) -> bool:
         return True
     items = list(old.iterdir())
     if items:
-        print(f"\n  Moving PeakCut's folder to {new} ({len(items)} things). This is done once and can take a while...", flush=True)
+        print(f"\n  Moving SAWPD's folder to {new} ({len(items)} things). This is done once and can take a while...", flush=True)
     done = True
     for item in items:
         target = new / item.name
@@ -95,8 +95,8 @@ def _move_folder(old: Path, new: Path) -> bool:
 
 
 def _data_folder():
-    if env("PEAKCUT_DATA"):
-        return Path(env("PEAKCUT_DATA")), "env"
+    if env("SAWPD_DATA"):
+        return Path(env("SAWPD_DATA")), "env"
     try:
         chosen = json.loads(STORAGE_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -107,9 +107,9 @@ def _data_folder():
     try:
         new.mkdir(parents=True, exist_ok=True)
     except OSError:
-        raise SystemExit(f"\n  PeakCut's folder is set to {new}, and that can't be reached right now.\n"
-                         f"  Connect that drive and start PeakCut again, or delete {STORAGE_FILE} to go back to the\n"
-                         f"  folder inside PeakCut (your videos and clips stay where they are).\n")
+        raise SystemExit(f"\n  SAWPD's folder is set to {new}, and that can't be reached right now.\n"
+                         f"  Connect that drive and start SAWPD again, or delete {STORAGE_FILE} to go back to the\n"
+                         f"  folder inside SAWPD (your videos and clips stay where they are).\n")
     if chosen.get("move_from"):
         if _move_folder(Path(chosen["move_from"]), new):
             STORAGE_FILE.write_text(json.dumps({"path": str(new)}, indent=1), encoding="utf-8")
@@ -118,45 +118,45 @@ def _data_folder():
 
 DATA_DIR, DATA_FROM = _data_folder()
 USERS_DIR = DATA_DIR / "users"          # users/<user id>/{creators,jobs,accounts}
-MODELS_DIR = Path(env("PEAKCUT_MODELS") or DATA_DIR / "models")
+MODELS_DIR = Path(env("SAWPD_MODELS") or DATA_DIR / "models")
 TMP_DIR = DATA_DIR / "tmp"
 FONTS_DIR = DATA_DIR / "fonts"          # caption fonts, copied from studio/fonts so every server renders the same
 # YouTube already has a word-by-word transcript of most videos. With this on, that is what the AI reads to find the
 # clips (seconds instead of transcribing hours), and our own model is run only on the clips themselves.
-YT_TRANSCRIPT = env("PEAKCUT_YT_TRANSCRIPT", "1") != "0"
+YT_TRANSCRIPT = env("SAWPD_YT_TRANSCRIPT", "1") != "0"
 # YouTube often refuses servers in data centres ("sign in to confirm you're not a bot"). Cookies from a signed-in
 # Optional: other addresses YouTube can be reached through when it refuses this machine (proxies you run yourself,
 # comma separated, like http://10.0.0.4:8888). Tried in order after this machine's own ways. Empty: none.
-YT_PROXIES = [p.strip() for p in env("PEAKCUT_YT_PROXIES", "").split(",") if p.strip()]
-# the compact model for processors; a machine with a graphics card sets PEAKCUT_ASR_MODEL to the full-precision one
-ASR_MODEL_NAME = env("PEAKCUT_ASR_MODEL", "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8")
+YT_PROXIES = [p.strip() for p in env("SAWPD_YT_PROXIES", "").split(",") if p.strip()]
+# the compact model for processors; a machine with a graphics card sets SAWPD_ASR_MODEL to the full-precision one
+ASR_MODEL_NAME = env("SAWPD_ASR_MODEL", "sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8")
 ASR_MODEL_DIR = MODELS_DIR / ASR_MODEL_NAME
-# Arabic: NVIDIA's FastConformer, converted for PeakCut with tools/export_arabic_model.py. Downloaded only when asked for.
-ASR_MODEL_AR = env("PEAKCUT_ASR_MODEL_AR", "sherpa-onnx-nemo-fastconformer-ar-int8")
+# Arabic: NVIDIA's FastConformer, converted for SAWPD with tools/export_arabic_model.py. Downloaded only when asked for.
+ASR_MODEL_AR = env("SAWPD_ASR_MODEL_AR", "sherpa-onnx-nemo-fastconformer-ar-int8")
 # The address names one fixed version of the file (a commit), not "the latest", and the file's fingerprint (SHA-256)
 # is checked before it is unpacked, so what is downloaded can't change unless this code changes. A mirror set with
-# PEAKCUT_ASR_MODEL_AR_URL must hold the very same file; a different model needs its own PEAKCUT_ASR_MODEL_AR_SHA256.
-ASR_MODEL_AR_URL = env("PEAKCUT_ASR_MODEL_AR_URL") or (
+# SAWPD_ASR_MODEL_AR_URL must hold the very same file; a different model needs its own SAWPD_ASR_MODEL_AR_SHA256.
+ASR_MODEL_AR_URL = env("SAWPD_ASR_MODEL_AR_URL") or (
     "https://huggingface.co/madwezza/peakcut-arabic-speech/resolve/"
     f"3ae1fba562d68ce5299ea32659e5973cf464e034/{ASR_MODEL_AR}.tar.bz2")
-ASR_MODEL_AR_SHA256 = (env("PEAKCUT_ASR_MODEL_AR_SHA256")
+ASR_MODEL_AR_SHA256 = (env("SAWPD_ASR_MODEL_AR_SHA256")
                        or "033ac7d886b3a4f04f66f3b8959456d7f4aa28ad4dae9da96a9cc716448efff9").strip().lower()
-DATABASE_URL = env("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'peakcut.db').as_posix()}"
+DATABASE_URL = env("DATABASE_URL") or f"sqlite:///{(DATA_DIR / 'sawpd.db').as_posix()}"
 # Commercials and "be right back" screens are stitched into streams. A clip taken from one is worthless, so those
 # seconds can be found and left out. It is off by default: it reads the whole video once, which is not free, and
-# a video that is meant to be still must not lose its clips. PEAKCUT_SKIP_STATIC=1 turns it on.
+# a video that is meant to be still must not lose its clips. SAWPD_SKIP_STATIC=1 turns it on.
 # The threshold is the mean luma difference between frames: under it, nothing moved.
-SKIP_STATIC = env("PEAKCUT_SKIP_STATIC", "0") == "1"
-STATIC_THRESHOLD = float(env("PEAKCUT_STATIC_THRESHOLD", "0.4"))
-STATIC_MIN_SECONDS = float(env("PEAKCUT_STATIC_MIN_SECONDS", "6"))
+SKIP_STATIC = env("SAWPD_SKIP_STATIC", "0") == "1"
+STATIC_THRESHOLD = float(env("SAWPD_STATIC_THRESHOLD", "0.4"))
+STATIC_MIN_SECONDS = float(env("SAWPD_STATIC_MIN_SECONDS", "6"))
 # How long one AI answer may take on a live stream. It is short on purpose: while the AI thinks, the
 # recording carries on, so a slow answer costs a check, not the stream.
-LIVE_AI_TIMEOUT = float(env("PEAKCUT_LIVE_AI_TIMEOUT", "45"))
+LIVE_AI_TIMEOUT = float(env("SAWPD_LIVE_AI_TIMEOUT", "45"))
 # Ollama answers only as many questions at once as it has slots (OLLAMA_NUM_PARALLEL, 4 unless it was set otherwise).
-# On a live stream PeakCut waits for one of those slots itself, and only while enough time would still be left for
+# On a live stream SAWPD waits for one of those slots itself, and only while enough time would still be left for
 # the answer (an answer from a model on this machine takes 20 to 35 seconds). Ordinary videos never wait for a slot.
-LOCAL_AI_SLOTS = max(1, int(env("PEAKCUT_LOCAL_AI_SLOTS") or env("OLLAMA_NUM_PARALLEL") or "4"))
-LOCAL_AI_ANSWER_SECS = float(env("PEAKCUT_LOCAL_AI_ANSWER_SECS", "35"))
+LOCAL_AI_SLOTS = max(1, int(env("SAWPD_LOCAL_AI_SLOTS") or env("OLLAMA_NUM_PARALLEL") or "4"))
+LOCAL_AI_ANSWER_SECS = float(env("SAWPD_LOCAL_AI_ANSWER_SECS", "35"))
 
 for d in (USERS_DIR, MODELS_DIR, TMP_DIR, FONTS_DIR):
     d.mkdir(parents=True, exist_ok=True)
@@ -169,22 +169,22 @@ def user_dir(uid: str) -> Path:
 
 
 # ---------------------------------------------------------------- the site
-HOST = env("PEAKCUT_HOST", "127.0.0.1")
-PORT = int(env("PEAKCUT_PORT") or "8765")
-PUBLIC_URL = (env("PEAKCUT_PUBLIC_URL") or f"http://127.0.0.1:{PORT}").rstrip("/")   # e.g. https://peakcut.com
+HOST = env("SAWPD_HOST", "127.0.0.1")
+PORT = int(env("SAWPD_PORT") or "8765")
+PUBLIC_URL = (env("SAWPD_PUBLIC_URL") or f"http://127.0.0.1:{PORT}").rstrip("/")   # e.g. https://sawpd.example.com
 HTTPS = PUBLIC_URL.startswith("https://")
-SESSION_DAYS = int(env("PEAKCUT_SESSION_DAYS", "30"))
-# Accounts are off by default: PeakCut opens straight into the dashboard, with no sign-in, which is what you want
-# on your own computer. On a server that other people can reach, set PEAKCUT_ACCOUNTS=1: everyone then signs up
+SESSION_DAYS = int(env("SAWPD_SESSION_DAYS", "30"))
+# Accounts are off by default: SAWPD opens straight into the dashboard, with no sign-in, which is what you want
+# on your own computer. On a server that other people can reach, set SAWPD_ACCOUNTS=1: everyone then signs up
 # and signs in, and each person only sees their own videos.
-ACCOUNTS = env("PEAKCUT_ACCOUNTS", "0") == "1"
+ACCOUNTS = env("SAWPD_ACCOUNTS", "0") == "1"
 # The two buttons along the top of the dashboard: the project's code, and where to follow its maker (feedback goes
 # there too). Set either to an empty value to hide that button, or point them at your own pages in a fork.
-REPO_URL = env("PEAKCUT_REPO_URL", "https://github.com/haziqahmedqasmi/peakcut").strip()
-FOLLOW_URL = env("PEAKCUT_FOLLOW_URL", "https://www.instagram.com/haziq.builds/").strip()
+REPO_URL = env("SAWPD_REPO_URL", "https://github.com/Iamreyansh/Clipper").strip()
+FOLLOW_URL = env("SAWPD_FOLLOW_URL", "").strip()
 
 # ---------------------------------------------------------------- limits (per user, and for the whole server)
-# Your own PeakCut has no limits unless you set them: 0 (the default) means "none" for every limit below. The
+# Your own SAWPD has no limits unless you set them: 0 (the default) means "none" for every limit below. The
 # machine still protects itself: new work waits while the processor, memory or disk are nearly full (load.py).
 _NONE = 10 ** 7                      # what "no limit" becomes: far beyond anything real, and still a plain number
 
@@ -194,49 +194,49 @@ def _limit(name: str, default: str = "0"):
     return _NONE if v <= 0 else v
 
 
-MAX_UPLOAD_MB = int(_limit("PEAKCUT_MAX_UPLOAD_MB"))              # the largest video file someone may upload
+MAX_UPLOAD_MB = int(_limit("SAWPD_MAX_UPLOAD_MB"))              # the largest video file someone may upload
 # A big file is sent in pieces of this size and joined here, because web servers and CDNs in front of the app
 # refuse very large single requests (Cloudflare stops at 100 MB).
-UPLOAD_PART_MB = max(5, int(env("PEAKCUT_UPLOAD_PART_MB", "40")))
+UPLOAD_PART_MB = max(5, int(env("SAWPD_UPLOAD_PART_MB", "40")))
 # The most videos that may ever run at once. How many actually run is decided by how busy the machine is (load.py).
-JOB_WORKERS = int(env("PEAKCUT_JOB_WORKERS") or max(2, os.cpu_count() or 4))
-MAX_ACTIVE_JOBS_PER_USER = int(_limit("PEAKCUT_MAX_JOBS_PER_USER", "5"))    # videos sent and worked on at once
-MAX_LIVE_TOTAL = int(env("PEAKCUT_MAX_LIVE") or max(4, 2 * (os.cpu_count() or 4)))   # ceiling; real load decides below it
-MAX_LIVE_PER_USER = int(_limit("PEAKCUT_MAX_LIVE_PER_USER"))     # streams one person records at once
+JOB_WORKERS = int(env("SAWPD_JOB_WORKERS") or max(2, os.cpu_count() or 4))
+MAX_ACTIVE_JOBS_PER_USER = int(_limit("SAWPD_MAX_JOBS_PER_USER", "5"))    # videos sent and worked on at once
+MAX_LIVE_TOTAL = int(env("SAWPD_MAX_LIVE") or max(4, 2 * (os.cpu_count() or 4)))   # ceiling; real load decides below it
+MAX_LIVE_PER_USER = int(_limit("SAWPD_MAX_LIVE_PER_USER"))     # streams one person records at once
 # live clips are made by this many workers at once (one for everybody let clips wait past the buffer)
-LIVE_RENDER_WORKERS = int(env("PEAKCUT_LIVE_RENDER_WORKERS") or max(2, min(4, (os.cpu_count() or 4) // 4)))
-MAX_VIDEO_HOURS = _limit("PEAKCUT_MAX_VIDEO_HOURS")              # longest video (or chosen part of one) that is processed
-MAX_LIVE_HOURS = _limit("PEAKCUT_MAX_LIVE_HOURS")                # a recording stops by itself after this long
-MAX_USER_GB = _limit("PEAKCUT_MAX_USER_GB")                      # disk space one account may fill
-MAX_CREATORS = int(_limit("PEAKCUT_MAX_CREATORS"))               # creators one account may add
+LIVE_RENDER_WORKERS = int(env("SAWPD_LIVE_RENDER_WORKERS") or max(2, min(4, (os.cpu_count() or 4) // 4)))
+MAX_VIDEO_HOURS = _limit("SAWPD_MAX_VIDEO_HOURS")              # longest video (or chosen part of one) that is processed
+MAX_LIVE_HOURS = _limit("SAWPD_MAX_LIVE_HOURS")                # a recording stops by itself after this long
+MAX_USER_GB = _limit("SAWPD_MAX_USER_GB")                      # disk space one account may fill
+MAX_CREATORS = int(_limit("SAWPD_MAX_CREATORS"))               # creators one account may add
 # 1 on a server with the recorder service (docker-compose.yml): live recordings run there and survive app updates
-RECORDER = env("PEAKCUT_RECORDER", "0") == "1"
+RECORDER = env("SAWPD_RECORDER", "0") == "1"
 # Whole videos and stream recordings are kept after their clips are made (as before). On a server short of disk,
-# PEAKCUT_KEEP_SOURCE=0 deletes each whole video once its clips are made: only the clips stay (each with a few
+# SAWPD_KEEP_SOURCE=0 deletes each whole video once its clips are made: only the clips stay (each with a few
 # seconds either side, so it can still be re-trimmed).
-KEEP_SOURCE = env("PEAKCUT_KEEP_SOURCE", "1") != "0"
+KEEP_SOURCE = env("SAWPD_KEEP_SOURCE", "1") != "0"
 # Tidying, for a server short on disk. Off by default: nothing of yours is deleted or re-encoded without asking.
-# PEAKCUT_TIDY=1: whole videos are deleted once their clips are made, and kept stretches above 1080p are made smaller.
-TIDY = env("PEAKCUT_TIDY", "0") == "1"
+# SAWPD_TIDY=1: whole videos are deleted once their clips are made, and kept stretches above 1080p are made smaller.
+TIDY = env("SAWPD_TIDY", "0") == "1"
 ALLOWED_SITES = tuple(s.strip().lower() for s in env(
-    "PEAKCUT_ALLOWED_SITES", "youtube.com,youtu.be,twitch.tv,kick.com").split(",") if s.strip())
+    "SAWPD_ALLOWED_SITES", "youtube.com,youtu.be,twitch.tv,kick.com").split(",") if s.strip())
 
 # ---------------------------------------------------------------- AI (bring your own key: see studio/ai.py)
 # These are the starting values. Whatever is saved from the dashboard (the AI page) is used instead.
-AI_PROVIDER = env("PEAKCUT_AI_PROVIDER", "gemini").strip().lower()            # gemini, openai, xai, groq, openrouter, anthropic, ollama, custom
-AI_MODELS = [m.strip() for m in env("PEAKCUT_AI_MODELS", "").split(",") if m.strip()]   # tried in this order
-AI_BASE_URL = env("PEAKCUT_AI_BASE_URL", "").rstrip("/")                      # only for "custom", or to override a provider's address
+AI_PROVIDER = env("SAWPD_AI_PROVIDER", "gemini").strip().lower()            # gemini, openai, xai, groq, openrouter, anthropic, ollama, custom
+AI_MODELS = [m.strip() for m in env("SAWPD_AI_MODELS", "").split(",") if m.strip()]   # tried in this order
+AI_BASE_URL = env("SAWPD_AI_BASE_URL", "").rstrip("/")                      # only for "custom", or to override a provider's address
 # Listening: once a clip is decided, the AI hears just that stretch of audio to set the exact cut and write the
 # captions. Only with Gemini (the others can't take audio); with any other provider it is skipped. 0 turns it off.
-LISTEN = env("PEAKCUT_LISTEN", "1") == "1"
+LISTEN = env("SAWPD_LISTEN", "1") == "1"
 # Emoji on clip headings are drawn from this folder of pictures (one PNG per emoji, named by its code points, like
 # 1f62d.png): Microsoft's Fluent Emoji 3D (MIT licence, studio/emoji/LICENSE), shipped with the code so every
 # machine draws the same ones. An emoji missing from it is drawn from the machine's emoji font.
-EMOJI_DIR = env("PEAKCUT_EMOJI_DIR", "") or str(ROOT / "studio" / "emoji")
+EMOJI_DIR = env("SAWPD_EMOJI_DIR", "") or str(ROOT / "studio" / "emoji")
 
 
 def ai_key() -> str:
-    return _secret("PEAKCUT_AI_KEY", "PEAKCUT_AI_KEY_FILE", r"\S{8,}")
+    return _secret("SAWPD_AI_KEY", "SAWPD_AI_KEY_FILE", r"\S{8,}")
 
 
 def ai_ready() -> bool:
@@ -245,19 +245,19 @@ def ai_ready() -> bool:
 
 
 # ---------------------------------------------------------------- account emails (see mailer.py)
-SMTP_HOST = env("PEAKCUT_SMTP_HOST", "")
-SMTP_PORT = int(env("PEAKCUT_SMTP_PORT", "587"))
-SMTP_USER = env("PEAKCUT_SMTP_USER", "")
-MAIL_FROM = env("PEAKCUT_MAIL_FROM", "")
-CONTACT_EMAIL = env("PEAKCUT_CONTACT_EMAIL", "")
-LEGAL_NAME = env("PEAKCUT_LEGAL_NAME", "")            # the business that runs PeakCut, for the legal pages
-LEGAL_COUNTRY = env("PEAKCUT_LEGAL_COUNTRY", "")      # whose law applies, for the terms
+SMTP_HOST = env("SAWPD_SMTP_HOST", "")
+SMTP_PORT = int(env("SAWPD_SMTP_PORT", "587"))
+SMTP_USER = env("SAWPD_SMTP_USER", "")
+MAIL_FROM = env("SAWPD_MAIL_FROM", "")
+CONTACT_EMAIL = env("SAWPD_CONTACT_EMAIL", "")
+LEGAL_NAME = env("SAWPD_LEGAL_NAME", "")            # the business that runs SAWPD, for the legal pages
+LEGAL_COUNTRY = env("SAWPD_LEGAL_COUNTRY", "")      # whose law applies, for the terms
 # Set to 1 on a public site with email set up: password sign-ups must then confirm their address before clipping.
-VERIFY_EMAIL = env("PEAKCUT_VERIFY_EMAIL", "0") == "1"
+VERIFY_EMAIL = env("SAWPD_VERIFY_EMAIL", "0") == "1"
 
 
 def smtp_password() -> str:
-    return _secret("PEAKCUT_SMTP_PASSWORD", "PEAKCUT_SMTP_PASSWORD_FILE", r"\S{4,}")
+    return _secret("SAWPD_SMTP_PASSWORD", "SAWPD_SMTP_PASSWORD_FILE", r"\S{4,}")
 
 
 # ---------------------------------------------------------------- Google (sign in with Google, and connecting YouTube)
@@ -285,12 +285,26 @@ MAX_SOURCE_HEIGHT = 1080
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 30
 
 
+# ---------------------------------------------------------------- AI Shorts Studio (see shorts_studio.py)
+# Everything here runs for nothing on your own machine: the default visual provider draws its own 9:16 frames
+# with Pillow and animates them with ffmpeg, and the voice comes from edge-tts. SHORTS_VISUAL_PROVIDER=api is
+# the same interface with a paid image-to-video service behind it, ready for when one is wired in.
+SHORTS_VISUAL_PROVIDER = (env("SHORTS_VISUAL_PROVIDER", "local_free") or "local_free").strip().lower()
+SHORTS_VOICE = env("SHORTS_VOICE", "en-US-AndrewNeural").strip()
+SHORTS_W = int(env("SHORTS_WIDTH") or OUT_W)
+SHORTS_H = int(env("SHORTS_HEIGHT") or OUT_H)
+SHORTS_FPS = int(env("SHORTS_FPS") or OUT_FPS)
+SHORTS_DIR = DATA_DIR / "shorts"                     # finished shorts, kept out of the clip folders
+SHORTS_DIR.mkdir(parents=True, exist_ok=True)
+AI_SHORT_CREDIT_COST = int(env("AI_SHORT_CREDIT_COST", "10"))   # credits for one render; nothing charges while no metering exists
+
+
 # The release people are told about: the What's new pop-up (web/index.html WN_VER is the same string), the bell
 # notice every account gets once, and the "new version" note an open page shows when it is older than this.
 RELEASE = "2026-11-26"
-RELEASE_NOTICE = env("PEAKCUT_RELEASE_NOTICE", "1") == "1"
+RELEASE_NOTICE = env("SAWPD_RELEASE_NOTICE", "1") == "1"
 
-# https served by PeakCut itself, without a web server in front: both files set, and the site answers on https.
+# https served by SAWPD itself, without a web server in front: both files set, and the site answers on https.
 # Meta only sends people back to https addresses after they connect Instagram. Leave empty for plain http.
-SSL_CERT = env("PEAKCUT_SSL_CERT", "")
-SSL_KEY = env("PEAKCUT_SSL_KEY", "")
+SSL_CERT = env("SAWPD_SSL_CERT", "")
+SSL_KEY = env("SAWPD_SSL_KEY", "")

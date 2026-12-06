@@ -9,8 +9,8 @@ import threading
 from pathlib import Path
 
 temp = Path(tempfile.mkdtemp(prefix="pc-review-"))
-os.environ.update(PEAKCUT_DATA=str(temp / "data"), DATABASE_URL="", PEAKCUT_ACCOUNTS="0", PEAKCUT_FETCH_MODEL="0",
-                  PEAKCUT_UPDATE_CHECK="0")
+os.environ.update(SAWPD_DATA=str(temp / "data"), DATABASE_URL="", SAWPD_ACCOUNTS="0", SAWPD_FETCH_MODEL="0",
+                  SAWPD_UPDATE_CHECK="0")
 sys.path.insert(0, ".")
 from PIL import Image   # noqa: E402
 from studio import ai, auth, brain, config, creators, ctx, db, jobs, live, review   # noqa: E402

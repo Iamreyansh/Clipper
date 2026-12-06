@@ -2,8 +2,8 @@
 already clipped says so, one channel YouTube won't answer for leaves the others shown, and each person only sees
 their own streamers. YouTube is replaced by a stand-in, so nothing leaves this machine."""
 import os, sys, tempfile, time
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-rising-")
-os.environ.update(DATABASE_URL="", PEAKCUT_VERIFY_EMAIL="0")
+os.environ["SAWPD_DATA"] = tempfile.mkdtemp(prefix="pc-rising-")
+os.environ.update(DATABASE_URL="", SAWPD_VERIFY_EMAIL="0")
 sys.path.insert(0, ".")
 from datetime import datetime, timezone   # noqa: E402
 from fastapi.testclient import TestClient   # noqa: E402
@@ -84,7 +84,7 @@ first = out["videos"][0]
 check("well above the channel's usual pace is rising", (first["rising"], first["pace"] >= rising.HOT), (True, True))
 check("an ordinary video is not", out["videos"][-1]["rising"], False)
 check("each video says whose it is", (first["creator"], first["name"]), ("alpha", "Alpha"))
-check("thumbnails come through PeakCut's own address", first["thumb"].startswith("/api/discover/img?u=https%3A%2F%2Fi.ytimg.com"))
+check("thumbnails come through SAWPD's own address", first["thumb"].startswith("/api/discover/img?u=https%3A%2F%2Fi.ytimg.com"))
 check("a channel YouTube won't answer for is named, the rest still shown", out["failed"], ["Gone"])
 check("streamers without YouTube are listed as such", out["without"], ["Twitchy"])
 check("nothing clipped yet", [v["clipped"] for v in out["videos"]], [False, False, False])

@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-hls-")
+os.environ["SAWPD_DATA"] = tempfile.mkdtemp(prefix="pc-hls-")
 os.environ["DATABASE_URL"] = ""
 sys.path.insert(0, ".")
 from studio import media  # noqa: E402

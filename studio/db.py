@@ -112,6 +112,40 @@ admin_log = sa.Table(                                                         # 
 )
 
 
+# ---------------------------------------------------------------- AI Shorts Studio (see shorts_studio.py)
+# Kept apart from everything above: a faceless channel and its shorts never touch the streamer, clip or
+# schedule tables, so the rest of the app can change without this being dragged along with it.
+ai_channels = sa.Table(
+    "ai_channels", meta,
+    sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+    sa.Column("user_id", sa.String(40), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+    sa.Column("name", sa.String(120), nullable=False),
+    sa.Column("niche_description", sa.Text, nullable=False, server_default=""),
+    sa.Column("visual_style", sa.String(40), nullable=False, server_default="Cinematic"),
+    sa.Column("narrator_voice", sa.String(60), nullable=False, server_default=""),
+    sa.Column("character_prompt", sa.Text, nullable=False, server_default=""),   # locked: the same face in every episode
+    sa.Column("character_ref_images_json", sa.Text, nullable=False, server_default=""),  # ["data/shorts/refs/…jpg", …]
+    sa.Column("brand_kit_id", sa.String(40)),                                    # no brand kits yet: stays empty
+    sa.Column("created_at", sa.Float, nullable=False),
+    sa.Index("ai_channels_user", "user_id"),
+)
+ai_shorts_projects = sa.Table(
+    "ai_shorts_projects", meta,
+    sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+    sa.Column("user_id", sa.String(40), sa.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True),
+    sa.Column("channel_id", sa.Integer, sa.ForeignKey("ai_channels.id", ondelete="SET NULL")),
+    sa.Column("mode", sa.String(30), nullable=False, server_default="explainer"),  # explainer | story_series | short_film
+    sa.Column("aspect_ratio", sa.String(10), nullable=False, server_default="9:16"),  # 9:16 | 16:9
+    sa.Column("topic_or_script", sa.Text, nullable=False, server_default=""),
+    sa.Column("storyboard_json", sa.Text, nullable=False, server_default=""),
+    sa.Column("status", sa.String(20), nullable=False, server_default="draft", index=True),
+    sa.Column("output_path", sa.String(400), nullable=False, server_default=""),
+    sa.Column("created_at", sa.Float, nullable=False),
+    sa.Column("updated_at", sa.Float, nullable=False, server_default="0"),
+    sa.Index("ai_shorts_user_t", "user_id", "created_at"),
+)
+
+
 def init():
     meta.create_all(engine)
 

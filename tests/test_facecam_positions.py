@@ -10,8 +10,8 @@ or bottom, with a margin round it, and a phone held upright.
 
 Runs against the code directly, with its own empty data folder and no AI."""
 import os, subprocess, sys, tempfile
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-facecam-pos-")
-os.environ["PEAKCUT_AI_KEY"] = ""
+os.environ["SAWPD_DATA"] = tempfile.mkdtemp(prefix="pc-facecam-pos-")
+os.environ["SAWPD_AI_KEY"] = ""
 sys.path.insert(0, ".")
 from studio import facecam
 fails = []

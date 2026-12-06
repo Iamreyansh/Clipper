@@ -2,9 +2,9 @@
 room, written-out thinking is taken off, and an empty answer says why. Also: the downloader retries a locked file
 on Windows. Runs against the code directly, with its own empty data folder; nothing is contacted."""
 import os, sys, tempfile
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-local-models-")
-os.environ.update(DATABASE_URL="", PEAKCUT_AI_PROVIDER="ollama", PEAKCUT_AI_MODELS="qwen3.5:9b",
-                  PEAKCUT_AI_BASE_URL="http://127.0.0.1:9/v1", PEAKCUT_AI_KEY="")
+os.environ["SAWPD_DATA"] = tempfile.mkdtemp(prefix="pc-local-models-")
+os.environ.update(DATABASE_URL="", SAWPD_AI_PROVIDER="ollama", SAWPD_AI_MODELS="qwen3.5:9b",
+                  SAWPD_AI_BASE_URL="http://127.0.0.1:9/v1", SAWPD_AI_KEY="")
 sys.path.insert(0, ".")
 from unittest.mock import patch
 
@@ -63,7 +63,7 @@ check("an answer cut off by its length says the model ran out of room", "ran out
 check("...and keeps the tokens it used", toks, (100, 1024))
 
 # ---- other services are asked exactly as before
-os.environ["PEAKCUT_AI_PROVIDER"] = "openai"
+os.environ["SAWPD_AI_PROVIDER"] = "openai"
 sent.clear()
 with patch.object(ai, "provider", return_value="openai"), \
         patch.object(ai.httpx, "post", side_effect=lambda url, json=None, **k: sent.append(json) or answer('["ok"]')):

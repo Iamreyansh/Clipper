@@ -13,9 +13,9 @@ from pathlib import Path
 from unittest import mock
 
 _data_dir = None
-if not os.environ.get("PEAKCUT_DATA"):
+if not os.environ.get("SAWPD_DATA"):
     _data_dir = tempfile.mkdtemp(prefix="pc-clip-times-")
-    os.environ["PEAKCUT_DATA"] = _data_dir
+    os.environ["SAWPD_DATA"] = _data_dir
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from studio import brain, jobs, live, render  # noqa: E402

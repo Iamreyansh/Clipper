@@ -5,9 +5,9 @@ import os
 import sys
 import tempfile
 
-os.environ["PEAKCUT_DATA"] = tempfile.mkdtemp(prefix="pc-ai-")
+os.environ["SAWPD_DATA"] = tempfile.mkdtemp(prefix="pc-ai-")
 os.environ["DATABASE_URL"] = ""
-os.environ.update(PEAKCUT_AI_PROVIDER="gemini", PEAKCUT_AI_MODELS="model-a, model-b", PEAKCUT_AI_KEY="test-key-123456", PEAKCUT_AI_BASE_URL="")
+os.environ.update(SAWPD_AI_PROVIDER="gemini", SAWPD_AI_MODELS="model-a, model-b", SAWPD_AI_KEY="test-key-123456", SAWPD_AI_BASE_URL="")
 sys.path.insert(0, ".")
 from studio import ai, auth, brain, config, ctx, db, usage  # noqa: E402
 
@@ -92,14 +92,14 @@ check("custom without an address is not ready", not ai.ready())
 use("nonsense")
 check("an unknown provider is not ready", not ai.ready())
 use("ollama")
-os.environ["PEAKCUT_AI_KEY"] = ""
+os.environ["SAWPD_AI_KEY"] = ""
 config._kept.clear()
 check("ollama needs no key", ai.ready() and ai.label().startswith("Ollama"))
 out, _s, _w = ai.call("model-a", "hello", brain.SCHEMA)
 check("ollama: no key header is sent", "Authorization" not in seen[0][2] and out == [CLIP])
 use("gemini")
 check("gemini without a key is not ready", not ai.ready())
-os.environ["PEAKCUT_AI_KEY"] = "test-key-123456"
+os.environ["SAWPD_AI_KEY"] = "test-key-123456"
 config._kept.clear()
 
 # ---- the whole path: a call is made for a user and shows up in their usage, and only theirs
@@ -258,18 +258,18 @@ ai.httpx.post = real_post_fn
 
 
 def settings(**extra):
-    env = {k: v for k, v in os.environ.items() if k not in ("PEAKCUT_LOCAL_AI_SLOTS", "PEAKCUT_LOCAL_AI_ANSWER_SECS", "OLLAMA_NUM_PARALLEL")}
+    env = {k: v for k, v in os.environ.items() if k not in ("SAWPD_LOCAL_AI_SLOTS", "SAWPD_LOCAL_AI_ANSWER_SECS", "OLLAMA_NUM_PARALLEL")}
     code = "from studio import config; print(config.LOCAL_AI_SLOTS, config.LOCAL_AI_ANSWER_SECS)"
     return subprocess.run([sys.executable, "-c", code], env={**env, **extra}, capture_output=True, text=True).stdout.split()
 
 
 check("slots and answer time default to 4 and 35 s", settings() == ["4", "35.0"], str(settings()))
-check("PEAKCUT_LOCAL_AI_SLOTS and PEAKCUT_LOCAL_AI_ANSWER_SECS are read in config",
-      settings(PEAKCUT_LOCAL_AI_SLOTS="2", PEAKCUT_LOCAL_AI_ANSWER_SECS="20") == ["2", "20.0"])
-check("OLLAMA_NUM_PARALLEL sizes the slots when PeakCut's own setting is not given", settings(OLLAMA_NUM_PARALLEL="6")[:1] == ["6"])
+check("SAWPD_LOCAL_AI_SLOTS and SAWPD_LOCAL_AI_ANSWER_SECS are read in config",
+      settings(SAWPD_LOCAL_AI_SLOTS="2", SAWPD_LOCAL_AI_ANSWER_SECS="20") == ["2", "20.0"])
+check("OLLAMA_NUM_PARALLEL sizes the slots when SAWPD's own setting is not given", settings(OLLAMA_NUM_PARALLEL="6")[:1] == ["6"])
 
 print("ALL PASSED" if not fails else f"{len(fails)} failed")
 import shutil  # noqa: E402
 db.engine.dispose()
-shutil.rmtree(os.environ["PEAKCUT_DATA"], ignore_errors=True)
+shutil.rmtree(os.environ["SAWPD_DATA"], ignore_errors=True)
 sys.exit(1 if fails else 0)
