@@ -285,20 +285,6 @@ MAX_SOURCE_HEIGHT = 1080
 OUT_W, OUT_H, OUT_FPS = 1080, 1920, 30
 
 
-# ---------------------------------------------------------------- AI Shorts Studio (see shorts_studio.py)
-# Everything here runs for nothing on your own machine: the default visual provider draws its own 9:16 frames
-# with Pillow and animates them with ffmpeg, and the voice comes from edge-tts. SHORTS_VISUAL_PROVIDER=api is
-# the same interface with a paid image-to-video service behind it, ready for when one is wired in.
-SHORTS_VISUAL_PROVIDER = (env("SHORTS_VISUAL_PROVIDER", "local_free") or "local_free").strip().lower()
-SHORTS_VOICE = env("SHORTS_VOICE", "en-US-AndrewNeural").strip()
-SHORTS_W = int(env("SHORTS_WIDTH") or OUT_W)
-SHORTS_H = int(env("SHORTS_HEIGHT") or OUT_H)
-SHORTS_FPS = int(env("SHORTS_FPS") or OUT_FPS)
-SHORTS_DIR = DATA_DIR / "shorts"                     # finished shorts, kept out of the clip folders
-SHORTS_DIR.mkdir(parents=True, exist_ok=True)
-AI_SHORT_CREDIT_COST = int(env("AI_SHORT_CREDIT_COST", "10"))   # credits for one render; nothing charges while no metering exists
-
-
 # The release people are told about: the What's new pop-up (web/index.html WN_VER is the same string), the bell
 # notice every account gets once, and the "new version" note an open page shows when it is older than this.
 RELEASE = "2026-11-26"

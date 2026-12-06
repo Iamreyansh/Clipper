@@ -47,6 +47,8 @@ are there, and only then offer to delete the old folder. Never delete anything w
 | `studio/auth.py`, `studio/account.py`, `studio/admin.py` | Sign-in, deleting things, the admin dashboard |
 | `studio/db.py` | Database tables (SQLAlchemy core; SQLite or PostgreSQL) |
 | `web/index.html` | The whole signed-in app, one file, no build step |
+| `web/tokens.css` | Shared light UI tokens (white/black, Poppins, `#FF8B33`) |
+| `web/islands/` | React islands for [Bencho](https://bencho.dev) blocks (`npm run build` → `dist/`, served at `/islands/`) |
 
 ## Rules worth knowing
 

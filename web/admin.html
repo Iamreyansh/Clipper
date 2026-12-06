@@ -5,34 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SAWPD Admin</title>
+<link rel="stylesheet" href="/tokens.css">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --brand:#FF8B33;--brand-press:#F27A1F;--brand-ink:#2A1A12;--brand-soft:#2C1D13;--brand-line:#6B4326;--brand-deep:#FFA15C;
-  --head:#FFF8F3;
-  --frame:#100E0D;--frame-2:#191514;--frame-line:rgba(255,255,255,.08);--frame-text:#F4EEEA;--frame-dim:#A99A91;
-  --bg:#151211;--card:#1D1917;--muted:#221D1B;--line:#2C2624;--line-2:#3A3230;
-  --text:#EFE9E6;--dim:#A99A91;--faint:#7E736C;
-  --good:#3DDC97;--good-soft:#12261E;--bad:#FF7A85;--bad-soft:#2C1618;
-  --r-lg:16px;--r:12px;--r-sm:8px;
-  color-scheme:dark;
-}
+:root{--brand:#FF8B33;--brand-hi:#FFA15C;--brand-press:#E67828;--brand-ink:#1A120C;--brand-soft:#FFF1E6;--brand-line:#FFD2A8;--brand-deep:#C45E12;--head:#0A0A0A;--ink:#0A0A0A;--soft:#FFF1E6;--line-b:#FFD2A8;--deep:#C45E12;--frame:#FAFAFA;--frame-2:#F4F4F5;--frame-line:#E4E4E7;--frame-text:#0A0A0A;--frame-dim:#71717A;--bg:#FFFFFF;--card:#FFFFFF;--muted:#F4F4F5;--line:#E4E4E7;--line-2:#D4D4D8;--text:#0A0A0A;--dim:#52525B;--faint:#A1A1AA;--good:#16A34A;--good-soft:#E8F8EE;--bad:#DC2626;--bad-soft:#FEECEC;--live:#E5323F;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--frame);color:var(--text);font:14px/1.5 "Geist","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{margin:0;background:var(--frame);color:var(--text);font:14px/1.5 "Poppins","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 h1,h2,h3,h4,p{margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 svg{width:18px;height:18px;flex:none;fill:currentColor}
 ::selection{background:var(--brand-line)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#E2D9D7;border-radius:999px;border:3px solid #fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:999px;border:3px solid var(--bg)}
 
 .app{display:grid;grid-template-columns:240px minmax(0,1fr);height:100vh}
-.side{background:var(--frame);color:var(--frame-text);display:flex;flex-direction:column;height:100vh;padding:14px 10px 12px;min-width:0}
+.side{background:var(--frame);color:var(--frame-text);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100vh;padding:14px 10px 12px;min-width:0}
 .side-head{display:flex;align-items:center;gap:10px;padding:4px 4px 22px 6px}
 .side-head .logo{height:36px;width:auto;display:block}
 .nav{display:flex;flex-direction:column;gap:2px;flex:1;min-height:0}
@@ -40,8 +32,8 @@ svg{width:18px;height:18px;flex:none;fill:currentColor}
 .nav-item{display:flex;align-items:center;gap:10px;width:100%;min-height:34px;padding:0 10px;border-radius:7px;border:0;background:transparent;color:var(--frame-text);font-size:14px;font-weight:500;cursor:pointer;text-align:left;text-decoration:none;transition:background-color .15s ease,color .15s ease}
 .nav-item svg{width:17px;height:17px;color:var(--frame-dim)}
 .nav-item:hover{background:var(--frame-2)}
-.nav-item.on{background:var(--brand);color:var(--brand-ink);font-weight:600}
-.nav-item.on svg{color:var(--brand-ink)}
+.nav-item.on{background:var(--brand);color:#fff;font-weight:600}
+.nav-item.on svg{color:#fff}
 .nav-item .label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .count{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--frame-text)}
 .nav-item.on .count{background:rgba(42,26,18,.14);color:var(--brand-ink)}
@@ -130,7 +122,7 @@ label.f{display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--di
 .cc-none{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:var(--dim)}
 .chart{width:100%;height:auto;display:block}
 .chart .gl{stroke:var(--line);stroke-width:1}
-.chart text{font:11px "Geist","Segoe UI",sans-serif;fill:var(--faint)}
+.chart text{font:11px "Poppins","Segoe UI",sans-serif;fill:var(--faint)}
 .chart .b1{fill:var(--brand)}
 .chart .none{font-size:13px;fill:var(--dim)}
 .hbar{display:flex;flex-direction:column;gap:12px}

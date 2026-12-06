@@ -13,5 +13,4 @@ uvicorn==0.54.0
 yt-dlp==2026.10.21; python_version < "3.11"
 yt-dlp[default]==2026.10.26; python_version >= "3.11"
 pillow==11.3.0
-edge-tts==7.2.3                    # narrator voice for AI Video Studio shorts; silent audio is used when this can't reach the network
 opencv-python-headless==4.12.0.88   # finding a streamer's facecam (YuNet); SAWPD works without it

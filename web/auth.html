@@ -5,19 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in to SAWPD</title>
 <meta name="description" content="Sign in or create your SAWPD account.">
+<link rel="stylesheet" href="/tokens.css">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#FF8B33;--brand-hi:#FFA15C;--ink:#2A1A12;--soft:#2C1D13;--line-b:#6B4326;--deep:#FFA15C;--head:#FFF8F3;
-  --frame:#100E0D;--frame-2:#191514;--frame-text:#F4EEEA;--frame-dim:#A99A91;
-  --bg:#151211;--card:#1D1917;--muted:#221D1B;--line:#2C2624;--line-2:#3A3230;--text:#EFE9E6;--dim:#A99A91;--faint:#7E736C;--bad:#FF7A85;--bad-soft:#2C1618;
-  --r-lg:16px;--r:12px;--r-sm:8px;color-scheme:dark}
+:root{--brand:#FF8B33;--brand-hi:#FFA15C;--brand-press:#E67828;--brand-ink:#1A120C;--brand-soft:#FFF1E6;--brand-line:#FFD2A8;--brand-deep:#C45E12;--head:#0A0A0A;--ink:#0A0A0A;--soft:#FFF1E6;--line-b:#FFD2A8;--deep:#C45E12;--frame:#FAFAFA;--frame-2:#F4F4F5;--frame-line:#E4E4E7;--frame-text:#0A0A0A;--frame-dim:#71717A;--bg:#FFFFFF;--card:#FFFFFF;--muted:#F4F4F5;--line:#E4E4E7;--line-2:#D4D4D8;--text:#0A0A0A;--dim:#52525B;--faint:#A1A1AA;--good:#16A34A;--good-soft:#E8F8EE;--bad:#DC2626;--bad-soft:#FEECEC;--live:#E5323F;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Geist","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Poppins","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 svg{width:18px;height:18px;flex:none;fill:currentColor}
@@ -25,23 +23,23 @@ svg{width:18px;height:18px;flex:none;fill:currentColor}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--card);color:var(--text);
   font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .btn:hover{background:var(--muted);border-color:var(--line-2)}
-.btn.primary{background:linear-gradient(180deg,var(--brand-hi),var(--brand));border-color:var(--brand);color:var(--ink)}
-.btn.primary:hover{background:linear-gradient(180deg,#FFB27A,var(--brand-hi));border-color:var(--brand-hi)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi)}
 .btn.dark{background:var(--ink);border-color:var(--head);color:#fff}.btn.dark:hover{background:#3A2C25;border-color:#3A2C25}
 .btn.sm{height:38px;padding:0 14px;font-size:14px}
 .btn.lg{height:52px;padding:0 26px;font-size:16px}
 .btn:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--frame)}
-.side{color:var(--frame-text);padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
+body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--bg)}
+.side{background:#0A0A0A;color:#F4F4F5;padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
 .side img{height:38px}
 .side h1{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#fff;max-width:440px}
 .side h1 em{font-style:normal;color:var(--brand)}
 .side ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px;color:var(--frame-dim);font-size:16px}
 .side li{display:flex;gap:12px;align-items:flex-start}.side li svg{color:var(--brand);margin-top:3px}
 .side small{color:var(--frame-dim);font-size:13px}
-.main{background:var(--card);margin:8px 8px 8px 0;border-radius:var(--r-lg);display:grid;place-items:center;padding:32px 20px}
+.main{background:var(--card);margin:8px 8px 8px 0;border-radius:var(--r-lg);border:1px solid var(--line);display:grid;place-items:center;padding:32px 20px}
 .card{width:100%;max-width:400px}
 .card h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--head)}
 #formside>#p{color:var(--dim);margin:8px 0 26px}
@@ -83,6 +81,9 @@ input::placeholder{color:var(--faint)}
 .mobile-logo{display:none}
 @media (max-width:860px){body{grid-template-columns:1fr;background:var(--card)}.side{display:none}.main{margin:0;border-radius:0;min-height:100vh;align-content:center}.mobile-logo{display:block;height:34px;margin-bottom:28px}}
 </style>
+
+<link rel="stylesheet" href="/islands/assets/mount.css">
+<link rel="stylesheet" href="/islands/assets/auth.css">
 </head>
 <body>
 <aside class="side">
@@ -114,10 +115,13 @@ input::placeholder{color:var(--faint)}
   <div class="or" id="or" hidden>or use your email</div>
   <form id="f" novalidate>
     <div class="err" id="err" role="alert"></div>
-    <label id="namebox">Your name<input id="name" autocomplete="name" placeholder="What should we call you?" maxlength="80"></label>
-    <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
-    <label><span class="pwrow">Password<a href="/reset" id="forgot">Forgot password?</a></span><span class="pwbox"><input id="password" type="password" required minlength="8" placeholder="Your password"><button type="button" id="pwshow" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/></svg></button></span><span class="hint" id="pwhint">At least 8 characters.</span></label>
-    <button class="btn primary" id="go"></button>
+    <div id="island-auth-fields" class="bencho-root"></div>
+    <input id="name" autocomplete="name" maxlength="80" hidden>
+    <input id="email" type="email" autocomplete="email" required hidden>
+    <input id="password" type="password" required minlength="8" hidden>
+    <p class="pwrow" id="forgotrow" style="justify-content:flex-end;margin:4px 0 0"><a href="/reset" id="forgot">Forgot password?</a></p>
+    <span class="hint" id="pwhint" style="display:block;text-align:center;margin-top:6px">At least 8 characters.</span>
+    <button class="btn primary" id="go" style="margin-top:8px"></button>
   </form>
   <p class="legal" id="legal">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
   <p class="swap" id="swap"></p>
@@ -133,10 +137,10 @@ $("h").textContent = up ? "Create your account" : "Welcome back";
 $("p").textContent = up ? "Start clipping in a couple of minutes." : "Sign in to get back to your clips.";
 $("go").textContent = up ? "Create account" : "Sign in";
 $("gtext").textContent = up ? "Sign up with Google" : "Sign in with Google";
-$("namebox").hidden = !up; $("pwhint").hidden = !up; $("forgot").hidden = up;
+$("pwhint").hidden = !up; $("forgot").hidden = up; if ($("forgotrow")) $("forgotrow").hidden = up;
 $("password").autocomplete = up ? "new-password" : "current-password";
 $("password").placeholder = up ? "Choose a password" : "Your password";
-$("pwshow").addEventListener("click", () => {
+if ($("pwshow")) $("pwshow").addEventListener("click", () => {
   const p = $("password"), on = p.type === "password";
   p.type = on ? "text" : "password";
   $("pwshow").setAttribute("aria-pressed", String(on));
@@ -170,5 +174,6 @@ $("f").addEventListener("submit", async e => {
   } catch (err) { fail(err.message); $("go").disabled = false; }
 });
 </script>
+<script type="module" src="/islands/auth.js"></script>
 </body>
 </html>

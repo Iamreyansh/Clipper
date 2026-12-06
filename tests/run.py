@@ -119,8 +119,7 @@ def main() -> int:
                 ("models on this machine that think first; downloads retry a locked file", ["tests/test_local_models.py"]),
                 ("clip timestamps stay in order before ffmpeg runs", ["tests/test_clip_timestamps.py"]),
                 ("one clip out of a long HLS video (Twitch)", ["tests/test_hls_section.py"]),
-                ("a clip starts where it was cut, not on a repeated frame", ["tests/test_clip_start.py"]),
-                ("AI Video Studio: storyboard to MP4 offline for 9:16 and 16:9", ["tests/test_shorts.py"])]
+                ("a clip starts where it was cut, not on a repeated frame", ["tests/test_clip_start.py"])]
         for name, args in runs:
             print(f"\n=== {name} ===", flush=True)
             r = subprocess.run([sys.executable, *args], cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")

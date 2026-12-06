@@ -40,7 +40,7 @@ def _quiet(fn):
 
 app = FastAPI(title="SAWPD", docs_url=None, redoc_url=None, openapi_url=None)
 WEB = config.ROOT / "web"
-OPEN = ("/api/auth/", "/pub/", "/api/public", "/auth/google/", "/auth/verify", "/brand/", "/assets/", "/webhooks/meta/", "/healthz", "/favicon.ico", "/robots.txt", "/sitemap.xml")
+OPEN = ("/api/auth/", "/pub/", "/api/public", "/auth/google/", "/auth/verify", "/brand/", "/assets/", "/islands/", "/tokens.css", "/webhooks/meta/", "/healthz", "/favicon.ico", "/robots.txt", "/sitemap.xml")
 PAGES = {"/": "landing.html", "/login": "auth.html", "/signup": "auth.html", "/reset": "reset.html",
          "/privacy": "legal.html", "/terms": "legal.html", "/acceptable-use": "legal.html",
          "/data-deletion": "legal.html"}
@@ -594,6 +594,14 @@ def healthz(request: Request):
     return {"ok": True}
 
 
+@app.get("/tokens.css")
+def tokens_css():
+    f = WEB / "tokens.css"
+    if not f.is_file():
+        raise HTTPException(404)
+    return FileResponse(f, media_type="text/css", headers={"Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"})
+
+
 @app.get("/brand/{name}")
 def brand(name: str):
     if not re.fullmatch(r"[\w\-]+\.(svg|png|ico|webp|jpg|mp4)", name) or not (WEB / "brand" / name).is_file():
@@ -606,6 +614,25 @@ def asset(name: str):
     if not re.fullmatch(r"[\w\-]+\.js", name) or not (WEB / name).is_file():
         raise HTTPException(404)
     return FileResponse(WEB / name, media_type="text/javascript", headers={"Cache-Control": "public, max-age=86400, stale-while-revalidate=604800"})
+
+
+# React islands built from web/islands (Vite → dist). Keep paths under dist only.
+_ISLANDS = WEB / "islands" / "dist"
+
+
+@app.get("/islands/{path:path}")
+def islands(path: str):
+    if ".." in path or path.startswith("/") or not path:
+        raise HTTPException(404)
+    f = (_ISLANDS / path).resolve()
+    try:
+        f.relative_to(_ISLANDS.resolve())
+    except ValueError:
+        raise HTTPException(404)
+    if not f.is_file():
+        raise HTTPException(404)
+    media = "text/javascript" if f.suffix == ".js" else "text/css" if f.suffix == ".css" else None
+    return FileResponse(f, media_type=media, headers={"Cache-Control": "public, max-age=3600, stale-while-revalidate=86400"})
 
 
 @app.get("/favicon.ico")
@@ -1524,117 +1551,6 @@ def admin_feedback_status(request: Request, fid: int, body: dict = Body(...)):
     except feedback.Refused as e:
         raise HTTPException(400, str(e))
     return {"ok": True}
-
-
-# ---------------------------------------------------------------- AI Video Studio (shorts)
-@app.get("/api/shorts")
-def shorts_overview(request: Request):
-    from . import shorts_studio
-    _me(request)
-    return shorts_studio.overview()
-
-
-@app.post("/api/shorts/channels")
-def shorts_channel_create(request: Request, body: dict = Body(...)):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.create_channel(body)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.put("/api/shorts/channels/{cid}")
-def shorts_channel_update(request: Request, cid: int, body: dict = Body(...)):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.update_channel(cid, body)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.delete("/api/shorts/channels/{cid}")
-def shorts_channel_delete(request: Request, cid: int):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.delete_channel(cid)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.post("/api/shorts/channels/{cid}/reference-image")
-async def shorts_channel_ref(request: Request, cid: int, file: UploadFile = File(...)):
-    from . import shorts_studio
-    _me(request)
-    data = await file.read()
-    try:
-        return shorts_studio.add_reference_image(cid, data, file.filename or "")
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.post("/api/shorts/storyboard")
-def shorts_storyboard(request: Request, body: dict = Body(...)):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.make_storyboard(body)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.put("/api/shorts/{pid}/storyboard")
-def shorts_storyboard_edit(request: Request, pid: int, body: dict = Body(...)):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.update_storyboard(pid, body)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.post("/api/shorts/{pid}/render")
-def shorts_render(request: Request, pid: int, body: dict = Body(None)):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.start_render(pid, body or {})
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.get("/api/shorts/{pid}")
-def shorts_get(request: Request, pid: int):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.get_project(pid)
-    except shorts_studio.Refused as e:
-        raise HTTPException(404, str(e))
-
-
-@app.delete("/api/shorts/{pid}")
-def shorts_delete(request: Request, pid: int):
-    from . import shorts_studio
-    _me(request)
-    try:
-        return shorts_studio.delete_project(pid)
-    except shorts_studio.Refused as e:
-        raise HTTPException(400, str(e))
-
-
-@app.get("/api/shorts/{pid}/file")
-def shorts_file(request: Request, pid: int):
-    from . import shorts_studio
-    _me(request)
-    try:
-        f = shorts_studio.project_file(pid)
-    except shorts_studio.Refused as e:
-        raise HTTPException(404, str(e))
-    return FileResponse(f, media_type="video/mp4", headers={"Cache-Control": "private, no-store"},
-                        filename=f"sawpd-short-{pid}.mp4")
 
 
 @app.get("/api/notifications")
