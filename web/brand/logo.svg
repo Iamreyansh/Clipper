@@ -1,10 +1,10 @@
 <svg width="640" height="180" viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg">
   <!-- Mark for dark backgrounds -->
-  <rect x="8" y="22" width="136" height="136" rx="34" fill="#FF8B33"/>
-  <path d="M42 52h42c4.4 0 8 3.6 8 8v12l18-10v60l-18-10v12c0 4.4-3.6 8-8 8H42c-4.4 0-8-3.6-8-8V60c0-4.4 3.6-8 8-8z" fill="#2A1A12"/>
-  <path d="M58 70l26 18-26 18V70z" fill="#FF8B33"/>
+  <rect x="8" y="22" width="136" height="136" rx="34" fill="#E5E6DD"/>
+  <path d="M42 52h42c4.4 0 8 3.6 8 8v12l18-10v60l-18-10v12c0 4.4-3.6 8-8 8H42c-4.4 0-8-3.6-8-8V60c0-4.4 3.6-8 8-8z" fill="#0A0A0A"/>
+  <path d="M58 70l26 18-26 18V70z" fill="#E5E6DD"/>
   <!-- SAWPD wordmark -->
-  <g fill="#FFF8F3" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-2">
+  <g fill="#E5E6DD" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="92" font-weight="700" letter-spacing="-2">
     <text x="172" y="122">SAWPD</text>
   </g>
 </svg>

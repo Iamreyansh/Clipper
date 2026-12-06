@@ -1,6 +1,6 @@
 <svg width="220" height="220" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect width="220" height="220" rx="56" fill="#FF8B33"/>
+  <rect width="220" height="220" rx="56" fill="#E5E6DD"/>
   <!-- Cut / play mark: angled frame with a play notch -->
-  <path d="M62 58h70c6.6 0 12 5.4 12 12v18l28-16v96l-28-16v18c0 6.6-5.4 12-12 12H62c-6.6 0-12-5.4-12-12V70c0-6.6 5.4-12 12-12z" fill="#2A1A12"/>
-  <path d="M88 86l42 28-42 28V86z" fill="#FF8B33"/>
+  <path d="M62 58h70c6.6 0 12 5.4 12 12v18l28-16v96l-28-16v18c0 6.6-5.4 12-12 12H62c-6.6 0-12-5.4-12-12V70c0-6.6 5.4-12 12-12z" fill="#0A0A0A"/>
+  <path d="M88 86l42 28-42 28V86z" fill="#E5E6DD"/>
 </svg>

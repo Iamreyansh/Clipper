@@ -45,8 +45,9 @@ are there, and only then offer to delete the old folder. Never delete anything w
 | `studio/auth.py`, `studio/account.py`, `studio/admin.py` | Sign-in, deleting things, the admin dashboard |
 | `studio/db.py` | Database tables (SQLAlchemy core; SQLite or PostgreSQL) |
 | `web/index.html` | The whole signed-in app, one file, no build step |
-| `web/tokens.css` | Shared light UI tokens (white/black, Poppins, `#FF8B33`) |
+| `web/tokens.css` | Shared dark craft tokens (bone on black, Anton/DM Sans, iridescent accents) |
 | `web/islands/` | React islands for [Bencho](https://bencho.dev) blocks (`npm run build` → `dist/`, served at `/islands/`) |
+| `tools/archive/` | One-shot HTML patch scripts already applied — do not re-run against `web/index.html` |
 
 ## Rules worth knowing
 
@@ -66,6 +67,7 @@ are there, and only then offer to delete the old folder. Never delete anything w
   step cannot open paths longer than 260 characters on Windows.
 - **Secrets** are read from the environment or from files named by `*_FILE` settings. Never write a key, a real
   address or a personal path into a tracked file.
-- **Pages** are plain HTML, CSS and JavaScript. Keep the existing palette, no shadows, and hover states that
-  change colour only.
+- **Pages** are plain HTML, CSS and JavaScript. Keep the dark bone/black craft palette (Anton for titles, bone
+  CTAs), avoid box-shadows, and prefer hover states that change colour only. The signed-in shell uses a Mac-style
+  bottom icon dock (`web/index.html`), not a left sidebar.
 - Comments and messages are written in plain language for people who do not program. Keep that tone.

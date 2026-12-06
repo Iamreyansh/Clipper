@@ -66,6 +66,7 @@ def main() -> int:
                 ("no limits by default", ["tests/test_limits.py"]),
                 ("captions never overlap, stuck clips, sentence endings", ["tests/test_stuck.py"]),
                 ("ad breaks and frozen screens", ["tests/test_static.py"]),
+                ("signed-in shell: Mac dock, a11y, no drawer", ["tests/test_ui_shell.py"]),
                 ("answers that are not quite right", ["tests/test_answer.py"]),
                 ("waiting out AI rate limits", ["tests/test_retry.py"]),
                 ("knowing which game a stream is", ["tests/test_games.py"]),

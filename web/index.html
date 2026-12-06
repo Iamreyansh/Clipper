@@ -138,7 +138,14 @@
 .nav-item:hover svg{color:var(--text)!important}
 .nav-item.on{background:rgba(229,230,221,.92)!important;color:var(--brand-ink)!important}
 .nav-item.on svg{color:var(--brand-ink)!important}
-.nav-item .count,.nav-item .working,.nav-item .sb-tag{display:none!important}
+.nav-item .sb-tag{display:none!important}
+.nav-item .count,.nav-item .working{
+  position:absolute!important;top:6px!important;right:6px!important;left:auto!important;
+  width:8px!important;height:8px!important;min-width:8px!important;padding:0!important;margin:0!important;
+  border-radius:50%!important;background:var(--live)!important;color:transparent!important;font-size:0!important;
+  line-height:0!important;overflow:hidden!important;display:block!important;border:0!important;
+}
+.nav-item .working i{display:none!important}
 .nav-item .avatar,.nav-item .cav{width:26px!important;height:26px!important}
 
 /* Hover label floats above icon */
@@ -264,16 +271,14 @@
 </head>
 <body>
 <div class="app" id="app">
-  <aside class="side" aria-label="Sidebar">
-    <div class="side-head"><img class="logo" src="/brand/favicon.svg" alt="SAWPD"><img class="mark" src="/brand/favicon.svg" alt="SAWPD">
-      <button class="icon-btn collapse" data-act="collapse" id="collapseBtn" aria-label="Collapse sidebar"></button></div>
+  <aside class="side" aria-label="Main navigation">
+    <div class="side-head" hidden><img class="logo" src="/brand/favicon.svg" alt="SAWPD"><img class="mark" src="/brand/favicon.svg" alt="SAWPD"></div>
     <nav class="nav" id="nav" aria-label="Main"></nav>
     <div class="side-foot" id="foot"></div>
   </aside>
-  <div class="scrim" data-act="menu"></div>
   <main id="main">
-    <header class="topbar"><button class="icon-btn menu" data-act="menu" id="menuBtn" aria-label="Open menu"></button>
-      <span id="tpic"></span><div class="titles"><h1 id="title"></h1><p id="subtitle"></p></div><nav class="utabs" id="utabs" role="tablist" aria-label="Streamer sections"></nav><div class="row" id="actions"></div></header>
+    <header class="topbar">
+      <span id="tpic"></span><div class="titles"><h1 id="title"></h1><p id="subtitle"></p></div><nav class="utabs" id="utabs" role="tablist" aria-label="Creator sections"></nav><div class="row" id="actions"></div></header>
     <div id="vbanner"></div>
     <div id="heroSlot"></div>
     <div class="content" id="view"></div>
@@ -422,24 +427,24 @@ function startTour() {
   if ($("#tour")) return;
   closePops();
   if (S.view !== "overview") go("overview");
-  // sel: what the step points at.  side: it lives in the sidebar (opened for the step on phones).  dock: where the card sits on phones.
+  // sel: what the step points at.  dock: where the card sits on phones (above the Mac dock).
   const steps = [
     {t: "Welcome to SAWPD", x: `Long videos and live streams go in, captioned vertical clips come out. Here is a quick look around.`,
      chips: [["link", "Paste a link"], ["scissors", "Get clips", 1], ["radio", "Live streams"]]},
     {t: "Start with any video", x: "Paste a YouTube, Twitch or Kick link, or upload a file. SAWPD finds the best moments and makes each one a captioned short.",
      sel: "#addform", dock: "bottom", chips: [["link", "Paste a link"], ["up", "Upload"], ["scissors", "Cut now", 1]]},
     {t: "Creators", x: "See who is live right now and the biggest names. Press Start live cut, or save a creator and SAWPD clips them every time they go live.",
-     sel: '#nav [data-v="discover"]', side: 1, dock: "bottom", chips: [["radio", "Live now", 1], ["plus", "Save"], ["bolt", "Auto-clip"]]},
+     sel: '#nav [data-v="discover"]', dock: "bottom", chips: [["radio", "Live now", 1], ["plus", "Save"], ["bolt", "Auto-clip"]]},
     {t: "Deals", x: "Cutting for a paid deal? Add its logo, hashtags and rules once, and every new cut follows them.",
-     sel: '#nav [data-v="campaigns"]', side: 1, dock: "bottom", chips: [["coins", "Deals", 1], ["sliders", "Rules"], ["check", "Every cut"]]},
+     sel: '#nav [data-v="campaigns"]', dock: "bottom", chips: [["coins", "Deals", 1], ["sliders", "Rules"], ["check", "Every cut"]]},
     {t: "Your creators", x: "Each creator gets a workspace with their channels, settings and clips. SAWPD can record them whenever they go live.",
-     sel: '#nav [data-act="newcreator"]', side: 1, dock: "bottom", chips: [["plusc", "Add creator", 1], ["radio", "Auto-record"]]},
+     sel: '#nav [data-act="newcreator"]', dock: "bottom", chips: [["plusc", "Add creator", 1], ["radio", "Auto-record"]]},
     {t: "Every cut in one place", x: "Library holds everything you have made. Open one to trim clips, change captions or download them.",
-     sel: '#nav [data-v="library"]', side: 1, dock: "bottom", chips: [["film", "Library", 1], ["sliders", "Edit"], ["down", "Download"]]},
+     sel: '#nav [data-v="library"]', dock: "bottom", chips: [["film", "Library", 1], ["sliders", "Edit"], ["down", "Download"]]},
     {t: "The AI picks the moments", x: "This shows which AI this server uses and how much it has worked today. Open it to see what the AI was used for.",
-     sel: "#foot .ai-card", side: 1, dock: "top", chips: [["bolt", "AI", 1], ["chart", "See usage"]]},
-    {t: "Your account and alerts", x: "The bell tells you when clips are ready or a recording ends. Settings, just above, is where you connect the accounts you post to.",
-     sel: "#foot .me", side: 1, dock: "top", chips: [["bell", "Alerts", 1], ["cog", "Setup"], ["plug", "Link channels"]]},
+     sel: "#foot .ai-card", dock: "top", chips: [["bolt", "AI", 1], ["chart", "See usage"]]},
+    {t: "Your account and alerts", x: "The bell tells you when clips are ready or a recording ends. Setup in the dock is where you link the channels you post to.",
+     sel: "#foot .me", dock: "top", chips: [["bell", "Alerts", 1], ["cog", "Setup"], ["plug", "Link channels"]]},
     {t: "You're ready to cut", x: "Paste your first link and press Cut now.",
      chips: [["link", "Paste a link"], ["scissors", "Cut now", 1]]}];
 
@@ -460,16 +465,16 @@ function startTour() {
   const rectOf = () => { const el = steps[i].sel && $(steps[i].sel); if (!el) return null; const r = el.getBoundingClientRect(); return r.width > 1 && r.height > 1 ? r : null; };
 
   function placeCard(r, W, H) {
-    const cw = card.offsetWidth, ch = card.offsetHeight, m = 12, gap = 18, fit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const cw = card.offsetWidth, ch = card.offsetHeight, m = 12, gap = 18, dock = 96, fit = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
     let x = (W - cw) / 2, y = (H - ch) / 2;                                          // no target: the middle of the screen
-    if (r && W < 700) y = steps[i].dock === "top" ? m : H - ch - m;                  // phones: docked away from the target
+    if (r && W < 700) y = steps[i].dock === "top" ? m : Math.max(m, H - ch - dock);  // phones: sit above the Mac dock
     else if (r) {
-      const midY = fit(r.top + r.height / 2 - ch / 2, m, H - ch - m), midX = fit(r.left + r.width / 2 - cw / 2, m, W - cw - m);
+      const midY = fit(r.top + r.height / 2 - ch / 2, m, H - ch - dock), midX = fit(r.left + r.width / 2 - cw / 2, m, W - cw - m);
       if (r.right + gap + cw <= W - m) { x = r.right + gap; y = midY; }              // beside it
       else if (r.left - gap - cw >= m) { x = r.left - gap - cw; y = midY; }
-      else if (r.bottom + gap + ch <= H - m) { x = midX; y = r.bottom + gap; }       // under it
+      else if (r.bottom + gap + ch <= H - dock) { x = midX; y = r.bottom + gap; }    // under it, clear of dock
       else if (r.top - gap - ch >= m) { x = midX; y = r.top - gap - ch; }            // over it
-      else { x = midX; y = r.top + r.height / 2 < H / 2 ? H - ch - m : m; }          // no room: the end that covers least of it
+      else { x = midX; y = r.top + r.height / 2 < H / 2 ? Math.max(m, H - ch - dock) : m; }
     }
     const pos = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
     if (pos !== lastPos) { card.style.transform = lastPos = pos; }
@@ -502,12 +507,12 @@ function startTour() {
     $(".tr-bar i", root).style.width = (i + 1) / steps.length * 100 + "%";
     $(".tr-n", root).textContent = `${i + 1} of ${steps.length}`;
     $(".tr-back", root).disabled = i === 0;
-    const next = $('[data-tour="next"]', root); next.innerHTML = last ? "Start clipping" : `Next${ic("arrowr")}`; next.focus({preventScroll: true});
+    const next = $('[data-tour="next"]', root); next.innerHTML = last ? "Start cutting" : `Next${ic("arrowr")}`; next.focus({preventScroll: true});
     const el = s.sel && $(s.sel);
     if (el && main.contains(el)) {                                                   // scroll only when it is cut off, and only as far as needed
-      const r = el.getBoundingClientRect(), phone = innerWidth < 700, room = card.offsetHeight + 26;   // on phones the docked card takes its end of the screen
+      const r = el.getBoundingClientRect(), phone = innerWidth < 700, room = card.offsetHeight + 26, dock = 96;
       const top = Math.max(main.getBoundingClientRect().top + $(".topbar").offsetHeight + 14, phone && s.dock === "top" ? room : 0);
-      const bottom = innerHeight - (phone && s.dock !== "top" ? room : 14);
+      const bottom = innerHeight - (phone && s.dock !== "top" ? room + dock : dock);
       const by = r.top < top ? r.top - top : r.bottom > bottom ? Math.min(r.bottom - bottom, r.top - top) : 0;
       if (Math.abs(by) > 1) main.scrollBy({top: by, behavior: still ? "auto" : "smooth"});
     } else if (el) el.scrollIntoView({block: "nearest"});
@@ -824,7 +829,7 @@ function moveInd() {
   requestAnimationFrame(() => { ind.style.width = w + "px"; ind.style.transform = `translateX(${x}px)`; });
   lastInd = {x, w};
 }
-function drawShell() {  const nav = (v, icon, label, extra = "") => `<button class="nav-item ${S.view === v ? "on" : ""}" data-act="go" data-v="${esc(v)}" title="${esc(label)}">${icon}<span class="label">${esc(label)}</span>${extra}</button>`;
+function drawShell() {  const nav = (v, icon, label, extra = "") => `<button class="nav-item ${S.view === v ? "on" : ""}" data-act="go" data-v="${esc(v)}" title="${esc(label)}" aria-label="${esc(label)}">${icon}<span class="label" aria-hidden="true">${esc(label)}</span>${extra}</button>`;
   /* Dock: primary destinations only — creators live on the Creators page, not in the bar. */
   put($("#nav"), nav("overview", navIc("home", "overview"), "Stage") +
     nav("library", navIc("film", "library"), "Library", (() => {
@@ -838,13 +843,13 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
     nav("discover", navIc("radio", "discover"), "Creators", S.creators.length ? `<span class="count" title="Your creators">${S.creators.length}</span>` : "") +
     nav("campaigns", navIc("money", "campaigns"), "Deals", S.mc.list.length ? `<span class="count" title="Your deals">${S.mc.list.length}</span>` : "") +
     (postSoon() ? "" : nav("schedule", navIc("cal", "schedule"), "Calendar", schDot())) +
-    `<button class="nav-item" data-act="newcreator" title="Add creator">${ic("plusc")}<span class="label">Add creator</span></button>` +
-    (S.status.user?.role === "admin" && S.status.accounts !== false ? `<a class="nav-item" href="/admin" title="Admin" style="text-decoration:none">${ic("shield")}<span class="label">Admin</span></a>` : ""));
+    `<button class="nav-item" data-act="newcreator" title="Add creator" aria-label="Add creator">${ic("plusc")}<span class="label" aria-hidden="true">Add creator</span></button>` +
+    (S.status.user?.role === "admin" && S.status.accounts !== false ? `<a class="nav-item" href="/admin" title="Admin" aria-label="Admin" style="text-decoration:none">${ic("shield")}<span class="label" aria-hidden="true">Admin</span></a>` : ""));
   const st = S.status;
   const k = S.status.ai;
-  put($("#foot"), (st.user ? nav("styles", ic("sliders"), "Looks") + nav("settings", ic("cog"), "Setup") : "") + (k ? `<button class="ai-card ${S.view === "usage" ? "on" : ""}" data-act="go" data-v="usage" title="${k.ready ? `AI: ${esc(k.provider || "ready")}, ${k.today_calls || 0} calls today` : "The AI is not set up"}">
-      <span class="ai-ic">${ic("bolt")}</span><span class="label">AI usage</span><span class="ai-tx"><small>AI</small><b>${k.ready ? esc(k.provider || "Ready") : "Not set up"}</b></span>${k.ready ? `<span class="ai-n">${(k.today_calls || 0).toLocaleString()} today</span>` : ""}</button>` : "") +
-    (S.status.user ? `<div class="me"><button class="me-btn" data-act="acctmenu" aria-haspopup="menu" aria-expanded="false" title="Account">${meAvatar(S.status.user)}<span class="label">Account</span>
+  put($("#foot"), (st.user ? nav("styles", ic("sliders"), "Looks") + nav("settings", ic("cog"), "Setup") : "") + (k ? `<button class="ai-card ${S.view === "usage" ? "on" : ""}" data-act="go" data-v="usage" title="${k.ready ? `AI: ${esc(k.provider || "ready")}, ${k.today_calls || 0} calls today` : "The AI is not set up"}" aria-label="AI usage">
+      <span class="ai-ic">${ic("bolt")}</span><span class="label" aria-hidden="true">AI usage</span><span class="ai-tx"><small>AI</small><b>${k.ready ? esc(k.provider || "Ready") : "Not set up"}</b></span>${k.ready ? `<span class="ai-n">${(k.today_calls || 0).toLocaleString()} today</span>` : ""}</button>` : "") +
+    (S.status.user ? `<div class="me"><button class="me-btn" data-act="acctmenu" aria-haspopup="menu" aria-expanded="false" title="Account" aria-label="Account">${meAvatar(S.status.user)}<span class="label" aria-hidden="true">Account</span>
       <span class="who">${S.status.accounts === false ? `<b>More</b><span>AI, tour, updates</span>` : `<b>${esc(S.status.user.name)}</b><span>${esc(S.status.user.email)}</span>`}</span></button>
       <button class="icon-btn bell" data-act="bell" title="Alerts" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
   const c = creator();
@@ -908,7 +913,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
 }
 
 /* ---------------------------------------------------------------- Live now
-   Find a streamer and press one button: they become a streamer with auto-record on, so SAWPD records and clips
+   Find a creator and press one button: they become a creator with auto-record on, so SAWPD records and clips
    them every time they go live. Live ones: "Start clipping" (recording starts within seconds). Offline ones: "Save
    streamer" (recording starts by itself the moment they go live).
    Who is live plays in one big player (muted) with a moving list of the others beside it; pick one to watch it.
@@ -971,7 +976,7 @@ function dzSuggest() {
   if (S.creators.length >= 3) return "";          // three streamers in: the space is theirs, suggestions stay on Live now
   const fam = (Array.isArray(S.dz.fam) ? S.dz.fam : []).filter(r => !dzMine(r)).slice(0, 5);
   if (!fam.length) return "";
-  return `<p class="sug-hint">${S.creators.length ? "Suggested for you" : "Popular streamers: tap a name to watch, + to add"}</p>` + fam.map(r => {
+  return `<p class="sug-hint">${S.creators.length ? "Suggested for you" : "Popular creators: tap a name to watch, + to add"}</p>` + fam.map(r => {
     S.dz.index.set(r.key, r);
     const pic = r.pic ? `<img class="avatar${r.live ? " ring" : ""}" src="${esc(r.pic)}" alt="">` : `<span class="avatar${r.live ? " ring" : ""}">${esc(r.name[0].toUpperCase())}</span>`;
     return `<div class="nav-item sug" role="button" tabindex="0" data-act="dzpeek" data-k="${esc(r.key)}" title="${r.live ? "Watch" : "See"} ${esc(r.name)}">${pic}
@@ -1204,16 +1209,16 @@ function dzPlay(k) {
 function myStreamers() {
   const cs = [...S.creators].sort((a, b) => (!!b.live_job - !!a.live_job) || (liveOn(b).length - liveOn(a).length) || a.name.localeCompare(b.name));
   if (!cs.length) return `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>No creators yet</b>Find one and SAWPD clips them every time they go live.
-    <button class="btn primary" style="margin-top:12px" data-act="go" data-v="discover" data-t="find">${ic("search")}Find streamers</button></div>`;
+    <button class="btn primary" style="margin-top:12px" data-act="go" data-v="discover" data-t="find">${ic("search")}Find creators</button></div>`;
   const n = cs.length;
-  return `<div class="mc-top"><b>${n} streamer${n === 1 ? "" : "s"}</b><button class="btn sm" data-act="newcreator">${ic("plus")}Add by link</button></div>
+  return `<div class="mc-top"><b>${n} creator${n === 1 ? "" : "s"}</b><button class="btn sm" data-act="newcreator">${ic("plus")}Add by link</button></div>
     <div class="card mc-card"><div class="scroll"><table class="mc-table ms-table">
-      <tr><th>Streamer</th><th>Now</th><th>Auto-record</th><th>Campaign</th><th class="num">Videos</th><th class="num">Clips</th><th></th></tr>
+      <tr><th>Creator</th><th>Now</th><th>Auto-record</th><th>Campaign</th><th class="num">Videos</th><th class="num">Clips</th><th></th></tr>
       ${cs.map(c => { const js = S.jobs.filter(j => j.creator === c.id), clips = js.reduce((t, j) => t + j.clips.filter(x => x.status === "done").length, 0);
         const cp = S.mc.list.find(e => e.key === c.campaign_use), on = liveOn(c);
         const now = c.live_job ? `<span class="ms-st rec"><i></i>Recording</span>` : on.length ? `<span class="ms-st live"><i></i>Live${on[0][1].viewers ? " · " + fmtK(on[0][1].viewers) : ""}</span>` : `<span class="ms-st">Offline</span>`;
         return `<tr data-act="go" data-v="c:${esc(c.id)}" tabindex="0">
-          <td data-l="Streamer"><span class="mc-name">${cav(c)}<b title="${esc(c.name)}">${esc(c.name)}</b></span></td>
+          <td data-l="Creator"><span class="mc-name">${cav(c)}<b title="${esc(c.name)}">${esc(c.name)}</b></span></td>
           <td data-l="Now">${now}</td>
           <td data-l="Auto-record">${c.auto_watch ? `<span class="mc-ok">${ic("check")}On</span>` : `<span class="faint">Off</span>`}</td>
           <td data-l="Campaign">${cp ? `<span class="ms-cp cc${cp.color}"><i></i>${esc(cp.name)}</span>` : `<span class="faint">None</span>`}</td>
@@ -1221,7 +1226,7 @@ function myStreamers() {
           <td class="mc-go">${ic("arrowr")}</td></tr>`; }).join("")}</table></div></div>`;
 }
 function discoverPage() {
-  return `<div class="dz-bar"><label class="dz-search">${ic("search")}<input id="dz_q" type="search" autocomplete="off" placeholder="Search any streamer: Kai Cenat, IShowSpeed, Marlon…" aria-label="Search streamers"></label>
+  return `<div class="dz-bar"><label class="dz-search">${ic("search")}<input id="dz_q" type="search" autocomplete="off" placeholder="Search any creator: Kai Cenat, IShowSpeed, Marlon…" aria-label="Search creators"></label>
       <div class="dz-tools"><span class="dz-tools" id="dz_kinds"></span><select id="dz_lang" aria-label="Language"></select></div></div>
     <section class="dz-sec" id="dz_ressec" hidden><div class="dz-head"><h3 id="dz_resh">Results</h3></div><div id="dz_res"></div></section>
     <section class="dz-sec"><div class="dz-head"><div><h3><span class="live-dot"></span>Live right now</h3><p>Pick one to watch.</p></div></div>
@@ -1271,7 +1276,7 @@ function drawHomeLive() {
     <section class="hl"><div class="dz-head"><div><h3>Creators to watch</h3><p>Save one and it's clipped when they go live.</p></div>
       <button class="btn sm" data-act="go" data-v="discover">${ic("search")}Find a creator</button></div><div class="hl-fam"></div></section>`;
   const ready = Array.isArray(S.dz.fam) || Array.isArray(S.dz.live), live = ready ? dzTrending() : [];
-  put(box.querySelector(".hl-sk"), !ready ? `<div class="dz-sk fp-sk"></div>` : live.length ? "" : `<div class="dz-empty">Nobody big is live right now. Save a streamer below and SAWPD clips them the moment they go live.</div>`);
+  put(box.querySelector(".hl-sk"), !ready ? `<div class="dz-sk fp-sk"></div>` : live.length ? "" : `<div class="dz-empty">Nobody big is live right now. Save a creator below and SAWPD clips them the moment they go live.</div>`);
   dzFill($("#fp_home"), live);
   put(box.querySelector(".hl-fam"), !ready ? dzSk(5, "fc-grid") : `<div class="fc-grid">${dzOffline().slice(0, 10).map(dzFamCard).join("")}</div>`);
 }
@@ -1282,7 +1287,7 @@ function drawDiscover() {
   put($("#dz_resh"), `Results for “${esc(S.dz.q.trim())}”`);
   const resLive = Array.isArray(res) ? res.filter(r => r.live) : [], resOff = Array.isArray(res) ? res.filter(r => !r.live) : [];
   put($("#dz_res"), !res ? "" : res === "busy" ? `<div class="dz-msg">Searching…</div>` : res.err ? `<div class="dz-msg">${esc(res.err)}</div>`
-    : !res.length ? `<div class="dz-msg">No streamer found with that name. Try their channel name as it is on Twitch or Kick.</div>`
+    : !res.length ? `<div class="dz-msg">No creator found with that name. Try their channel name as it is on Twitch or Kick.</div>`
     : (resLive.length ? `<div class="lc-grid">${resLive.map(dzLiveCard).join("")}</div>` : "") + (resOff.length ? `<div class="fc-grid"${resLive.length ? ` style="margin-top:14px"` : ""}>${resOff.map(dzFamCard).join("")}</div>` : ""));
   put($("#dz_kinds"), [["gaming", "Gaming"], ["all", "Everything"]].map(([k, l]) => `<button class="chip${S.dz.kind === k ? " on" : ""}" data-act="dzkind" data-g="${k}">${l}</button>`).join(""));
   const langs = S.dz.langs || {en: "English", any: "Any language"};
@@ -1409,7 +1414,7 @@ function campPage(e, u) {
 }
 function cpgVideos(e) {      // every video and recording made for this campaign, newest first, with its clips
   const js = S.jobs.filter(j => j.campaign === e.key);
-  if (!js.length) return `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>No videos yet</b>Pick this campaign for a streamer, or when you add a video. Its videos show here.</div>`;
+  if (!js.length) return `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>No videos yet</b>Pick this campaign for a creator, or when you add a video. Its videos show here.</div>`;
   return js.map(j => {
     const cr = S.creators.find(x => x.id === j.creator), clips = j.clips.filter(c => c.status !== "dropped");
     return `<section class="cpg-job"><div class="cpg-jh"><b>${esc(j.title || j.source?.name || "Video")}</b><span>${cr ? esc(cr.name) + " · " : ""}${clips.length} clip${clips.length === 1 ? "" : "s"}${j.status === "live" ? " · recording" : ["queued", "running"].includes(j.status) ? " · working" : ""}</span></div>
@@ -1489,7 +1494,7 @@ function drawCampaigns() {
 }
 // Home: the four most popular campaigns, under the live streams
 /* ---------------------------------------------------------------- Rising now
-   Your streamers' newest YouTube videos, the ones gaining views fastest first (studio/rising.py), each one click
+   Your creators' newest YouTube videos, the ones gaining views fastest first (studio/rising.py), each one click
    away from being clipped with that streamer's own settings. */
 const riseOn = () => S.creators.some(c => c.channels?.youtube);
 async function loadRising() {
@@ -1515,7 +1520,7 @@ function drawRising() {
   const r = S.rise, vs = Array.isArray(r?.videos) ? r.videos.slice(0, 8) : [];
   put(box, `<section class="hl"><div class="dz-head"><div><h3>Rising now</h3><p>Your creators' newest videos, fastest-growing first.</p></div></div>
     ${!r ? dzSk(4, "lc-grid") : r.err ? `<div class="dz-empty">${esc(r.err)}</div>`
-      : !vs.length ? `<div class="dz-empty">No new videos from your streamers in the last two weeks.</div>` : `<div class="lc-grid">${vs.map(riseCard).join("")}</div>`}
+      : !vs.length ? `<div class="dz-empty">No new videos from your creators in the last two weeks.</div>` : `<div class="lc-grid">${vs.map(riseCard).join("")}</div>`}
     ${r?.failed?.length ? `<p class="sub" style="margin-top:8px">Couldn't read ${esc(r.failed.join(", "))} from YouTube just now.</p>` : ""}</section>`);
 }
 function drawHomeCamps() {
@@ -1531,7 +1536,7 @@ function cpMenu(id) {           // the creators a campaign can go to, as they ar
   const rows = S.creators.map(c => camps(c).some(e => e.id === id)
     ? `<div class="pick-opt off" aria-disabled="true">${av(c)}<span class="pl">${esc(c.name)}</span><small class="ph">Added</small></div>`
     : `<button type="button" class="pick-opt" role="option" data-v="${esc(c.id)}" aria-selected="false">${av(c)}<span class="pl">${esc(c.name)}</span>${ic("check").replace("<svg", '<svg class="tick"')}</button>`).join("");
-  return (S.creators.length ? `<p class="pick-head">Add to</p>${rows}` : `<p class="pick-empty">No creators yet. Add the streamer you clip, then pick them here.</p>`)
+  return (S.creators.length ? `<p class="pick-head">Add to</p>${rows}` : `<p class="pick-empty">No creators yet. Add the creator you clip, then pick them here.</p>`)
     + `<button type="button" class="pick-new" data-act="newcreator"><span class="av">${ic("plus")}</span>Add creator</button>`;
 }
 document.addEventListener("click", e => {      // before the menu opens (capture): fill it, and open it upwards near the bottom
@@ -1679,7 +1684,7 @@ function setLang(v) {   // when the creator is changed in the add bar, their lan
 document.addEventListener("change", e => { if (e.target.id === "o_creator") setLang(S.creators.find(x => x.id === e.target.value)?.lang || "en"); });
 const CAP_LOOK = {bounce:{font:"'Archivo Black'", hl:"#FFFF00", up:true}, hype:{font:"Anton", hl:"#FF3C3C", up:true}, clean:{font:"Poppins", hl:"#6BD7FF", up:false, w:800}};
 function capPrev(k) {
-  const s = CAP_LOOK[k] || {font:"inherit", hl:"#FF8B33", up:true};
+  const s = CAP_LOOK[k] || {font:"inherit", hl:"#46E0FF", up:true};
   const t = s.up ? ["CLIP", "THIS"] : ["Clip", "this"];
   return `<span class="cap-prev" style="font-family:${s.font},sans-serif;font-weight:${s.w || 400}">${t[0]}&nbsp;<b style="color:${s.hl}">${t[1]}</b></span>`;
 }
@@ -1689,7 +1694,7 @@ function picker(id, aria, items, val) {
   const av = x => x.img ? `<img class="av" src="${x.img}" alt="">` : `<span class="av">${x.icon ? ic(x.icon) : esc((x.label || "?").trim().slice(0, 1).toUpperCase())}</span>`;
   return `<div class="pick"><input type="hidden" id="${id}" value="${esc(cur.v)}">
     <button type="button" class="chip pick-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(aria)}">${cur.prev ? `<span class="tpm">${cur.prev}</span>` : ic(cur.icon || "user")}<span class="pv">${esc(cur.label)}</span>${ic("caret").replace("<svg", '<svg class="car"')}</button>
-    <div class="pick-menu${items.some(x => x.prev) ? " tpl-menu" : ""}" role="listbox">${items.map(x => `<button type="button" class="pick-opt" role="option" data-v="${esc(x.v)}" aria-selected="${String(x.v) === String(cur.v)}">${x.prev ? `<span class="av tpm">${x.prev}</span>` : av(x)}<span class="pl">${esc(x.label)}</span>${ic("check").replace("<svg", '<svg class="tick"')}</button>`).join("")}${items.some(x => x.prev) ? `<button type="button" class="pick-new" data-act="gotpls"><span class="av">${ic("sliders")}</span>Edit styles</button>` : ""}${id === "o_creator" ? `${items.length < 2 ? `<p class="pick-empty">No creators yet. Add one to keep each streamer's clips, settings and accounts together.</p>` : ""}<button type="button" class="pick-new" data-act="newcreator"><span class="av">${ic("plus")}</span>Add creator</button>` : ""}</div></div>`;
+    <div class="pick-menu${items.some(x => x.prev) ? " tpl-menu" : ""}" role="listbox">${items.map(x => `<button type="button" class="pick-opt" role="option" data-v="${esc(x.v)}" aria-selected="${String(x.v) === String(cur.v)}">${x.prev ? `<span class="av tpm">${x.prev}</span>` : av(x)}<span class="pl">${esc(x.label)}</span>${ic("check").replace("<svg", '<svg class="tick"')}</button>`).join("")}${items.some(x => x.prev) ? `<button type="button" class="pick-new" data-act="gotpls"><span class="av">${ic("sliders")}</span>Edit styles</button>` : ""}${id === "o_creator" ? `${items.length < 2 ? `<p class="pick-empty">No creators yet. Add one to keep each creator's clips, settings and accounts together.</p>` : ""}<button type="button" class="pick-new" data-act="newcreator"><span class="av">${ic("plus")}</span>Add creator</button>` : ""}</div></div>`;
 }
 function stepper(id, label, val, min, max, step, unit) {
   return `<div class="nstep"><span>${esc(label)}</span><div class="ctl">
@@ -1878,7 +1883,7 @@ function onLink(input) {
   clearTimeout(linkTimer);
   const A = att(), raw = input.value.trim(), u = pickLink(raw) || raw;
   if (!u) { A.note = null; return drawAtt(); }
-  if (isChannel(u)) { A.note = "That's a channel, not a video. To clip their live streams, add them as a streamer and press Start recording."; return drawAtt(); }
+  if (isChannel(u)) { A.note = "That's a channel, not a video. To clip their live streams, add them as a creator and press Start recording."; return drawAtt(); }
   if (!looksLink(u)) { A.note = u.length > 10 ? "Paste a full YouTube, Twitch or Kick video link." : null; return drawAtt(); }
   A.note = null; drawAtt();
   if (fullLink(u)) return takeLink(A, u, input);
@@ -2301,7 +2306,7 @@ function drawJobs() {
     list = list.filter(j => j.status !== "live"); }
   if (!list.length) {
     root.querySelectorAll("section").forEach(e => e.remove());
-    if (!$(".empty", root)) root.innerHTML = `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>${cid ? "No clips for this streamer yet" : "No videos yet"}</b>${cid ? "Start recording their stream, or paste a link to one of their videos above." : "Paste a link above and the studio will find the best moments and turn them into clips."}</div>`;
+    if (!$(".empty", root)) root.innerHTML = `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>${cid ? "No clips for this creator yet" : "No videos yet"}</b>${cid ? "Start recording their stream, or paste a link to one of their videos above." : "Paste a link above and the studio will find the best moments and turn them into clips."}</div>`;
     return;
   }
   $(".empty", root)?.remove();
@@ -2347,10 +2352,10 @@ function drawCreatorForm() {
       <div class="chans">${channelRows(c)}</div>
       <div class="fields" style="margin-top:14px"><label class="sw span"><input type="checkbox" data-k="auto_watch" ${c.auto_watch ? "checked" : ""}><span>Record automatically when they go live<small>Checks straight away, then every two minutes.</small></span></label>
         <label class="f">Language they speak<select data-k="lang">${opts(Object.fromEntries(Object.keys(speechLangs()).map(k => [k, langName(k)])), c.lang || "en")}</select><small class="sub" style="font-weight:400">Used for live recordings and as the choice for their videos.${(c.lang && c.lang !== "en" && speechLangs()[c.lang]?.state !== "ready") ? "." : ""}</small></label></div></div>
-    <div class="card"><h2>How the AI decides</h2><p class="help">Two separate AI checks. The words judge reads only what was said. The reaction judge sees only how loud the streamer got and how busy chat was, never the words.</p>
+    <div class="card"><h2>How the AI decides</h2><p class="help">Two separate AI checks. The words judge reads only what was said. The reaction judge sees only how loud the creator got and how busy chat was, never the words.</p>
       <div class="fields">
         <label class="f">Check the live stream every<select data-k="ai_every_min">${opts({1:"1 minute", 2:"2 minutes", 3:"3 minutes", 5:"5 minutes", 10:"10 minutes"}, c.ai_every_min || 1)}</select><small class="sub" id="costhint" style="font-weight:400">${costHint(c.ai_every_min)}</small></label>
-        <p class="help span" style="margin:0">On top of that, the AI looks straight away at three signals: the streamer gets much louder than usual, chat gets much faster than usual (Twitch and Kick; only how many messages, never what they say), or someone says "clip it".</p>
+        <p class="help span" style="margin:0">On top of that, the AI looks straight away at three signals: the creator gets much louder than usual, chat gets much faster than usual (Twitch and Kick; only how many messages, never what they say), or someone says "clip it".</p>
         <label class="f">A jump means louder or faster chat than usual by<select data-k="auto_jump_pct">${opts({30:"30% (looks more often)", 60:"60% (default)", 100:"100% (twice as busy)", 200:"200% (only big moments)"}, [30, 60, 100, 200].includes(Number(c.auto_jump_pct)) ? c.auto_jump_pct : 60)}</select></label>
         <label class="f">Most live clips per hour<input data-k="live_per_hour" type="number" min="1" max="60" value="${c.live_per_hour}"></label>
         <label class="f">Make a clip when<select data-k="decide_mode">${opts({both:"Both judges say yes", either:"Both say yes, or the words judge is very sure (90+)"}, c.decide_mode)}</select></label>
@@ -2362,11 +2367,11 @@ function drawCreatorForm() {
         <label class="f">Review every<select data-k="live_review_min">${opts({10:"10 minutes", 11:"11 minutes", 12:"12 minutes", 13:"13 minutes", 14:"14 minutes", 15:"15 minutes"}, c.live_review_min || 10)}</select></label>
         <label class="f">What the review should look for<input data-k="live_review_focus" maxlength="300" value="${esc(c.live_review_focus || "")}" placeholder="Left empty, any strong moment"></label>
       </div></div>
-    <div class="card"><h2>Streamer cam</h2><div id="camcard">${camCard(c)}</div></div>
+    <div class="card"><h2>Creator cam</h2><div id="camcard">${camCard(c)}</div></div>
     <div class="card"><h2>Clips</h2>
       <div class="fields"><div class="f">Style${tplChip("cf_tpl", tplOf(c.template) ? c.template : S.tpl.default, {k: "template"})}</div>
         <label class="sw span"><input type="checkbox" data-k="captions" ${c.captions === false ? "" : "checked"}>Generate captions</label>
-        <label class="f">Game<input data-k="game" value="${esc(c.game || "")}" placeholder="Read from the title"><small class="sub" style="font-weight:400">Left empty, the game is read from the stream's title. Set it for a streamer whose title says nothing: GTA 6, Fortnite, Elden Ring.</small></label>
+        <label class="f">Game<input data-k="game" value="${esc(c.game || "")}" placeholder="Read from the title"><small class="sub" style="font-weight:400">Left empty, the game is read from the stream's title. Set it for a creator whose title says nothing: GTA 6, Fortnite, Elden Ring.</small></label>
         <label class="f">Shortest clip (seconds)<input data-k="min_len" type="number" value="${c.min_len}"></label>
         <label class="f">Longest clip (seconds)<input data-k="max_len" type="number" value="${c.max_len}"></label>
         <label class="f">Clips per video<input data-k="max_clips" type="number" value="${c.max_clips}"></label>
@@ -2374,16 +2379,16 @@ function drawCreatorForm() {
         <label class="f span">Description for every clip<textarea data-k="description_text" rows="3" maxlength="2000" placeholder="Left empty, the AI writes a different one for each clip">${esc(c.description_text || "")}</textarea><small class="sub" style="font-weight:400">Written once, used as the description of every clip of this creator, exactly as typed. It is posted as it is, without the AI's hashtags.</small></label>
         <label class="f">Minutes of live stream to keep<input data-k="buffer_min" type="number" value="${c.buffer_min}"></label></div></div>
     ${postSoon() ? `<div class="card"><h2>Posting</h2>${soonBox()}</div>` : ""}
-    <div class="card"${postSoon() ? " hidden" : ""}><h2>Posting</h2><p class="help">${A.length ? "Choose the accounts this creator's clips go to. One account can be shared by several streamers." : "No accounts are connected yet. Connect one in Settings, then come back."}</p>
+    <div class="card"${postSoon() ? " hidden" : ""}><h2>Posting</h2><p class="help">${A.length ? "Choose the accounts this creator's clips go to. One account can be shared by several creators." : "No accounts are connected yet. Connect one in Settings, then come back."}</p>
       ${A.length ? `<div class="row" style="margin-bottom:16px">${A.map(a => `<label class="ck"><input type="checkbox" data-acc value="${esc(a.id)}" ${c.accounts.includes(a.id) ? "checked" : ""}>${esc(a.label)} · ${esc(a.name)}</label>`).join("")}</div>` : `<button class="btn" data-act="go" data-v="settings" style="margin-bottom:16px">${ic("cog")}Open Settings</button>`}
       <div class="fields"><label class="sw span"><input type="checkbox" data-k="autopost" ${c.autopost ? "checked" : ""}><span>Post new clips automatically<small>Clips that score high enough go out without you approving them.</small></span></label>
         <label class="f">Only auto-post clips scoring at least<input data-k="post_min_score" type="number" min="0" max="100" value="${c.post_min_score}"></label>
         <label class="f">Minutes between posts on one account<input data-k="post_gap_min" type="number" value="${c.post_gap_min}"></label>
         <label class="f">Most posts per account per day<input data-k="daily_cap" type="number" value="${c.daily_cap}"></label>
-        <label class="f span">Line added to every post (tag the streamer, a link, a disclosure)<input data-k="post_footer" value="${esc(c.post_footer || "")}" placeholder="Clipped from @streamer · #ad"></label>
+        <label class="f span">Line added to every post (tag the creator, a link, a disclosure)<input data-k="post_footer" value="${esc(c.post_footer || "")}" placeholder="Clipped from @creator · #ad"></label>
         <label class="f">Who can see posts (YouTube, TikTok)<select data-k="privacy">${opts({public:"Public", unlisted:"Unlisted", private:"Private"}, c.privacy)}</select></label></div></div>
-    <div class="card danger-card"><h2>Delete this streamer</h2><p class="help">Removes ${esc(c.name)}, their settings and every video and clip filed under them. This cannot be undone.</p>
-      <button class="btn danger" data-act="delcreator">${ic("trash")}Delete streamer</button></div>
+    <div class="card danger-card"><h2>Delete this creator</h2><p class="help">Removes ${esc(c.name)}, their settings and every video and clip filed under them. This cannot be undone.</p>
+      <button class="btn danger" data-act="delcreator">${ic("trash")}Delete creator</button></div>
     <div class="savebar" id="savebar"><span>${ic("warn")}You have unsaved changes</span><button class="btn ghost" data-act="cdiscard">Discard</button><button class="btn primary" data-act="csave">${ic("check")}Save changes</button></div>`;
 }
 /* ---------- campaigns on a creator. A creator can be clipped for several campaigns; each has its own logo, small
@@ -2392,7 +2397,7 @@ function drawCreatorForm() {
 S.cpd = {};      // listed campaign id -> its brief as its own page gives it ({busy} while asked for, {err} when it can't be read)
 // The account's campaigns ("My campaigns"), set up once and used by any streamer, video or recording.
 // camps(c): the ones a streamer uses (LIBC, the campaign pages' stand-in, gets them all).
-const LIBC = {id: "", name: "Your streamer", post_footer: "", campaign_keys: [], lib: true};
+const LIBC = {id: "", name: "Your creator", post_footer: "", campaign_keys: [], lib: true};
 S.mc ||= {list: [], usage: {}, at: 0};
 const camps = c => c === LIBC || !c ? S.mc.list : (c.campaign_keys || []).map(k => S.mc.list.find(e => e.key === k)).filter(Boolean);
 async function loadMyCamps() {
@@ -2601,7 +2606,7 @@ function campFlow(c, e) {
   const tot = one ? t : all.reduce((a, {x, y}) => { const k = campStats(x, y); return {made: a.made + k.made, planned: a.planned + k.planned, posted: a.posted + k.posted}; }, {made: 0, planned: 0, posted: 0});
   const steps = [
     ["money", "Pick", "A brand pays you for every 1,000 views your clips get.", one ? "Picked" : all.length ? `${all.length} picked` : "", one || all.length > 0],
-    ["user", "Add to streamer", "Its logo, text and hashtags go on that streamer's clips.", one ? `For ${c.name}` : all.length ? "Added" : "", one || all.length > 0],
+    ["user", "Add to creator", "Its logo, text and hashtags go on that creator's clips.", one ? `For ${c.name}` : all.length ? "Added" : "", one || all.length > 0],
     ["check", "Set it up", "Add its logo and hashtags, then save.", one ? (e.ready === false ? "" : "Ready") : all.some(({y}) => y.ready !== false) ? "Ready" : "", one ? e.ready !== false : all.some(({y}) => y.ready !== false)],
     ["scissors", "Cut now", "From a live stream or a video. SAWPD picks the best moments.", tot.made ? `${tot.made} made` : "", tot.made > 0],
     ["cal", "Post", "Plan when each clip goes out on YouTube, Instagram and TikTok.", tot.posted ? `${tot.posted} posted` : tot.planned ? `${tot.planned} planned` : "", tot.posted > 0],
@@ -2727,7 +2732,7 @@ async function saveCreator(quiet) {
 function drawLog() {
   const c = creator();
   put($("#clog"), c && c.log.length ? `<div class="card"><div class="log">${c.log.map(l => `<div><time>${when(l.t)}</time><span>${esc(l.msg)}</span></div>`).join("")}</div></div>`
-    : `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Nothing has happened yet</b>Recordings, clips and posts for this streamer will be listed here.</div>`);
+    : `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>Nothing has happened yet</b>Recordings, clips and posts for this creator will be listed here.</div>`);
 }
 
 /* ============================================================ overview */
@@ -2755,7 +2760,7 @@ function nextSteps(o) {
   if (!S.creators.length) st.push(["Add your first creator", "Give each creator their own workspace, settings and folder.", "newcreator"]);
   if (!S.jobs.length) st.push(["Make your first cuts", "Paste a video link in the box above.", "focusurl"]);
   if (!S.accounts.length && !postSoon()) st.push(["Link a posting channel", "YouTube, Instagram or TikTok, in one click.", "go:settings"]);
-  if (S.creators.length && !S.creators.some(c => c.auto_watch)) st.push(["Turn on auto-record", "Record by itself whenever a streamer goes live.", "go:c:" + S.creators[0].id + ":setup"]);
+  if (S.creators.length && !S.creators.some(c => c.auto_watch)) st.push(["Turn on auto-record", "Record by itself whenever a creator goes live.", "go:c:" + S.creators[0].id + ":setup"]);
   return st;
 }
 function drawOverview() {
@@ -2781,12 +2786,12 @@ function drawOverview() {
     ${steps.length ? `<div class="card"><div class="card-head"><div><h2>Get going</h2></div></div>
       <div class="steps across">${steps.map((x, i) => `<button class="step" data-act="step" data-to="${esc(x[2])}"><span class="n">${i + 1}</span><span><b>${esc(x[0])}</b><span class="d">${esc(x[1])}</span></span>${ic("arrowr")}</button>`).join("")}</div></div>` : ""}
     <div class="card"><div class="card-head"><div><h2>Creators</h2></div></div>
-      ${o.creators.length ? `<div class="scroll"><table><tr><th>Streamer</th><th>Status</th><th>Auto-post</th><th class="num">Clips today</th><th class="num">Posted today</th><th class="num">Waiting</th><th class="num">Failed</th><th class="num">Views</th><th class="num">Est. $</th></tr>
+      ${o.creators.length ? `<div class="scroll"><table><tr><th>Creator</th><th>Status</th><th>Auto-post</th><th class="num">Clips today</th><th class="num">Posted today</th><th class="num">Waiting</th><th class="num">Failed</th><th class="num">Views</th><th class="num">Est. $</th></tr>
       ${o.creators.map(r => `<tr><td><a class="lnk" href="#" data-act="go" data-v="c:${esc(r.id)}">${esc(r.name)}</a></td><td>${state(r)}</td><td>${r.autopost ? `<span class="pill ok">On</span>` : `<span class="pill">Off</span>`}</td><td class="num">${r.clips_today} <span class="sub">/ ${r.clips_total}</span></td><td class="num">${r.posted_today} <span class="sub">/ ${r.posted_total}</span></td><td class="num">${r.queued}</td><td class="num">${r.failed}</td><td class="num">${r.views.toLocaleString()}</td><td class="num">${r.earnings.toFixed(2)}</td></tr>`).join("")}</table></div>`
-      : `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>No creators yet</b>Add one to give each streamer their own workspace.</div>`}</div>
+      : `<div class="empty"><img src="/brand/favicon.svg" alt=""><b>No creators yet</b>Add one to give each creator their own workspace.</div>`}</div>
     <div class="card"${postSoon() ? " hidden" : ""}><div class="card-head"><div><h2>Outbox</h2><p class="sub">${o.paused ? "Paused. Recording and clipping carry on; nothing is posted." : "Queued clips go out at their scheduled time."}</p></div>
         <button class="btn ${o.paused ? "primary" : ""}" data-act="pause">${ic(o.paused ? "play" : "pause")}${o.paused ? "Resume posting" : "Pause all posting"}</button></div>
-      ${o.posts.length ? `<div class="scroll"><table class="stack"><tr><th>When</th><th>Clip</th><th>Streamer</th><th>Account</th><th class="num">Views</th><th></th></tr>
+      ${o.posts.length ? `<div class="scroll"><table class="stack"><tr><th>When</th><th>Clip</th><th>Creator</th><th>Account</th><th class="num">Views</th><th></th></tr>
       ${o.posts.map(p => `<tr><td data-l="Status">${pst(p)}</td><td data-l="Clip" class="c-main">${p.url ? `<a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>` : esc(p.title)}${p.error ? `<div class="err" style="margin:2px 0 0">${esc(p.error)}</div>` : ""}</td><td data-l="Creator">${esc(p.creator_name || "None")}</td><td data-l="Account">${esc(p.account_name)}</td><td data-l="Views" class="num">${p.views ?? "–"}</td>
         <td class="c-act" style="text-align:right">${p.status === "scheduled" ? `<button class="btn sm" data-act="pcancel" data-id="${p.id}">Cancel</button>` : p.status === "failed" ? `<button class="btn sm" data-act="pretry" data-id="${p.id}">Retry</button>` : ""}</td></tr>`).join("")}</table></div>`
       : `<p class="help">Nothing queued or posted yet.</p>`}</div>`);
@@ -2951,7 +2956,7 @@ function schPick() {      // the filters and the clip grid
   const cps = [...new Map(all.filter(x => x.cp).map(x => [x.cp.key, x.cp])).values()];
   if (f.job && !jobsIn.some(j => j.id === f.job)) f.job = "";
   const opt = (k, first, list) => `<select data-sf="${k}" aria-label="${esc(first)}"><option value="">${esc(first)}</option>${list.map(([v, l]) => `<option value="${esc(v)}"${f[k] === v ? " selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
-  put($("#schfs"), `${crs.length > 1 ? opt("cr", "All streamers", crs.map(c => [c.id, c.name])) : ""}
+  put($("#schfs"), `${crs.length > 1 ? opt("cr", "All creators", crs.map(c => [c.id, c.name])) : ""}
     ${jobsIn.length > 1 ? opt("job", "All videos", jobsIn.map(j => [j.id, (j.title || j.source?.name || "Video").slice(0, 60)])) : ""}
     ${cps.length ? opt("camp", "Any campaign", [["-", "No campaign"], ...cps.map(c => [c.key, c.name])]) : ""}
     <select data-sf="sort" aria-label="Sort"><option value="new"${f.sort === "new" ? " selected" : ""}>Newest</option><option value="score"${f.sort === "score" ? " selected" : ""}>Best score</option><option value="fresh"${f.sort === "fresh" ? " selected" : ""}>Not scheduled first</option></select>`);
@@ -3405,7 +3410,7 @@ function tplPrev(look, o = {}) {
   const real = sc ? (o.video === "full" ? tplVid(view) : `<img src="${tplSrc("jpg")}" alt="" decoding="async" style="${view}">`) : "";
   // corners: % of the cam box's shorter side (50: fully round), as the clip draws them
   const cs = look.cam_style || {}, cst = (cs.r && m ? `border-radius:${tplPx(Math.min(cs.r, 50) / 100 * Math.min(m.w * 10.8, m.h * 19.2))};` : "") + (cs.bw ? `--cb:inset 0 0 0 ${tplPx(cs.bw)} #${cs.bc || "FFFFFF"};` : "");
-  const cam = m ? `<div class="tp9-cam${o.edit ? " drag" : ""}${g.stack ? " stack" : ""}${real ? " real" : ""}${cs.r || cs.bw ? " styled" : ""}" data-drag="cam" data-name="Streamer cam" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;${cst}">${real || CAM_ART}${o.mini ? "" : "<b>Streamer cam</b>"}${o.edit ? `${RS}` : ""}</div>` : "";
+  const cam = m ? `<div class="tp9-cam${o.edit ? " drag" : ""}${g.stack ? " stack" : ""}${real ? " real" : ""}${cs.r || cs.bw ? " styled" : ""}" data-drag="cam" data-name="Creator cam" style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%;${cst}">${real || CAM_ART}${o.mini ? "" : "<b>Creator cam</b>"}${o.edit ? `${RS}` : ""}</div>` : "";
   const hf = h.font || "Poppins ExtraBold", hst = `top:${pct(hookY)};font-family:'pcf ${esc(hf)}',sans-serif;font-size:${tplPx((h.size || 96) * (S.tpl.hk?.[hf] || 1) * (S.tpl.em?.[hf] || .57))};color:#${h.color || "0E1014"};`
     + (h.bg === false ? "background:none;" : `background:#${h.bgc || "FFFFFF"};`)
     + ((h.outline ?? (h.bg === false ? 6 : 0)) ? `-webkit-text-stroke:${tplPx((h.outline ?? 6) * 2)} #000;paint-order:stroke fill;` : "-webkit-text-stroke:0;");
@@ -3699,12 +3704,12 @@ function tplCtl() {
     const m = E.look.cam, at = (k, l, v) => `<button type="button" class="btn sm${m && JSON.stringify(m) === JSON.stringify(v) ? " primary" : ""}" data-act="tplcam" data-k="${k}">${l}</button>`;
     const pre = presets(LAYOUT_PRESETS, E.look, v => ({...E.look, ...v, hook: {...E.look.hook, show: false}}));
     box.innerHTML = `${pre}<div class="tpe-sec"><h4>Video</h4><div class="tpe-lays">${lay}</div>${m && tplGeo(E.look).stack ? `<p class="tpe-note">The cam fills the full width, so the game fills the rest of the screen.</p>` : ""}${pod ? `<p class="tpe-note">For podcasts: two people on screen are shown one above the other, one person fills the screen. It switches by itself with the camera.</p>` : ""}</div>
-      ${pod ? "" : `<div class="tpe-sec"><h4>Streamer cam</h4>${m ? `<p class="tpe-note">Your streamer's camera goes in this box. Drag it to move it, pull its corner to resize it.</p>
+      ${pod ? "" : `<div class="tpe-sec"><h4>Creator cam</h4>${m ? `<p class="tpe-note">Your creator's camera goes in this box. Drag it to move it, pull its corner to resize it.</p>
         <div class="tpe-cam">${at("top", "Top half", CAM_AT.top)}${at("bottom", "Bottom half", CAM_AT.bottom)}${at("corner", "Corner", CAM_AT.corner)}<span class="grow"></span><button type="button" class="btn sm ghost" data-act="tplcam" data-k="off">${ic("trash")}Remove</button></div>
         ${range("cam_style.r", "Rounded corners", 0, 50, E.look.cam_style.r, v => Number(v) >= 50 ? "Round" : Number(v) ? v + "%" : "None")}
         ${range("cam_style.bw", "Border", 0, 24, E.look.cam_style.bw, v => v ? v + " px" : "None")}
         ${E.look.cam_style.bw ? colors("cam_style.bc", "Border colour") : ""}`
-        : `<p class="tpe-note">Put the streamer's camera in the clip. SAWPD finds it in their stream by itself.</p><button type="button" class="btn" data-act="tplcam" data-k="top">${ic("plus")}Add streamer cam</button>`}
+        : `<p class="tpe-note">Put the creator's camera in the clip. SAWPD finds it in their stream by itself.</p><button type="button" class="btn" data-act="tplcam" data-k="top">${ic("plus")}Add creator cam</button>`}
         ${m ? `<p class="tpe-note tpe-gap">Where's the cam in the stream?</p>
         <div class="seg"><button type="button" data-act="tplcsrc" data-k="ai" aria-pressed="${!E.look.cam_src}">AI picks it</button><button type="button" data-act="tplcsrc" data-k="draw" aria-pressed="${!!E.look.cam_src}">Draw it</button></div>
         ${E.look.cam_src ? srcPic("cam", E.look.cam_src, "Cam") : aiPic()}` : ""}</div>`}
@@ -3738,13 +3743,13 @@ document.addEventListener("change", e => {
   if (t.dataset.tc) tplCtl();
 });
 // Where the streamer's camera is in their stream: a picture of it with the box on top, to move and resize.
-// Styles with a "Streamer cam" box put this part of the stream there.
+// Styles with a "Creator cam" box put this part of the stream there.
 function camCard(c) {
   const b = c.cam, pct = v => Math.round(v * 1000) / 10;
   const box = b ? `<div class="camf-box" style="left:${pct(b.x)}%;top:${pct(b.y)}%;width:${pct(b.w)}%;height:${pct(b.h)}%"><b>Cam</b>${RS}</div>` : "";
   return `<input type="hidden" data-k="cam" data-json="1" value="${esc(JSON.stringify(b || null))}">
     <div class="camf"><div class="camf-pic"><img src="/api/creators/${encodeURIComponent(c.id)}/cam-frame.jpg?v=${S.camV || 0}" alt="" onerror="this.closest('.camf').classList.add('none')"><span class="camf-empty">${ic("video")}Clip a video or a live stream of ${esc(c.name)} first</span>${box}</div>
-      <div class="camf-side"><p class="tpe-note">${b ? `${c.cam_auto ? "Found by SAWPD. " : ""}Drag the box onto their camera, pull its corner to fit it.` : c.cam_none ? "No separate camera was found in their stream." : "Found by itself on the first clip made with a style that has a streamer cam."}</p>
+      <div class="camf-side"><p class="tpe-note">${b ? `${c.cam_auto ? "Found by SAWPD. " : ""}Drag the box onto their camera, pull its corner to fit it.` : c.cam_none ? "No separate camera was found in their stream." : "Found by itself on the first clip made with a style that has a creator cam."}</p>
         <div class="tpe-cam"><button type="button" class="btn sm" data-act="camfind">${ic("search")}${b ? "Find it again" : "Find it now"}</button>
         ${b ? `<button type="button" class="btn sm ghost" data-act="camnone">No cam</button>` : `<button type="button" class="btn sm ghost" data-act="camset">Set it by hand</button>`}</div></div></div>`;
 }
@@ -3779,7 +3784,7 @@ function srcPic(kind, b, label) {
 function aiPic() {
   const b = S.tpl.sample_cam, busy = S.tplAiBusy;
   const pic = b ? `<div class="camf-pic tpe-src"><img src="${tplSrc("jpg")}" alt=""><div class="camf-box cam ro" style="left:${b.x * 100}%;top:${b.y * 100}%;width:${b.w * 100}%;height:${b.h * 100}%"><i class="fit" style="${fitStyle(tplFit("cam", S.tplEdit.look, b))}"></i><b>Found by AI</b></div></div>` : "";
-  return `<p class="tpe-note tpe-gap">${b ? "This is the cam the AI found in your preview video. Each streamer's own cam is found the same way, on their stream." : "Try the AI on your preview video to see where it finds the cam."}</p>
+  return `<p class="tpe-note tpe-gap">${b ? "This is the cam the AI found in your preview video. Each creator's own cam is found the same way, on their stream." : "Try the AI on your preview video to see where it finds the cam."}</p>
     ${pic}<div class="tpe-ai"><button type="button" class="btn sm" data-act="tplaicam"${busy ? " disabled" : ""}>${busy ? "Looking…" : b ? "Find it again" : "Find it in this video"}</button>
     <button type="button" class="btn sm ghost" data-act="tplvideo">${ic("film")}Change preview video</button></div>`;
 }
@@ -3879,12 +3884,12 @@ async function tplAct(a, d) {
     const E = S.tplEdit, name = E.name.trim() || "My style";
     const out = E.id ? await send(`/api/templates/${E.id}`, {name, look: E.look}, "PUT") : await send("/api/templates", {name, look: E.look});
     S.tpl = out; S.tplEdit = null; tplDraftClear(); S.styv = ""; remember("styles", ""); drawTplTab(); drawCampBar();
-    return toast(E.id ? "Style saved. New clips that use it look like this." : `${name} saved. Pick it for a streamer or a video.`, "ok");
+    return toast(E.id ? "Style saved. New clips that use it look like this." : `${name} saved. Pick it for a creator or a video.`, "ok");
   }
   if (a === "tpldef") { S.tpl = await send(`/api/templates/${d.id}/default`, {}); drawTplTab(); return toast(`${tplOf(d.id).name} is now your default style.`, "ok"); }
   if (a === "tpldel") {
     const t = tplOf(d.id), users = S.creators.filter(c => c.template === d.id);
-    if (!await ask(`Delete ${t.name}?`, users.length ? `${plural(users.length, "streamer")} use${users.length === 1 ? "s" : ""} it and will go back to your default style. Clips already made keep their look.` : "Clips already made keep their look.", "Delete style", true)) return;
+    if (!await ask(`Delete ${t.name}?`, users.length ? `${plural(users.length, "creator")} use${users.length === 1 ? "s" : ""} it and will go back to your default style. Clips already made keep their look.` : "Clips already made keep their look.", "Delete style", true)) return;
     S.tpl = await send(`/api/templates/${d.id}`, {}, "DELETE"); users.forEach(c => c.template = "");
     drawTplTab(); return toast(`${t.name} deleted.`, "ok");
   }
@@ -4055,7 +4060,7 @@ async function drawSettings() {
         return `<div class="appcard"><div class="apphead"><span class="applogo">${logo}</span>
           <div class="apptx"><b>${name}${accs.length ? `<span class="appn">${accs.length} connected</span>` : ""}</b><span>${desc}</span></div><div class="appact">${act}</div></div>${listOf(accs)}${panel}</div>`;
       };
-      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts SAWPD posts clips to: press Connect, sign in on the platform's own page, and you're back here. SAWPD never sees your passwords. Then pick which accounts each streamer posts to, in that creator's Setup.</p>
+      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts SAWPD posts clips to: press Connect, sign in on the platform's own page, and you're back here. SAWPD never sees your passwords. Then pick which accounts each creator posts to, in that creator's Setup.</p>
         <div class="apps">
           ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
           ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}
@@ -4312,7 +4317,7 @@ document.addEventListener("change", async e => {
     return render();
   }
   if (t.dataset.every !== undefined) {
-    const cid = t.dataset.every; if (!cid) return toast("This recording isn't filed under a streamer.", "bad");
+    const cid = t.dataset.every; if (!cid) return toast("This recording isn't filed under a creator.", "bad");
     try { await send(`/api/creators/${cid}`, {ai_every_min: Number(t.value)}, "PUT"); toast(`AI checks every ${t.value} min`, "ok"); tick(); }
     catch (err) { toast(err.message, "bad"); }
     return;
@@ -4398,8 +4403,6 @@ document.addEventListener("click", async e => {
       return;
     }
     if (a === "langno") return $("#langnote")?.remove();
-    if (a === "menu") return $("#app").classList.toggle("open");
-    if (a === "collapse") { const m = $("#app").classList.toggle("mini"); try { localStorage.setItem("mini", m ? "1" : ""); } catch {} return; }
     if (a === "toggleopts") { const p = $(".composer-opts"), open = !p.classList.contains("open"); slide(p, open); p.inert = !open; b.classList.toggle("on", open); b.setAttribute("aria-expanded", String(open)); return; }
     if (a === "focusurl") return $("#url")?.focus();
     if (a === "step") {
@@ -4489,16 +4492,16 @@ document.addEventListener("click", async e => {
       const c = creator(); if (!c) return;
       const js = S.jobs.filter(j => j.creator === c.id), n = js.length, k = js.reduce((t, j) => t + nClips(j), 0);
       const r = await askOpts(`Delete ${c.name}?`, n ? `Their settings go. Their ${plural2(n, "video")} and ${plural2(k, "clip")} move to All videos unless you tick the box.` : "Their settings go.",
-        {ok: "Delete streamer", danger: true, warn: n ? "Deleted videos and clips can't be recovered." : "", checks: n ? [{k: "videos", label: `Also delete their ${plural2(n, "video")} and ${plural2(k, "clip")}`}] : []});
+        {ok: "Delete creator", danger: true, warn: n ? "Deleted videos and clips can't be recovered." : "", checks: n ? [{k: "videos", label: `Also delete their ${plural2(n, "video")} and ${plural2(k, "clip")}`}] : []});
       if (!r) return;
       const all = !n || r.checks.videos;
       await api(`/api/creators/${encodeURIComponent(c.id)}${all ? "" : "?keep_videos=1"}`, {method:"DELETE"});
       S.creators = S.creators.filter(x => x.id !== c.id); if (all) S.jobs = S.jobs.filter(j => j.creator !== c.id);
-      go("overview"); toast(all ? "Streamer deleted" : `Streamer deleted. Their videos are in All videos.`, "ok"); return tick();
+      go("overview"); toast(all ? "Creator deleted" : `Creator deleted. Their videos are in Library.`, "ok"); return tick();
     }
     if (a === "delaccount") {
       const me = S.status.user;
-      const typed = await askTyped("Delete your account?", `This removes your account and everything in it for good: streamers, recordings, videos, clips, connected accounts and history.`, me.email, "Delete my account");
+      const typed = await askTyped("Delete your account?", `This removes your account and everything in it for good: creators, recordings, videos, clips, connected accounts and history.`, me.email, "Delete my account");
       if (!typed) return;
       await send("/api/account/delete", {confirm: typed});
       location.href = "/"; return;
@@ -4548,7 +4551,7 @@ document.addEventListener("click", async e => {
     if (a === "campdrop") {
       const e = S.mc.list.find(x => x.key === d.key); if (!e) return;
       const u = (S.mc.usage || {})[e.key] || {videos: 0, clips: 0};
-      if (!await ask(`Remove ${e.name}?`, `It comes off every streamer that uses it.${u.videos ? ` Its ${plural2(u.videos, "video")} and ${plural2(u.clips, "clip")} are not deleted.` : ""}`, "Remove campaign", true)) return;
+      if (!await ask(`Remove ${e.name}?`, `It comes off every creator that uses it.${u.videos ? ` Its ${plural2(u.videos, "video")} and ${plural2(u.clips, "clip")} are not deleted.` : ""}`, "Remove campaign", true)) return;
       await campSend("DELETE", "/" + e.key); return go("campaigns", "mine");
     }
     if (a === "campcolor") { const c = LIBC; await campSave(c, d.key, {color: Number(d.n)}); drawCampBar(); drawJobs(); return; }
@@ -4616,7 +4619,7 @@ document.addEventListener("click", async e => {
         const j = await send("/api/jobs", {url: d.u, creator: d.c});
         if (j?.id && !jobOf(j.id)) S.jobs.unshift(j);
         const v = S.rise?.videos?.find(x => x.url === d.u && x.creator === d.c); if (v) v.started = true;
-        drawRising(); toast("Clipping it now with this streamer's settings. Its clips show on their page.", "ok"); return tick();
+        drawRising(); toast("Clipping it now with this creator's settings. Its clips show on their page.", "ok"); return tick();
       } finally { b.disabled = false; }
     }
     if (a === "gta") return gtaOpen();
@@ -4886,8 +4889,7 @@ document.addEventListener("click", async e => {
   } catch (err) { b.disabled = false; toast(err.message, "bad"); }
 });
 
-$("#collapseBtn").innerHTML = ic("sidebar"); $("#menuBtn").innerHTML = ic("menu");
-try { $("#app").classList.remove("mini"); localStorage.removeItem("mini"); } catch {}
+try { localStorage.removeItem("mini"); } catch {}
 $("#main").addEventListener("scroll", () => $(".topbar").classList.toggle("stuck", $("#main").scrollTop > 4), {passive:true});
 (async () => {
   try { S.status = await api("/api/status"); } catch {}
