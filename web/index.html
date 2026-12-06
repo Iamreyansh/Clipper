@@ -543,8 +543,6 @@ function startTour() {
      sel: '#nav [data-v="analytics"]', dock: "bottom", chips: [["chart", "Analytics", 1], ["scissors", "Clips"], ["bolt", "AI"]]},
     {t: "Your creators", x: "Each creator gets a workspace with their channels, settings and clips. SAWPD can record them whenever they go live.",
      sel: '#nav [data-act="newcreator"]', dock: "bottom", chips: [["plusc", "Add creator", 1], ["radio", "Auto-record"]]},
-    {t: "Every cut in one place", x: "Library holds everything you have made. Open one to trim clips, change captions or download them.",
-     sel: '#nav [data-v="library"]', dock: "bottom", chips: [["film", "Library", 1], ["sliders", "Edit"], ["down", "Download"]]},
     {t: "The AI picks the moments", x: "This shows which AI this server uses and how much it has worked today. Open it to see what the AI was used for.",
      sel: "#foot .ai-card", dock: "top", chips: [["bolt", "AI", 1], ["chart", "See usage"]]},
     {t: "Your account and alerts", x: "The bell tells you when clips are ready or a recording ends. Setup in the dock is where you link the channels you post to.",
@@ -951,8 +949,7 @@ function moveInd() {
 }
 function drawShell() {  const nav = (v, icon, label, extra = "") => `<button class="nav-item ${S.view === v ? "on" : ""}" data-act="go" data-v="${esc(v)}" title="${esc(label)}" aria-label="${esc(label)}">${icon}<span class="label" aria-hidden="true">${esc(label)}</span>${extra}</button>`;
   /* Dock: primary destinations only — creators live on the Creators page, not in the bar. */
-  put($("#nav"), nav("overview", navIc("home", "overview"), "Stage") +
-    nav("library", navIc("film", "library"), "Library", (() => {
+  put($("#nav"), nav("overview", navIc("home", "overview"), "Stage", (() => {
       const making = S.jobs.filter(j => ["queued", "running"].includes(j.status)).length,
             rec = S.jobs.filter(j => j.status === "live").length,
             redo = S.jobs.filter(j => !["queued", "running", "live"].includes(j.status) && j.clips.some(c => c.status === "queued" || c.status === "rendering")).length,
@@ -975,14 +972,13 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
       <button class="icon-btn bell" data-act="bell" title="Alerts" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}<span class="label" aria-hidden="true">Alerts</span>${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
   const c = creator();
   const recording = S.creators.filter(x => x.live_job).length;
-  let title = {overview:"Stage", library:"Library", settings:"Setup", styles:"Looks", usage:"AI", analytics:"Analytics", discover:"Creators", campaigns:"Deals", schedule:"Calendar", updates:"What's new"}[S.view] || "", sub = "", act = "";
+  let title = {overview:"Stage", settings:"Setup", styles:"Looks", usage:"AI", analytics:"Analytics", discover:"Creators", campaigns:"Deals", schedule:"Calendar", updates:"What's new"}[S.view] || "", sub = "", act = "";
   if (S.view === "usage") sub = "Your AI service and key.";
   if (S.view === "analytics") sub = "Clips, posts, views and AI use in one place.";
   if (S.view === "campaigns") sub = "Paid deals that brand your cuts.";
   if (S.view === "discover") sub = "Add your favourites by channel link.";
   if (S.view === "schedule") sub = "When cuts leave the queue.";
   if (S.view === "overview") sub = `${greeting()}. ${S.creators.length} creator${S.creators.length === 1 ? "" : "s"}${recording ? `, ${recording} live now` : ""}.`;
-  if (S.view === "library") sub = "Everything you have cut.";
   if (S.view === "settings") sub = (S.status.accounts === false ? "Keys, channels and disk." : "Profile, security, channels and AI.");
   if (S.view === "styles") sub = "Caption looks and burn-in.";
   if (S.view === "analytics") act = `<button class="btn" data-act="go" data-v="usage">${ic("bolt")}AI key</button>`;
@@ -1502,7 +1498,7 @@ async function loadCampaigns() {
   try { const r = await api("/api/campaigns"); S.cp.rows = r.campaigns; S.cp.source = r.source; S.cp.err = ""; }
   catch (e) { S.cp.err = e.message; }
   S.cp.at = Date.now();
-  drawCampaigns(); drawHomeCamps(); drawShell();
+  drawCampaigns(); drawShell();
 }
 function cpCard(r, forC, has) {
   // the creator list is drawn when the menu opens, so a creator added a moment ago is always in it
@@ -1591,7 +1587,7 @@ document.addEventListener("change", async e => {
   catch (err) { toast(err.message, "bad"); } finally { b.disabled = false; $(".pv", p).textContent = "Add to a creator"; }
 });
 
-const ROUTES = {overview: "", library: "videos", settings: "settings", usage: "ai", analytics: "analytics", styles: "styles", discover: "live", campaigns: "campaigns", schedule: "schedule", updates: "updates"};
+const ROUTES = {overview: "", settings: "settings", usage: "ai", analytics: "analytics", styles: "styles", discover: "live", campaigns: "campaigns", schedule: "schedule", updates: "updates"};
 function pathFor(v, tab) {
   if (v.startsWith("c:")) return `/app/creators/${encodeURIComponent(v.slice(2))}${tab && tab !== "clips" ? "/" + tab : ""}`;
   if (v === "settings") return "/app/settings" + (tab ? "/" + tab : "");
@@ -1610,6 +1606,7 @@ function fromPath(path) {
   const st = path.match(/^\/app\/settings(?:\/(profile|security|apps|speech|storage|updates|app))?\/?$/);
   if (st) return ["settings", st[1] || null];
   if (/^\/app\/live(?:\/mine)?\/?$/.test(path)) return ["discover", "mine"];
+  if (/^\/app\/videos\/?$/.test(path)) return ["overview", "clips"];         // old Library link
   const cpm = path.match(/^\/app\/campaigns\/([\w-]{1,40})\/?$/);
   if (cpm) return ["campaigns", cpm[1]];
   const k = Object.keys(ROUTES).find(x => ROUTES[x] && path.replace(/\/$/, "") === "/app/" + ROUTES[x]);
@@ -1623,6 +1620,7 @@ addEventListener("popstate", e => {
   const [v, tab] = fromPath(location.pathname); go(v, tab, true);
 });
 function go(v, tab, fromHistory) {
+  if (v === "library") v = "overview";                               // Library is gone; old links land on Stage
   if (v.startsWith("c:") && !S.creators.some(c => "c:" + c.id === v)) v = "overview";
   S.view = v; if (tab) S.ctab = tab; else if (!v.startsWith("c:")) S.ctab = "clips";
   if (v === "settings" && tab === "templates") v = "styles";                  // old links
@@ -1632,20 +1630,15 @@ function go(v, tab, fromHistory) {
   if (v === "campaigns") S.cpv = tab && tab !== "clips" ? tab : S.cpv && !fromHistory ? S.cpv : "find";
   if (v === "discover") S.dzv = "mine";
   if (!fromHistory) remember(v, v.startsWith("c:") ? S.ctab : v === "settings" ? S.stab : v === "campaigns" ? S.cpv : v === "discover" ? S.dzv : v === "styles" ? S.styv : null);
-  localStorage.setItem("view", v);
+  localStorage.setItem("view", v === "library" ? "overview" : v);
   $("#app").classList.remove("open");
-  $("#app").classList.toggle("view-overview", v === "overview" || v === "library");
+  $("#app").classList.toggle("view-overview", v === "overview");
   const view = $("#view");
   if (window._gaStop) { window._gaStop(); window._gaStop = null; }
-  const heroAdd = v === "overview" || v === "library";
   $("#heroSlot").innerHTML = v === "overview" ? `<section class="hero"><div class="ga-bg" id="appAscii" aria-hidden="true"></div>${updCard()}<h2>Drop a link. Walk away with cuts.</h2>
-      <p>Paste a stream or upload files — captioned verticals come back ready to post.</p><div id="add"></div></section>`
-    : v === "library" ? `<section class="hero"><div class="ga-bg" id="appAscii" aria-hidden="true"></div><h2>Every cut in one place.</h2>
-      <p>Paste another link to make more, or open a cut below to trim, caption and download.</p><div id="add"></div></section>`
-    : "";
-  if (v === "overview") { view.innerHTML = `<div id="homeRise"></div><div id="homeCamps"></div><div id="ov"></div>`; loadRising(); drawHomeCamps(); if (!S.cp.rows || Date.now() - (S.cp.at || 0) > 600000) loadCampaigns(); }
+      <p>Paste a stream or upload files — captioned verticals come back ready to post.</p><div id="add"></div></section>` : "";
+  if (v === "overview") view.innerHTML = `<div id="jobs"></div>`;
   else if (v === "analytics") { view.innerHTML = `<div id="ov"></div><div id="usage"></div>`; loadOverview(); loadUsage(); }
-  else if (v === "library") view.innerHTML = `<div id="jobs"></div>`;
   else if (v === "settings") view.innerHTML = `<div id="sform"></div>`;
   else if (v === "usage") { view.innerHTML = `<div id="aikey"></div><div id="usage"></div>`; drawAiKey(); loadUsage(); }
   else if (v === "styles") view.innerHTML = `<div class="sty-page" id="setbody"><div class="set-load">Loading…</div></div>`;
@@ -1654,13 +1647,12 @@ function go(v, tab, fromHistory) {
   else if (v === "updates") view.innerHTML = updatesPage();
   else if (v === "schedule") { view.innerHTML = `<div id="sched"></div>`; schMarkSeen(); loadSchedule(); }
   else view.innerHTML = `<div id="stream"></div><div id="cbody"></div>`;   // the live player stays put across tabs: no restart, no rebuffer
-  if ($("#add")) drawAdd(heroAdd ? "hero" : "compact");
-  if (heroAdd && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#7C5CFF", "#46E0FF", "#FF6AD5", "#B6FF4A", "#000000"], shape: "horizon", lightMode: false, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} }
+  if ($("#add")) drawAdd(v === "overview" ? "hero" : "compact");
+  if (v === "overview" && window.GradientASCII) { try { window._gaStop = GradientASCII($("#appAscii"), {colors: ["#7C5CFF", "#46E0FF", "#FF6AD5", "#B6FF4A", "#000000"], shape: "horizon", lightMode: false, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} }
   if (v === "settings") drawSettings();
   if (v === "styles") loadTpls().then(tplRoute);
   if (v.startsWith("c:")) setTab(S.ctab);
   $("#main").scrollTo(0, 0); render();
-  if (v === "overview") loadOverview();
 }
 
 function setTab(t) {
@@ -1812,7 +1804,7 @@ function jobOptions() {
   return o;
 }
 /* ---------- attachments: nothing starts until Make clips is pressed.
-   Each page keeps its own draft (Home, All videos and every creator), so a link typed for one creator never
+   Each page keeps its own draft (Stage and every creator), so a link typed for one creator never
    shows up under another. Links move out of the box into the list as soon as they are recognised. */
 const DRAFTS = {};
 const draftKey = () => creatorId() ? "c:" + creatorId() : S.view;
@@ -2070,7 +2062,7 @@ async function makeClipsRun() {
   const links2 = links.map(l => ({l, ph: hold(l.url, {title: l.info?.title || "", uploader: l.info?.uploader || "", duration: l.info?.duration || 0, thumbUrl: l.info?.thumb || ""})}));
   const fname = f => f.file?.name || f.name || "Video";
   const files2 = files.map(f => ({f, ph: hold(fname(f), {title: fname(f).replace(/\.[^.]+$/, ""), source: {type: "file", name: fname(f)}, stage: "Uploading"})}));
-  if (S.view === "overview") go("library"); else render();     // to All videos straight away, not after it's sent
+  render();     // Stage keeps the clip box and shows the new job underneath
   const first = links2[0]?.ph || files2[0]?.ph;
   if (first) requestAnimationFrame(() => showCard($(`section[data-job="${first.id}"]`)));
   const done = (ph, j) => {
@@ -2807,18 +2799,7 @@ function nextSteps(o) {
   return st;
 }
 function drawOverview() {
-  const o = S.overview, box = $("#ov"); if (!o || !box) return;
-  const steps = nextSteps(o);
-  // Stage only keeps the short "Get going" list — charts and tables live on Analytics
-  if (S.view === "overview") {
-    put(box, steps.length ? `<div class="card"><div class="card-head"><div><h2>Get going</h2></div>
-        <button class="btn sm" data-act="go" data-v="analytics">${ic("chart")}Analytics ${ic("arrowr")}</button></div>
-      <div class="steps across">${steps.map((x, i) => `<button class="step" data-act="step" data-to="${esc(x[2])}"><span class="n">${i + 1}</span><span><b>${esc(x[0])}</b><span class="d">${esc(x[1])}</span></span>${ic("arrowr")}</button>`).join("")}</div></div>`
-      : `<div class="card"><div class="card-head"><div><h2>Analytics</h2><p class="sub">Clips, posts, views and AI use.</p></div>
-        <button class="btn" data-act="go" data-v="analytics">${ic("chart")}Open Analytics</button></div></div>`);
-    return;
-  }
-  if (S.view !== "analytics") return;
+  const o = S.overview, box = $("#ov"); if (!o || !box || S.view !== "analytics") return;
   const sum = k => o.creators.reduce((a, r) => a + r[k], 0);
   const d14 = k => (o.daily || []).reduce((a, d) => a + d[k], 0);
   const state = r => r.state === "recording" ? `<span class="pill live"><span class="dot"></span>Recording</span>` : r.state === "waiting" ? `<span class="pill warn">Waiting for live</span>` : `<span class="pill">Idle</span>`;
@@ -4276,7 +4257,7 @@ $("#clipdlg").addEventListener("click", e => { if (e.target === e.currentTarget)
 /* ============================================================ render + polling */
 function render() {
   drawShell(); drawJobs(); drawStream(); drawSelBar();
-  if (S.view === "overview") drawOverview();
+  if (S.view === "analytics") drawOverview();
   if (S.view === "discover") { const v = $("#view"); if (v) v.innerHTML = myStreamers(); }
   if ($("#clog")) drawLog();
   if (D.jid) drawClipDlg(false);
@@ -4287,7 +4268,7 @@ async function tick() {
     const fresh = !!got.jobs, stale = Date.now() - (S.ovAt || 0) > 20000;
     S.syncV = got.v;
     if (!fresh) {                                   // nothing of ours changed on the server
-      if (S.view === "overview" && stale) { S.overview = await api("/api/overview"); S.ovAt = Date.now(); render(); }
+      if (S.view === "analytics" && stale) { S.overview = await api("/api/overview"); S.ovAt = Date.now(); render(); }
       return;
     }
     const {jobs, creators, accounts} = got;
@@ -4302,7 +4283,7 @@ async function tick() {
     });
     if (got.ai) S.status.ai = got.ai;
     if (got.unread != null) { const more = got.unread > (S.status.unread || 0); S.status.unread = got.unread; if (more) checkNew(); }
-    if (S.view === "overview") { S.overview = await api("/api/overview"); S.ovAt = Date.now(); loadRising(); }
+    if (S.view === "analytics" && Date.now() - (S.ovAt || 0) > 20000) { S.overview = await api("/api/overview"); S.ovAt = Date.now(); }
     if (creatorId() && !creator()) return go("overview");
     render();
   } catch {}
@@ -4541,13 +4522,13 @@ document.addEventListener("click", async e => {
     if (a === "delcreator") {
       const c = creator(); if (!c) return;
       const js = S.jobs.filter(j => j.creator === c.id), n = js.length, k = js.reduce((t, j) => t + nClips(j), 0);
-      const r = await askOpts(`Delete ${c.name}?`, n ? `Their settings go. Their ${plural2(n, "video")} and ${plural2(k, "clip")} move to All videos unless you tick the box.` : "Their settings go.",
+      const r = await askOpts(`Delete ${c.name}?`, n ? `Their settings go. Their ${plural2(n, "video")} and ${plural2(k, "clip")} stay on Stage unless you tick the box.` : "Their settings go.",
         {ok: "Delete creator", danger: true, warn: n ? "Deleted videos and clips can't be recovered." : "", checks: n ? [{k: "videos", label: `Also delete their ${plural2(n, "video")} and ${plural2(k, "clip")}`}] : []});
       if (!r) return;
       const all = !n || r.checks.videos;
       await api(`/api/creators/${encodeURIComponent(c.id)}${all ? "" : "?keep_videos=1"}`, {method:"DELETE"});
       S.creators = S.creators.filter(x => x.id !== c.id); if (all) S.jobs = S.jobs.filter(j => j.creator !== c.id);
-      go("overview"); toast(all ? "Creator deleted" : `Creator deleted. Their videos are in Library.`, "ok"); return tick();
+      go("overview"); toast(all ? "Creator deleted" : `Creator deleted. Their videos are on Stage.`, "ok"); return tick();
     }
     if (a === "delaccount") {
       const me = S.status.user;
@@ -4814,7 +4795,7 @@ document.addEventListener("click", async e => {
     if (a === "schaddgo") return schAddGo();
     if (a === "schgo") { schCloseDlg(); return go("settings", "apps"); }
     if (a === "schtm") { S.schAdd.h = +d.h; S.schAdd.m = +d.m; return schTp(); }
-    if (a === "schnoclip") { schCloseDlg(); return go("library"); }
+    if (a === "schnoclip") { schCloseDlg(); return go("overview"); }
     if (a === "schpick") { S.schAdd.j = d.j; S.schAdd.c = d.c; const k = $("#schpick").scrollTop; schPick(); $("#schpick").scrollTop = k; return schSel(); }
     if (a === "schweek") { const st = schState(), m = new Date(st.start);
       st.start = +d.n ? (st.mode === "month" ? new Date(m.getFullYear(), m.getMonth() + +d.n, 1).getTime() : schAdd(st.start, 7 * d.n)) : st.mode === "month" ? schMonth() : schMonday();
@@ -4963,8 +4944,8 @@ $("#main").addEventListener("scroll", () => $(".topbar").classList.toggle("stuck
   setTimeout(() => whatsNewOnce(false, firstTour), 700);
   checkNew(true);
   if (!S.cp.rows) loadCampaigns();          // for the count beside Campaigns in the sidebar
-  Promise.all([loadMyCamps(), loadTpls()]).then(() => { drawShell(); drawCampBar(); if (S.view === "campaigns") drawCampView(); if (creator() && S.ctab === "campaign") drawCreatorForm(); if ($("#add")) drawAdd(S.view === "overview" || S.view === "library" ? "hero" : "compact"); });
-  setInterval(async () => { try { S.status = await api("/api/status"); drawShell(); if (S.view === "overview" || S.view === "analytics") drawOverview(); if (S.view === "analytics" && S.usage) drawUsage(); checkNew(); checkRelease(); } catch {} }, 15000);
+  Promise.all([loadMyCamps(), loadTpls()]).then(() => { drawShell(); drawCampBar(); if (S.view === "campaigns") drawCampView(); if (creator() && S.ctab === "campaign") drawCreatorForm(); if ($("#add")) drawAdd(S.view === "overview" ? "hero" : "compact"); });
+  setInterval(async () => { try { S.status = await api("/api/status"); drawShell(); if (S.view === "analytics") drawOverview(); if (S.view === "analytics" && S.usage) drawUsage(); checkNew(); checkRelease(); } catch {} }, 15000);
   setInterval(() => { if (S.view === "schedule" && !document.hidden && !$("#formdlg").open && !$("#schdlg").open) loadSchedule(); }, 30000);   // posts going out, views coming in
 })();
 </script>
