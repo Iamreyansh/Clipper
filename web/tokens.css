@@ -1,82 +1,84 @@
-/* SAWPD light shell — white ground, black ink, Poppins, orange accent.
+/* SAWPD shell — Wowww-inspired dark craft.
+   Black canvas, bone CTAs, muted chrome, iridescent accents via gradients in pages.
    Shared by landing, auth, reset, legal, admin, and the signed-in app.
    No box-shadow on chrome; hover changes colour only. */
 :root {
-  --brand: #FF8B33;
-  --brand-hi: #FFA15C;
-  --brand-press: #E67828;
-  --brand-ink: #1A120C;
-  --brand-soft: #FFF1E6;
-  --brand-line: #FFD2A8;
-  --brand-deep: #C45E12;
-  --head: #0A0A0A;
-  --ink: #0A0A0A;
-  --soft: #FFF1E6;
-  --line-b: #FFD2A8;
-  --deep: #C45E12;
-  --frame: #FAFAFA;
-  --frame-2: #F4F4F5;
-  --frame-text: #0A0A0A;
-  --frame-dim: #71717A;
-  --frame-line: #E4E4E7;
-  --bg: #FFFFFF;
-  --card: #FFFFFF;
-  --muted: #F4F4F5;
-  --line: #E4E4E7;
-  --line-2: #D4D4D8;
-  --text: #0A0A0A;
-  --dim: #52525B;
-  --faint: #A1A1AA;
-  --good: #16A34A;
-  --good-soft: #E8F8EE;
-  --bad: #DC2626;
-  --bad-soft: #FEECEC;
-  --live: #E5323F;
+  --brand: #E5E6DD;
+  --brand-hi: #FFFFFF;
+  --brand-press: #C8C9C0;
+  --brand-ink: #0A0A0A;
+  --brand-soft: rgba(229, 230, 221, 0.08);
+  --brand-line: #454A53;
+  --brand-deep: #8C99A1;
+  --head: #E5E6DD;
+  --ink: #E5E6DD;
+  --soft: rgba(229, 230, 221, 0.08);
+  --line-b: #454A53;
+  --deep: #8C99A1;
+  --frame: #000000;
+  --frame-2: #0C0D10;
+  --frame-text: #E5E6DD;
+  --frame-dim: #8C99A1;
+  --frame-line: #2A2C31;
+  --bg: #000000;
+  --card: #0C0D10;
+  --muted: #141518;
+  --line: #2A2C31;
+  --line-2: #3A3D44;
+  --text: #E5E6DD;
+  --dim: #8C99A1;
+  --faint: #5A616A;
+  --good: #B6FF4A;
+  --good-soft: rgba(182, 255, 74, 0.12);
+  --bad: #FF6B6B;
+  --bad-soft: rgba(255, 107, 107, 0.14);
+  --live: #FF6AD5;
   --r-lg: 16px;
   --r: 12px;
   --r-sm: 8px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --font: "Poppins", "Segoe UI", system-ui, sans-serif;
-  color-scheme: light;
+  --font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Anton", Impact, sans-serif;
+  color-scheme: dark;
 }
 
-/* Bencho blocks read --bencho-* (mapped to the same light palette). */
+/* Bencho blocks read --bencho-* (mapped to the same dark palette). */
 :root {
   --bencho-font-ui: var(--font);
   --bencho-bg: var(--bg);
   --bencho-board: var(--bg);
   --bencho-card: var(--muted);
   --bencho-surface: var(--muted);
-  --bencho-surface-2: #ECECEE;
-  --bencho-surface-3: #E4E4E7;
+  --bencho-surface-2: #1A1C20;
+  --bencho-surface-3: #22252A;
   --bencho-ink: var(--text);
-  --bencho-ink-rgb: 10, 10, 10;
-  --bencho-ink-2: #27272A;
-  --bencho-ink-3: #3F3F46;
-  --bencho-ink-4: #52525B;
-  --bencho-ink-5: #71717A;
-  --bencho-on-ink: #FFFFFF;
-  --bencho-on-ink-rgb: 255, 255, 255;
+  --bencho-ink-rgb: 229, 230, 221;
+  --bencho-ink-2: #D2D3CC;
+  --bencho-ink-3: #B4B7B0;
+  --bencho-ink-4: #8C99A1;
+  --bencho-ink-5: #5A616A;
+  --bencho-on-ink: #0A0A0A;
+  --bencho-on-ink-rgb: 10, 10, 10;
   --bencho-slab: var(--text);
-  --bencho-on-slab: #FFFFFF;
-  --bencho-slab-dark: #18181B;
+  --bencho-on-slab: #0A0A0A;
+  --bencho-slab-dark: #E5E6DD;
   --bencho-fill-slab: var(--card);
   --bencho-fill-on: var(--text);
-  --bencho-fill-on-rgb: 10, 10, 10;
+  --bencho-fill-on-rgb: 229, 230, 221;
   --bencho-pane: var(--card);
-  --bencho-pane-edge: rgba(10, 10, 10, 0.08);
-  --bencho-pane-thumb: rgba(10, 10, 10, 0.07);
-  --bencho-inlay: rgba(255, 255, 255, 0.55);
-  --bencho-inlay-hi: rgba(10, 10, 10, 0.09);
-  --bencho-elev-rgb: 255, 255, 255;
-  --bencho-glass-rgb: 255, 255, 255;
-  --bencho-shadow-rgb: 10, 10, 10;
-  --bencho-wash: 0.06;
-  --bencho-pick: var(--brand);
-  --bencho-signal: var(--brand);
-  --bencho-focus: var(--brand);
+  --bencho-pane-edge: rgba(229, 230, 221, 0.1);
+  --bencho-pane-thumb: rgba(229, 230, 221, 0.08);
+  --bencho-inlay: rgba(255, 255, 255, 0.04);
+  --bencho-inlay-hi: rgba(229, 230, 221, 0.1);
+  --bencho-elev-rgb: 12, 13, 16;
+  --bencho-glass-rgb: 12, 13, 16;
+  --bencho-shadow-rgb: 0, 0, 0;
+  --bencho-wash: 0.08;
+  --bencho-pick: #46E0FF;
+  --bencho-signal: #46E0FF;
+  --bencho-focus: #46E0FF;
   --bencho-ok: var(--good);
-  --bencho-ember: var(--brand-deep);
+  --bencho-ember: #FF6AD5;
 }
 
 /* Shared chrome bits used on public pages */
@@ -87,7 +89,7 @@
   gap: 8px;
   height: 44px;
   padding: 0 20px;
-  border-radius: var(--r);
+  border-radius: 999px;
   border: 1px solid var(--line-2);
   background: var(--card);
   color: var(--text);
@@ -103,11 +105,11 @@
 .btn.primary {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--brand-ink);
 }
-.btn.primary:hover { background: var(--brand-hi); border-color: var(--brand-hi); color: #fff; }
-.btn.dark { background: var(--text); border-color: var(--text); color: #fff; }
-.btn.dark:hover { background: #27272A; border-color: #27272A; }
+.btn.primary:hover { background: var(--brand-hi); border-color: var(--brand-hi); color: var(--brand-ink); }
+.btn.dark { background: var(--text); border-color: var(--text); color: var(--brand-ink); }
+.btn.dark:hover { background: var(--brand-hi); border-color: var(--brand-hi); }
 .btn.sm { height: 38px; padding: 0 14px; font-size: 14px; }
 .btn.lg { height: 52px; padding: 0 26px; font-size: 16px; }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -121,7 +123,7 @@
 .input-shell {
   height: 46px;
   padding: 0 14px;
-  border-radius: var(--r-sm);
+  border-radius: 999px;
   border: 1px solid var(--line-2);
   background: var(--card);
   font: inherit;

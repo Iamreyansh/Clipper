@@ -56,8 +56,8 @@ for who, c in (("anon", anon), ("user", a)):
         check(f"{who} GET {path} -> 404", c.get(path).status_code, 404)
     check(f"{who} disable -> 404", c.post(f"/api/admin/users/{ub['id']}/disabled", json={"disabled": True}, headers=ORIGIN).status_code, 404)
     check(f"{who} cannot see, download or remove speech models",
-          (c.get("/api/speech").status_code, c.post("/api/speech/ar", headers=ORIGIN).status_code,
-           c.delete("/api/speech/ar", headers=ORIGIN).status_code), (404, 404, 404) if who == "user" else (401, 401, 401))
+          (c.get("/api/speech").status_code, c.post("/api/speech/en", headers=ORIGIN).status_code,
+           c.delete("/api/speech/en", headers=ORIGIN).status_code), (404, 404, 404) if who == "user" else (401, 401, 401))
 check("anon /app -> login", anon.get("/app").status_code, 303)
 check("anon /api/status -> 401", anon.get("/api/status").status_code, 401)
 

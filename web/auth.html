@@ -9,13 +9,13 @@
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#FF8B33;--brand-hi:#FFA15C;--brand-press:#E67828;--brand-ink:#1A120C;--brand-soft:#FFF1E6;--brand-line:#FFD2A8;--brand-deep:#C45E12;--head:#0A0A0A;--ink:#0A0A0A;--soft:#FFF1E6;--line-b:#FFD2A8;--deep:#C45E12;--frame:#FAFAFA;--frame-2:#F4F4F5;--frame-line:#E4E4E7;--frame-text:#0A0A0A;--frame-dim:#71717A;--bg:#FFFFFF;--card:#FFFFFF;--muted:#F4F4F5;--line:#E4E4E7;--line-2:#D4D4D8;--text:#0A0A0A;--dim:#52525B;--faint:#A1A1AA;--good:#16A34A;--good-soft:#E8F8EE;--bad:#DC2626;--bad-soft:#FEECEC;--live:#E5323F;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+:root{--brand:#E5E6DD;--brand-hi:#FFFFFF;--brand-press:#C8C9C0;--brand-ink:#0A0A0A;--brand-soft:rgba(229,230,221,.08);--brand-line:#454A53;--brand-deep:#8C99A1;--head:#E5E6DD;--ink:#E5E6DD;--soft:rgba(229,230,221,.08);--line-b:#454A53;--deep:#8C99A1;--frame:#000000;--frame-2:#0C0D10;--frame-line:#2A2C31;--frame-text:#E5E6DD;--frame-dim:#8C99A1;--bg:#000000;--card:#0C0D10;--muted:#141518;--line:#2A2C31;--line-2:#3A3D44;--text:#E5E6DD;--dim:#8C99A1;--faint:#5A616A;--good:#B6FF4A;--good-soft:rgba(182,255,74,.12);--bad:#FF6B6B;--bad-soft:rgba(255,107,107,.14);--live:#FF6AD5;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Poppins","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "DM Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 svg{width:18px;height:18px;flex:none;fill:currentColor}
@@ -23,9 +23,9 @@ svg{width:18px;height:18px;flex:none;fill:currentColor}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--card);color:var(--text);
   font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .btn:hover{background:var(--muted);border-color:var(--line-2)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi)}
-.btn.dark{background:var(--ink);border-color:var(--head);color:#fff}.btn.dark:hover{background:#3A2C25;border-color:#3A2C25}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
+.btn.dark{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.dark:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
 .btn.sm{height:38px;padding:0 14px;font-size:14px}
 .btn.lg{height:52px;padding:0 26px;font-size:16px}
 .btn:disabled{opacity:.5;cursor:default}
@@ -35,7 +35,7 @@ body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
 .side{background:#0A0A0A;color:#F4F4F5;padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
 .side img{height:38px}
 .side h1{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#fff;max-width:440px}
-.side h1 em{font-style:normal;color:var(--brand)}
+.side h1 em{font-style:normal;background:linear-gradient(120deg,#FF6AD5,#7C5CFF,#46E0FF,#B6FF4A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .side ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px;color:var(--frame-dim);font-size:16px}
 .side li{display:flex;gap:12px;align-items:flex-start}.side li svg{color:var(--brand);margin-top:3px}
 .side small{color:var(--frame-dim);font-size:13px}
@@ -54,10 +54,10 @@ input::placeholder{color:var(--faint)}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .err{display:none;background:var(--bad-soft);color:var(--bad);padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:500}
 .err.on{display:block}
-.note{background:#E6F5F0;color:#11705F;padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:500;margin-bottom:14px}
+.note{background:var(--good-soft);color:var(--good);padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:500;margin-bottom:14px}
 .check{display:none;text-align:center}
 .check.on{display:block}
-.check .ico{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;background:var(--brand-soft, #FFF1E6);color:var(--deep);display:grid;place-items:center}
+.check .ico{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;background:var(--brand-soft, rgba(229,230,221,.08));color:var(--deep);display:grid;place-items:center}
 .check .ico svg{width:28px;height:28px;fill:currentColor}
 .check h2{margin:0 0 8px}
 .check p{color:var(--dim);line-height:1.6;margin:0 0 6px}

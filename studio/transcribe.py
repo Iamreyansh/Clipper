@@ -169,8 +169,8 @@ def _load_sherpa():
 
 def _new(lang: str = fetch_model.DEFAULT):
     sherpa_onnx = _sherpa()
-    # English is downloaded here, once, if it was never fetched. Other languages are only ever downloaded when
-    # someone asks for them; here we only wait for a download already running.
+    # English is downloaded here, once, if it was never fetched. Extra languages (if added to MODELS) are only
+    # downloaded when someone asks; here we only wait for a download already running.
     fetch_model.ensure(lang, start=lang == fetch_model.DEFAULT)
     d = fetch_model.folder(lang)
     return sherpa_onnx.OfflineRecognizer.from_transducer(

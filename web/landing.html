@@ -7,7 +7,7 @@
 <meta name="description" content="SAWPD clips Twitch, Kick and YouTube live streams while they're still live. AI finds the best moments and turns them into captioned vertical Shorts, Reels and TikToks. Free and open source.">
 <link rel="canonical" href="{{SITE}}/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#FF8B33">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SAWPD">
 <meta property="og:url" content="{{SITE}}/">
@@ -24,11 +24,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is SAWPD free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. SAWPD is free and open source. You run it on your own computer or server, and there are no plans or fees."}}, {"@type": "Question", "name": "Which AI does it use?", "acceptedAnswer": {"@type": "Answer", "text": "Your own. Add an API key for Gemini, OpenAI, Grok, Claude or OpenRouter, or point it at a local model. Whatever the AI costs is between you and that provider."}}, {"@type": "Question", "name": "What happens without an AI key?", "acceptedAnswer": {"@type": "Answer", "text": "SAWPD still makes clips, picking the loudest moments that have speech in them. Add a key and the AI chooses the moments and writes the hooks and titles."}}, {"@type": "Question", "name": "Which videos work best?", "acceptedAnswer": {"@type": "Answer", "text": "Anything with people talking and reacting: live streams, gaming VODs, podcasts, interviews. Links can be from YouTube, Twitch or Kick, or you can upload a video file. Captions are written from English speech."}}, {"@type": "Question", "name": "How long are the clips, and what shape?", "acceptedAnswer": {"@type": "Answer", "text": "Vertical 9:16, the shape Shorts, Reels and TikTok use. They run 15 to 60 seconds by default and you can set your own range. Choose a blurred fill, a zoomed frame or a centre crop."}}, {"@type": "Question", "name": "Can I change a clip afterwards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open any clip to trim the start and end, rewrite the hook and title, or switch caption style and layout, then re-make it."}}, {"@type": "Question", "name": "Can I clip any streamer?", "acceptedAnswer": {"@type": "Answer", "text": "SAWPD is a tool. You are responsible for having the right to clip and post a creator's content; most clipping programs ask you to follow the creator's own rules."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <script src="/assets/gradient-ascii.js" defer></script>
 <style>
-:root{--brand:#FF8B33;--brand-hi:#FFA15C;--brand-press:#E67828;--brand-ink:#1A120C;--brand-soft:#FFF1E6;--brand-line:#FFD2A8;--brand-deep:#C45E12;--head:#0A0A0A;--ink:#0A0A0A;--soft:#FFF1E6;--line-b:#FFD2A8;--deep:#C45E12;--frame:#FAFAFA;--frame-2:#F4F4F5;--frame-line:#E4E4E7;--frame-text:#0A0A0A;--frame-dim:#71717A;--bg:#FFFFFF;--card:#FFFFFF;--muted:#F4F4F5;--line:#E4E4E7;--line-2:#D4D4D8;--text:#0A0A0A;--dim:#52525B;--faint:#A1A1AA;--good:#16A34A;--good-soft:#E8F8EE;--bad:#DC2626;--bad-soft:#FEECEC;--live:#E5323F;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+:root{--brand:#E5E6DD;--brand-hi:#FFFFFF;--brand-press:#C8C9C0;--brand-ink:#0A0A0A;--brand-soft:rgba(229,230,221,.08);--brand-line:#454A53;--brand-deep:#8C99A1;--head:#E5E6DD;--ink:#E5E6DD;--soft:rgba(229,230,221,.08);--line-b:#454A53;--deep:#8C99A1;--frame:#000000;--frame-2:#0C0D10;--frame-line:#2A2C31;--frame-text:#E5E6DD;--frame-dim:#8C99A1;--bg:#000000;--card:#0C0D10;--muted:#141518;--line:#2A2C31;--line-2:#3A3D44;--text:#E5E6DD;--dim:#8C99A1;--faint:#5A616A;--good:#B6FF4A;--good-soft:rgba(182,255,74,.12);--bad:#FF6B6B;--bad-soft:rgba(255,107,107,.14);--live:#FF6AD5;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
@@ -38,7 +38,7 @@ footer.site .fwrap{max-width:1160px;margin:0 auto;padding:0 24px}
 footer.site .fgrid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:32px}
 footer.site .fbrand img{height:30px;display:block;margin-bottom:14px}
 footer.site .fbrand p{max-width:300px;line-height:1.6;margin:0 0 18px;color:var(--dim)}
-footer.site .fbrand a.fcta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none;transition:background-color .15s ease}
+footer.site .fbrand a.fcta{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;background:var(--brand);color:var(--brand-ink);font-weight:600;text-decoration:none;transition:background-color .15s ease}
 footer.site .fbrand a.fcta:hover{background:var(--brand-hi)}
 footer.site h4{font-size:13px;font-weight:600;color:var(--head);margin:4px 0 14px}
 footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
@@ -46,7 +46,7 @@ footer.site ul a{color:var(--dim);text-decoration:none;transition:color .15s eas
 footer.site ul a:hover{color:var(--brand)}
 footer.site .fbottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint)}
 @media (max-width:760px){footer.site .fgrid{grid-template-columns:1fr 1fr}footer.site .fbrand{grid-column:1/-1}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "Poppins","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "DM Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 svg{width:18px;height:18px;flex:none;fill:currentColor}
@@ -55,11 +55,11 @@ svg{width:18px;height:18px;flex:none;fill:currentColor}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--card);color:var(--text);
   font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .btn:hover{background:var(--muted);border-color:var(--line-2)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi)}
-.btn.dark{background:var(--ink);border-color:var(--head);color:#fff}.btn.dark:hover{background:#3A2C25;border-color:#3A2C25}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
+.btn.dark{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.dark:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
 .btn.sm{height:38px;padding:0 14px;font-size:14px}
 .kicker{font-size:15px;font-weight:600;color:var(--deep);margin-bottom:12px}
-h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.035em;line-height:1.08;font-weight:600;color:var(--head)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.02em;text-transform:uppercase}h2{font-size:clamp(26px,3vw,40px);line-height:1.05;color:var(--head)}
 h2 span{color:var(--faint)}
 .sub{color:var(--dim);font-size:16px;margin-top:10px;max-width:600px}
 section{padding:64px 0;position:relative}
@@ -69,7 +69,7 @@ section{padding:64px 0;position:relative}
 .js .reveal.in{opacity:1;transform:none}
 
 /* ---------- nav: a solid bar */
-header.nav{position:sticky;top:0;z-index:20;background:var(--card);color:var(--text);border-bottom:1px solid transparent;transition:border-color .2s ease}
+header.nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.82);color:var(--text);border-bottom:1px solid transparent;backdrop-filter:blur(10px);transition:border-color .2s ease}
 header.nav.stuck{border-color:var(--line)}
 header.nav .wrap{display:flex;align-items:center;gap:24px;height:60px;max-width:1180px}
 header.nav img{height:40px;display:block}
@@ -96,8 +96,8 @@ header.nav .btn.cta{height:40px;padding:0 18px;border-radius:999px;font-size:15p
 .announce b{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--deep);background:var(--soft);padding:3px 10px;border-radius:999px}
 .announce b svg{width:14px;height:14px}
 @keyframes pulse{50%{opacity:.3}}
-h1{font-size:clamp(30px,3.7vw,46px);line-height:1.08;letter-spacing:-.045em;font-weight:600;color:var(--head)}
-h1 .hl{display:inline-block;background:var(--brand);color:var(--head);padding:0 .22em .06em;border-radius:.24em;margin-top:.08em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.02;color:var(--head)}
+h1 .hl{display:inline-block;background:linear-gradient(120deg,#FF6AD5,#7C5CFF,#46E0FF,#B6FF4A);color:#0A0A0A;padding:0 .22em .06em;border-radius:.24em;margin-top:.08em}
 .lede{font-size:16px;color:var(--dim);margin:12px auto 18px;max-width:520px}
 .ask{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
 .bar{background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:6px;flex:0 1 560px;transition:border-color .2s ease}
@@ -274,6 +274,22 @@ details p{color:var(--dim);margin-top:12px;font-size:16px}
 .island-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;align-items:center;justify-items:center;margin-top:28px}
 .island-grid .slot{min-height:120px;width:100%;display:flex;justify-content:center}
 .hero-islands{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:28px auto 0;padding:0 24px 36px;max-width:980px}
+
+/* Landing V2 — dark craft, not PeakCut white/orange twin */
+body{background:#000!important;color:#E5E6DD!important}
+header.nav{background:rgba(0,0,0,.85)!important;border-bottom:1px solid #2A2C31!important;backdrop-filter:blur(12px)}
+header.nav img{filter:none;height:28px}
+header.nav nav a{color:#8C99A1!important}
+header.nav nav a:hover{color:#E5E6DD!important;background:rgba(229,230,221,.08)!important}
+.btn.primary,.hero .bar .btn{background:#E5E6DD!important;border-color:#E5E6DD!important;color:#0A0A0A!important;border-radius:999px!important}
+.btn.primary:hover{background:#fff!important;color:#0A0A0A!important}
+.hero{background:#000!important}
+h1,.hero h1,h2{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.02em!important;text-transform:uppercase!important;color:#E5E6DD!important}
+h1 .hl{background:linear-gradient(120deg,#FF6AD5,#7C5CFF,#46E0FF,#B6FF4A)!important;color:#0A0A0A!important}
+.bar{background:rgba(229,230,221,.04)!important;border-color:#3A3D44!important}
+.phone{border-color:#2A2C31!important;background:#0A0A0C!important}
+footer.site{background:#0C0D10!important;color:#8C99A1!important}
+.island-band,.sized,.open,.faqgrid,section{background:transparent!important}
 </style>
 
 <link rel="stylesheet" href="/islands/assets/mount.css">
@@ -293,12 +309,12 @@ details p{color:var(--dim);margin-top:12px;font-size:16px}
   <div class="hero-top"><div class="ga-bg" id="heroAscii" aria-hidden="true"></div>
   <div class="hero-copy">
     <a class="announce reveal" href="#live"><span class="livepill"><i></i>Live</span><span class="al">Clips YouTube, Twitch and Kick streams as they happen</span><span class="as">Clips streams as they happen</span> <b>See how <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></b></a>
-    <h1 class="reveal" style="--d:.05s">Clip live streams <span class="hl">while they are still live</span></h1>
-    <p class="lede reveal" style="--d:.12s">Add a streamer once. SAWPD records the stream, finds the best moments and hands you captioned vertical clips while it is still live. Replays work too.</p>
+    <h1 class="reveal" style="--d:.05s">Cut live streams <span class="hl">while they are still live</span></h1>
+    <p class="lede reveal" style="--d:.12s">Add a creator once. SAWPD records the stream, finds the best moments and hands you captioned verticals while it is still live. Replays work too.</p>
     <div class="ask reveal" style="--d:.2s"><div class="bar"><form class="linkform">
       <label class="in"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M165.66,90.34a8,8,0,0,1,0,11.32l-64,64a8,8,0,0,1-11.32-11.32l64-64A8,8,0,0,1,165.66,90.34ZM215.6,40.4a56,56,0,0,0-79.2,0L106.34,70.45a8,8,0,0,0,11.32,11.32l30.06-30a40,40,0,0,1,56.57,56.56l-30.07,30.06a8,8,0,0,0,11.31,11.32L215.6,119.6a56,56,0,0,0,0-79.2ZM138.34,174.22l-30.06,30.06a40,40,0,1,1-56.56-56.57l30.05-30.05a8,8,0,0,0-11.32-11.32L40.4,136.4a56,56,0,0,0,79.2,79.2l30.06-30.07a8,8,0,0,0-11.32-11.31Z"/></svg><input name="link" type="url" inputmode="url" placeholder="Paste a YouTube, Twitch or Kick link" autocomplete="off" aria-label="Video link"></label>
-      <button class="btn primary">Get clips <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></form></div>
-      <span class="or">or</span><a class="btn up" href="/signup" data-auth="up2"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg>Upload a video</a></div>
+      <button class="btn primary">Cut now <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></button></form></div>
+      <span class="or">or</span><a class="btn up" href="/signup" data-auth="up2"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></svg>Drop a file</a></div>
     <div class="notes reveal" style="--d:.28s"><span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Free and open source</span></span><span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Uses your own AI key</span><span><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg>Runs on your own server</span></div>
   </div></div>
   <div class="reel">
@@ -424,7 +440,7 @@ details p{color:var(--dim);margin-top:12px;font-size:16px}
 const _y = document.getElementById("year"); if (_y) _y.textContent = new Date().getFullYear();
 const navEl = document.getElementById("nav");
 addEventListener("scroll", () => navEl.classList.toggle("stuck", scrollY > 4), {passive:true});
-const startAscii = () => { try { GradientASCII(document.getElementById("heroAscii"), {colors: ["#FF8B33", "#0A0A0A", "#ffd2ae", "#ffe0c2", "#fff1e6"], shape: "horizon", lightMode: true, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} };
+const startAscii = () => { try { GradientASCII(document.getElementById("heroAscii"), {colors: ["#7C5CFF", "#46E0FF", "#FF6AD5", "#B6FF4A", "#000000"], shape: "horizon", lightMode: false, cellSize: 16, density: 0.8, glyphOpacity: 0.26, gradientOpacity: 0.32, glow: 0.06, grain: 0.06, mouseInteraction: false, clickEffect: "none"}); } catch {} };
 window.GradientASCII ? startAscii() : addEventListener("load", startAscii, {once:true});
 try {
   const lz = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause(); }), {threshold:.4});

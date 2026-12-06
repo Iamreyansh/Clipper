@@ -1,7 +1,6 @@
 """The speech-to-text models, one per spoken language, each downloaded once.
 
-English comes first and by itself, the first time it is needed (about 480 MB). The others are only downloaded when
-someone asks for them, from Settings -> Speech models or when adding a video in that language. To add a language,
+English is downloaded by itself the first time it is needed (about 480 MB). To add another spoken language later,
 add a row to MODELS: any NVIDIA NeMo transducer model exported for sherpa-onnx works the same way.
 
 A model is unpacked next to where it will live and moved into place only when it is whole, so a download that was
@@ -26,8 +25,6 @@ _SHERPA = "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/"
 MODELS = {
     "en": ("English", config.ASR_MODEL_NAME, _SHERPA + config.ASR_MODEL_NAME + ".tar.bz2", 480,
            "Parakeet TDT 0.6b v2 by NVIDIA (CC-BY-4.0)", ""),
-    "ar": ("Arabic", config.ASR_MODEL_AR, config.ASR_MODEL_AR_URL, 107,
-           "FastConformer Arabic by NVIDIA (CC-BY-4.0)", config.ASR_MODEL_AR_SHA256),
 }
 DEFAULT = "en"
 WAIT = 60   # seconds of silence from the connection before giving up, so a stalled download cannot hang everything

@@ -21,8 +21,7 @@ are there, and only then offer to delete the old folder. Never delete anything w
 
 - Run: `python -m studio.server` (settings from `.env`; see `.env.example`). Needs Python 3.10+ and `ffmpeg`.
 - The English speech model (about 480 MB) downloads by itself on first start; `python -m studio.fetch_model` gets it
-  ahead of time. Other spoken languages (Arabic, about 107 MB) download only when asked for, in Settings → Speech
-  models or with `python -m studio.fetch_model ar`.
+  ahead of time.
 - Tests: `python tests/run.py`. It starts a throwaway copy on a spare port with an empty data folder. Run it
   before and after any change to `studio/`. No keys needed.
 - To try a risky change by hand without touching real data:
@@ -41,7 +40,6 @@ are there, and only then offer to delete the old folder. Never delete anything w
 | `studio/live.py` | Live recording and clipping |
 | `studio/transcribe.py`, `studio/asr_worker.py` | Speech to text, here or on a second machine, one model per spoken language |
 | `studio/fetch_model.py` | The speech models (`MODELS`: one row per spoken language) and downloading them |
-| `tools/export_arabic_model.py` | How the Arabic model was converted for sherpa-onnx (run once, on Google Colab) |
 | `studio/render.py` | Cutting, layouts and captions (ffmpeg and Pillow) |
 | `studio/media.py` | Downloading (yt-dlp), probing, audio |
 | `studio/auth.py`, `studio/account.py`, `studio/admin.py` | Sign-in, deleting things, the admin dashboard |
