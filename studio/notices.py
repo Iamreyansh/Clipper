@@ -64,3 +64,11 @@ def read_all():
     with db.engine.begin() as c:
         c.execute(db.notices.update().where(n.user_id == ctx.uid(), n.read_at.is_(None)).values(read_at=time.time()))
     _unread[ctx.uid()] = (time.time(), 0)
+
+
+def clear_all():
+    n = db.notices.c
+    with db.engine.begin() as c:
+        c.execute(db.notices.delete().where(n.user_id == ctx.uid()))
+    _unread[ctx.uid()] = (time.time(), 0)
+    ctx.bump()

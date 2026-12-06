@@ -1566,6 +1566,13 @@ def notifications_read():
     return {"ok": True}
 
 
+@app.post("/api/notifications/clear")
+def notifications_clear():
+    from . import notices
+    notices.clear_all()
+    return {"ok": True}
+
+
 @app.get("/api/me/photo")
 def my_photo(request: Request):
     u = _me(request)
