@@ -1461,8 +1461,7 @@ function drawCampView() {
   const v = S.cpv || "find", n = S.mc.list.length;
   const tabs = "";
   if (v === "find") {
-    const flow = campFlow();
-    box.innerHTML = `${flow ? `<div class="cf-card">${flow}</div>` : ""}<div class="cp-tools"><label class="cp-search">${ic("search")}<input id="cp_q" type="search" autocomplete="off" placeholder="Search campaigns or brands" aria-label="Search campaigns"></label>
+    box.innerHTML = `<div class="cp-tools"><label class="cp-search">${ic("search")}<input id="cp_q" type="search" autocomplete="off" placeholder="Search campaigns or brands" aria-label="Search campaigns"></label>
       <select id="cp_sort" class="cp-sort" aria-label="Sort campaigns"><option value="popular">Most popular</option><option value="rate">Highest pay</option><option value="left">Most budget left</option><option value="new">Newest</option></select>
       <span class="cp-note" id="cp_note"></span></div><div id="cp_grid"></div>`;
     $("#cp_q").value = S.cp.q; $("#cp_sort").value = S.cp.sort;
@@ -2630,26 +2629,10 @@ function campStartDlg(c, e) {
     d.returnValue = "no"; d.showModal();
   });
 }
-// How campaigns work, as five steps everyone can follow, with how far this user (or this campaign) got
 function campStats(c, e) {
   const clips = S.jobs.filter(j => j.campaign === e.key && (!c?.id || j.creator === c.id)).flatMap(j => j.clips.filter(x => x.status === "done"));
   const st = x => Object.values(x.posts || {}).map(q => q.status);
   return {made: clips.length, planned: clips.filter(x => st(x).some(v => v === "scheduled" || v === "posting")).length, posted: clips.filter(x => st(x).includes("posted")).length};
-}
-function campFlow(c, e) {
-  const one = c && e, t = one ? campStats(c, e) : null, all = S.mc.list.map(y => ({x: LIBC, y}));
-  const tot = one ? t : all.reduce((a, {x, y}) => { const k = campStats(x, y); return {made: a.made + k.made, planned: a.planned + k.planned, posted: a.posted + k.posted}; }, {made: 0, planned: 0, posted: 0});
-  const steps = [
-    ["money", "Pick", "A brand pays you for every 1,000 views your clips get.", one ? "Picked" : all.length ? `${all.length} picked` : "", one || all.length > 0],
-    ["user", "Add to creator", "Its logo, text and hashtags go on that creator's clips.", one ? `For ${c.name}` : all.length ? "Added" : "", one || all.length > 0],
-    ["check", "Set it up", "Add its logo and hashtags, then save.", one ? (e.ready === false ? "" : "Ready") : all.some(({y}) => y.ready !== false) ? "Ready" : "", one ? e.ready !== false : all.some(({y}) => y.ready !== false)],
-    ["scissors", "Clip", "From a live stream or a video. SAWPD picks the best moments.", tot.made ? `${tot.made} made` : "", tot.made > 0],
-    ["cal", "Post", "Plan when each clip goes out on YouTube, Instagram and TikTok.", tot.posted ? `${tot.posted} posted` : tot.planned ? `${tot.planned} planned` : "", tot.posted > 0],
-];
-  const next = steps.findIndex(x => !x[4]);
-  if (next < 0) return "";
-  return `<ol class="cf" aria-label="How deals work">${steps.map(([icn, h, sub, got, done], i) => `<li class="${done ? "done" : i === next ? "now" : ""}" title="${esc(sub)}">
-    <span class="cf-n">${done ? ic("check") : i + 1}</span><span class="cf-t"><b>${esc(h)}</b>${got ? `<em>${esc(got)}</em>` : i === next ? `<em class="go">Up next</em>` : `<em class="idle">·</em>`}</span></li>`).join("")}</ol>`;
 }
 function campMine(c) {
   const list = camps(c);
