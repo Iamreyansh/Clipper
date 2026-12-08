@@ -23,7 +23,7 @@ u, _ = auth._create("tpl@example.com", "T", password_hash="x")
 with ctx.as_user(u.id):
     a = templates.all_templates()
     check("there are ready-made templates", len(a["builtin"]) >= 6 and not a["own"])
-    check("Bounce is the default to start with", a["default"] == "b-bounce")
+    check("Pop is the default to start with", a["default"] == "b-bounce")
     try:
         templates.edit("b-bounce", {"name": "x"})
         check("a ready-made template can't be changed", False)
@@ -67,7 +67,7 @@ with ctx.as_user(u.id):
     templates.edit(t["id"], {"look": {"cap": {"font": "Anton"}}})
     check("changing a template leaves clips already made alone", j["clips"][0]["look"]["cap"]["font"] == "Bangers")
     templates.drop(t["id"])
-    check("deleting the default template falls back to Bounce", templates.all_templates()["default"] == "b-bounce")
+    check("deleting the default template falls back to Pop", templates.all_templates()["default"] == "b-bounce")
 
     # streamers from before templates keep how their clips looked
     old = creators.create({"name": "Old one", "channel": "https://www.twitch.tv/oldone"})

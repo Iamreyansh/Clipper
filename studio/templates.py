@@ -38,25 +38,25 @@ def _look(cap=None, layout="blur", hook=None, cam=None):
 LEGACY = {"bounce": {},
           "hype": {"font": "Anton", "size": 152, "hi": "FF3C3C", "key": "FFD700", "per": 2, "pop": 114},
           "clean": {"size": 100, "hi": "FFD76B", "outline": 5, "upper": False, "per": 4, "pop": 106}}
-LEGACY_NAMES = {"bounce": "Bounce", "hype": "Hype", "clean": "Clean"}
+LEGACY_NAMES = {"bounce": "Pop", "hype": "Loud", "clean": "Soft"}
 LAYOUT_NAMES = {"blur": "Full + blur", "zoom": "Zoomed in", "crop": "Fill the screen", "left": "Fill, keep the left side",
                 "right": "Fill, keep the right side", "fit": "Full frame on black", "split": "Split screen (two people)",
-                "gameplay": "Gameplay + facecam in the corner", "podcast": "Podcast split (follows the camera)"}
+                "gameplay": "Gameplay + facecam in the corner", "podcast": "Talk split (follows the camera)"}
 
 BUILTIN = [
-    {"id": "b-bounce", "name": "Bounce", "look": _look(LEGACY["bounce"])},
-    {"id": "b-hype", "name": "Hype", "look": _look(LEGACY["hype"])},
-    {"id": "b-clean", "name": "Clean", "look": _look(LEGACY["clean"])},
-    {"id": "b-box", "name": "Box", "look": _look({"anim": "box", "font": "Poppins Black", "size": 118, "hi": "FF2E63",
+    {"id": "b-bounce", "name": "Pop", "look": _look(LEGACY["bounce"])},
+    {"id": "b-hype", "name": "Loud", "look": _look(LEGACY["hype"])},
+    {"id": "b-clean", "name": "Soft", "look": _look(LEGACY["clean"])},
+    {"id": "b-box", "name": "Badge", "look": _look({"anim": "box", "font": "Poppins Black", "size": 118, "hi": "FF2E63",
                                                   "outline": 0, "shadow": True, "per": 3})},
-    {"id": "b-fill", "name": "Fill", "look": _look({"anim": "fill", "font": "Titan One", "size": 112, "hi": "4ADE80",
+    {"id": "b-fill", "name": "Ink", "look": _look({"anim": "fill", "font": "Titan One", "size": 112, "hi": "4ADE80",
                                                     "outline": 8, "upper": False, "per": 4})},
-    {"id": "b-word", "name": "One word", "look": _look({"font": "Luckiest Guy", "size": 172, "hi": "FFE600", "outline": 9, "per": 1, "pop": 108})},
-    {"id": "b-minimal", "name": "Minimal", "look": _look({"anim": "none", "size": 80, "outline": 0, "shadow": True,
+    {"id": "b-word", "name": "Punch", "look": _look({"font": "Luckiest Guy", "size": 172, "hi": "FFE600", "outline": 9, "per": 1, "pop": 108})},
+    {"id": "b-minimal", "name": "Quiet", "look": _look({"anim": "none", "size": 80, "outline": 0, "shadow": True,
                                                           "upper": False, "per": 5, "y": 76}, hook={"show": False})},
-    {"id": "b-full", "name": "Full screen", "look": _look(LEGACY["hype"], layout="crop")},
-    {"id": "b-podcast", "name": "Podcast split", "look": _look(LEGACY["bounce"], layout="podcast")},
-    {"id": "b-cam", "name": "Cam on top", "look": _look(LEGACY["bounce"], layout="crop", cam={"x": 0, "y": 0, "w": 100, "h": 40})},
+    {"id": "b-full", "name": "Full frame", "look": _look(LEGACY["hype"], layout="crop")},
+    {"id": "b-podcast", "name": "Talk split", "look": _look(LEGACY["bounce"], layout="podcast")},
+    {"id": "b-cam", "name": "Host up", "look": _look(LEGACY["bounce"], layout="crop", cam={"x": 0, "y": 0, "w": 100, "h": 40})},
 ]
 DEFAULT_ID = "b-bounce"
 _BY_ID = {t["id"]: t for t in BUILTIN}
@@ -88,7 +88,7 @@ def _pct(v):
 
 
 def clean_look(raw) -> dict:
-    """A look, tidied: every value known and in range. Anything missing or broken takes the Bounce value."""
+    """A look, tidied: every value known and in range. Anything missing or broken takes the Pop (b-bounce) value."""
     raw = raw if isinstance(raw, dict) else {}
     c = raw.get("cap") if isinstance(raw.get("cap"), dict) else {}
     h = raw.get("hook") if isinstance(raw.get("hook"), dict) else {}
@@ -404,7 +404,8 @@ def sample() -> tuple:
         if make(["-ss", f"{start:.1f}", "-t", str(SAMPLE_SECONDS), "-i", src]):
             ok, key = True, src
             break
-    if not ok and not make(["-f", "lavfi", "-i", f"gradients=s=640x360:c0=0x5B3B2C:c1=0xC26A3A:c2=0x3A5A6B:c3=0xFF8B33:speed=0.03:d={SAMPLE_SECONDS}"]):
+    # Fallback when the account has no video yet: slow cool craft colours (black / cyan / violet), not warm PeakCut orange
+    if not ok and not make(["-f", "lavfi", "-i", f"gradients=s=640x360:c0=0x0A0A0A:c1=0x46E0FF:c2=0x141518:c3=0x7C5CFF:speed=0.03:d={SAMPLE_SECONDS}"]):
         raise RuntimeError("Couldn't make the style preview video")
     tmp.replace(mp4)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "0", "-i", str(mp4), "-frames:v", "1", "-q:v", "4", str(jpg)],
