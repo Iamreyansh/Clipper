@@ -392,7 +392,7 @@
   </aside>
   <main id="main">
     <header class="topbar page-head" id="pageHead">
-      <span id="tpic"></span><div class="titles"><h1 id="title"></h1><p id="subtitle"></p></div><nav class="utabs" id="utabs" role="tablist" aria-label="Creator sections"></nav><div class="row" id="actions"></div></header>
+      <span id="tpic"></span><div class="titles"><h1 id="title"></h1><p id="subtitle"></p></div><nav class="utabs" id="utabs" role="tablist" aria-label="Page sections"></nav><div class="row" id="actions"></div></header>
     <div id="vbanner"></div>
     <div id="heroSlot"></div>
     <div class="content" id="view"></div>
@@ -980,7 +980,7 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   put($("#foot"), (st.user ? nav("styles", navIc("sliders", "styles"), "Looks") + nav("settings", navIc("cog", "settings"), "Setup") : "") + (k ? `<button class="ai-card ${S.view === "usage" ? "on" : ""}" data-act="go" data-v="usage" title="${k.ready ? `AI: ${esc(k.provider || "ready")}, ${k.today_calls || 0} calls today` : "The AI is not set up"}" aria-label="AI usage">
       <span class="ai-ic">${ic("bolt")}</span><span class="label" aria-hidden="true">AI usage</span><span class="ai-tx"><small>AI</small><b>${k.ready ? esc(k.provider || "Ready") : "Not set up"}</b></span>${k.ready ? `<span class="ai-n">${(k.today_calls || 0).toLocaleString()} today</span>` : ""}</button>` : "") +
     (S.status.user ? `<div class="me"><button class="me-btn" data-act="acctmenu" aria-haspopup="menu" aria-expanded="false" title="Account" aria-label="Account">${ic("user")}<span class="label" aria-hidden="true">Account</span>
-      <span class="who">${S.status.accounts === false ? `<b>More</b><span>AI, tour, updates</span>` : `<b>${esc(S.status.user.name)}</b><span>${esc(S.status.user.email)}</span>`}</span></button>
+      <span class="who">${S.status.accounts === false ? `<b>More</b><span>AI and tour</span>` : `<b>${esc(S.status.user.name)}</b><span>${esc(S.status.user.email)}</span>`}</span></button>
       <button class="icon-btn bell" data-act="bell" title="Alerts" aria-label="Notifications${S.status.unread ? `, ${S.status.unread} new` : ""}" aria-haspopup="dialog">${ic("bell")}<span class="label" aria-hidden="true">Alerts</span>${S.status.unread ? `<span class="dotn">${S.status.unread > 9 ? "9+" : S.status.unread}</span>` : ""}</button></div>` : ""));
   const c = creator();
   const recording = S.creators.filter(x => x.live_job).length;
@@ -1029,7 +1029,8 @@ function drawShell() {  const nav = (v, icon, label, extra = "") => `<button cla
   put($("#vbanner"), toolBar ? toolBar : diskBar ? diskBar : aiBar ? aiBar : upBar ? upBar : me && me.verified === false ? `<div class="vb" role="status">${ic("warn")}<span>Confirm your email to start clipping. We sent a link to <b>${esc(me.email)}</b>.</span><button class="btn sm" data-act="resendverify">Send a new link</button></div>`
     : kk && kk.ready === false && S.view !== "usage" ? `<div class="vb" role="status">${ic("bolt")}<span>${me?.is_admin ? "Add your AI key. SAWPD can't make clips or record until you do." : "The AI isn't set up on this server yet, so no clips can be made."}</span>${me?.is_admin && S.view !== "settings" ? `<button class="btn sm primary" data-act="go" data-v="usage">${ic("plus")}Add AI key</button>` : ""}</div>` : "");
   put($("#tpic"), pic); $("#tpic").classList.toggle("live", !!(c && (c.live_job || liveOn(c).length)));
-  put($("#utabs"), tabs); moveInd(); $(".topbar").classList.toggle("tabbed", !!tabs); $("#pageHead")?.classList.toggle("tabbed", !!tabs);
+  put($("#utabs"), tabs); $("#utabs")?.setAttribute("aria-label", S.view === "campaigns" ? "Deal sections" : "Creator sections");
+  moveInd(); $(".topbar").classList.toggle("tabbed", !!tabs); $("#pageHead")?.classList.toggle("tabbed", !!tabs);
   put($("#title"), `<span>${esc(title)}</span>`); put($("#subtitle"), subHtml ?? esc(sub)); put($("#actions"), act); $("#actions").hidden = !act;
 }
 
@@ -3296,9 +3297,11 @@ function tokenChart(daily) {
   const none = daily.every(d => !d.tokens) ? `<text class="none" x="${(W + pl) / 2}" y="${pt + ch / 2}" text-anchor="middle">No AI used in the last 30 days</text>` : "";
   return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="AI tokens used per day, last 30 days">${g}${none}</svg>`;
 }
+const PURPOSE_LABEL = {"shorts storyboard": "Clip: storyboard"};
+const purposeLabel = p => PURPOSE_LABEL[p] || p;
 function hbars(rows) {
   const total = rows.reduce((a, r) => a + r[1], 0) || 1;
-  return rows.length ? `<div class="hbar">${rows.map(r => `<div class="hbar-row"><div class="top"><span>${esc(r[0])}</span><span>${fmtK(r[1])} tokens · ${r[2]} call${r[2] === 1 ? "" : "s"}</span></div>
+  return rows.length ? `<div class="hbar">${rows.map(r => `<div class="hbar-row"><div class="top"><span>${esc(purposeLabel(r[0]))}</span><span>${fmtK(r[1])} tokens · ${r[2]} call${r[2] === 1 ? "" : "s"}</span></div>
     <div class="track"><i style="width:${Math.max(2, r[1] / total * 100)}%"></i></div></div>`).join("")}</div>` : `<p class="help">Nothing yet.</p>`;
 }
 function drawUsage() {
@@ -3317,7 +3320,7 @@ function drawUsage() {
     </div>
     <div class="card"><div class="card-head"><div><h2>Recent AI activity</h2><p class="sub">The latest ${(k.recent || []).length} AI calls</p></div></div>
       ${(k.recent || []).length ? `<div class="scroll"><table><tr><th>When</th><th>What</th><th>Creator</th><th>Video</th><th class="num">Tokens</th></tr>
-      ${k.recent.map(u => `<tr><td class="sub">${when(u.t)}</td><td>${esc(u.purpose)}</td><td>${esc(u.creator_name || "None")}</td><td class="sub">${esc(u.where || "")}</td><td class="num">${(u.tokens || 0).toLocaleString()}</td></tr>`).join("")}</table></div>`
+      ${k.recent.map(u => `<tr><td class="sub">${when(u.t)}</td><td>${esc(purposeLabel(u.purpose))}</td><td>${esc(u.creator_name || "None")}</td><td class="sub">${esc(u.where || "")}</td><td class="num">${(u.tokens || 0).toLocaleString()}</td></tr>`).join("")}</table></div>`
       : `<p class="help">No AI calls yet.</p>`}</div>`;
 }
 
@@ -4087,7 +4090,7 @@ async function drawSettings() {
         return `<div class="appcard"><div class="apphead"><span class="applogo">${logo}</span>
           <div class="apptx"><b>${name}${accs.length ? `<span class="appn">${accs.length} connected</span>` : ""}</b><span>${desc}</span></div><div class="appact">${act}</div></div>${listOf(accs)}${panel}</div>`;
       };
-      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts SAWPD posts clips to: press Connect, sign in on the platform's own page, and you're back here. SAWPD never sees your passwords. Then pick which accounts each creator posts to, in that creator's Setup.</p>
+      body.innerHTML = `<section class="set-sec"><h2>Connected apps</h2>${postSoon() ? soonBox() : ""}<p class="help"${postSoon() ? " hidden" : ""}>Connect the accounts SAWPD posts clips to: press Set up, sign in on the platform's own page, and you're back here. SAWPD never sees your passwords. Then pick which accounts each creator posts to, in that creator's Setup.</p>
         <div class="apps">
           ${card("youtube", "YouTube", yt, "#FF0000", "Post clips to your channel as Shorts.")}
           ${card("instagram", "Instagram", ig, "linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)", "Post clips as Reels. Needs a Creator or Business account.")}

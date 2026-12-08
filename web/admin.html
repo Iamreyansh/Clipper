@@ -290,9 +290,11 @@ function bars(rows, a, b, fmt, label, names = [], extra = null) {
     <div class="cc-plot">${grid}<div class="cc-cols">${cols}</div>${max ? "" : `<div class="cc-none">Nothing in the last 30 days</div>`}</div>
     <div class="cc-x">${xl}</div></div>`;
 }
+const PURPOSE_LABEL = {"shorts storyboard": "Clip: storyboard"};
+const purposeLabel = p => PURPOSE_LABEL[p] || p;
 function hbars(rows, fmt) {
   const total = rows.reduce((s, r) => s + r[1], 0) || 1;
-  return rows.length ? `<div class="hbar">${rows.map(r => `<div class="hbar-row"><div class="top"><span>${esc(r[0])}</span><span>${esc(fmt(r))}</span></div>
+  return rows.length ? `<div class="hbar">${rows.map(r => `<div class="hbar-row"><div class="top"><span>${esc(purposeLabel(r[0]))}</span><span>${esc(fmt(r))}</span></div>
     <div class="track"><i style="width:${Math.max(2, r[1] / total * 100)}%"></i></div></div>`).join("")}</div>` : `<p class="help">Nothing yet.</p>`;
 }
 const tile = (icon, big, label, small = "") => `<div class="tile"><i>${ic(icon)}</i><b>${esc(big)}</b><span>${esc(label)}</span>${small ? `<small>${esc(small)}</small>` : ""}</div>`;
@@ -455,7 +457,7 @@ async function userDialog(id) {
     <h3>What they use the AI for</h3>${hbars(u.by_purpose, r => `${kfmt(r[1])} tokens · ${num(r[2])} call${r[2] === 1 ? "" : "s"}`)}
     <h3>Latest AI calls</h3>
     ${u.recent.length ? `<div class="scroll"><table><tr><th>When</th><th>What</th><th class="num">Tokens</th></tr>
-      ${u.recent.map(r => `<tr><td class="sub">${esc(when(r.t))}</td><td>${esc(r.purpose)}</td><td class="num">${num(r.tokens)}</td></tr>`).join("")}</table></div>` : `<p class="help">No AI calls yet.</p>`}</div>`;
+      ${u.recent.map(r => `<tr><td class="sub">${esc(when(r.t))}</td><td>${esc(purposeLabel(r.purpose))}</td><td class="num">${num(r.tokens)}</td></tr>`).join("")}</table></div>` : `<p class="help">No AI calls yet.</p>`}</div>`;
 }
 function confirmDialog(title, text, okLabel, danger) {
   return new Promise(res => {
