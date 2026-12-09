@@ -762,7 +762,7 @@ def change_password(request: Request, body: dict = Body(...)):
 @app.get("/auth/google/start")
 def google_start(next: str = "/app"):
     if not auth.google_ready():
-        raise HTTPException(404)
+        return RedirectResponse("/login?error=google_off", 303)
     url, state = auth.google_url(next)
     resp = RedirectResponse(url)
     # the sign-in can only be finished by the browser that started it

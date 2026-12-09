@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, sans-serif;
+  --font-sans: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-app: "DM Sans", "Segoe UI", system-ui, sans-serif;
+
+  --color-soft: #f5f0e6;
+  --color-cream: #fffef8;
+  --color-green: #86e01a;
+  --color-jalapeno: #0e3d2c;
+  --color-jalapeno-2: #14523a;
+  --color-gum: #5b2a8c;
+  --color-peach: #ffc89a;
+  --color-lemon: #e8ff6b;
+  --color-ink: #0a0a0a;
+
+  --color-app-bg: #000000;
+  --color-app-card: #0c0d10;
+  --color-app-muted: #141518;
+  --color-app-line: #2a2c31;
+  --color-app-line-2: #3a3d44;
+  --color-app-text: #e5e6dd;
+  --color-app-dim: #8c99a1;
+  --color-app-faint: #5a616a;
+  --color-app-brand: #e5e6dd;
+  --color-app-good: #b6ff4a;
+  --color-app-bad: #ff6b6b;
+  --color-app-live: #ff6ad5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .font-app {
+    font-family: var(--font-app);
+  }
+}
+
+.brand-spark {
+  animation: brand-spark 1.4s ease-in-out infinite;
+}
+@keyframes brand-spark {
+  50% { transform: scale(1.3); background: #E8FF6B; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-spark { animation: none; }
+}

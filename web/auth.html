@@ -5,101 +5,172 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in to SAWPD</title>
 <meta name="description" content="Sign in or create your SAWPD account.">
+<meta name="theme-color" content="#86E01A">
 <link rel="stylesheet" href="/tokens.css">
 <link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#E5E6DD;--brand-hi:#FFFFFF;--brand-press:#C8C9C0;--brand-ink:#0A0A0A;--brand-soft:rgba(229,230,221,.08);--brand-line:#454A53;--brand-deep:#8C99A1;--head:#E5E6DD;--ink:#E5E6DD;--soft:rgba(229,230,221,.08);--line-b:#454A53;--deep:#8C99A1;--frame:#000000;--frame-2:#0C0D10;--frame-line:#2A2C31;--frame-text:#E5E6DD;--frame-dim:#8C99A1;--bg:#000000;--card:#0C0D10;--muted:#141518;--line:#2A2C31;--line-2:#3A3D44;--text:#E5E6DD;--dim:#8C99A1;--faint:#5A616A;--good:#B6FF4A;--good-soft:rgba(182,255,74,.12);--bad:#FF6B6B;--bad-soft:rgba(255,107,107,.14);--live:#FF6AD5;--r-lg:16px;--r:12px;--r-sm:8px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark}
+:root{
+  --soft:#F5F0E6;--cream:#FFFEF8;--green:#86E01A;--jalapeno:#0E3D2C;--jalapeno-2:#14523A;
+  --gum:#5B2A8C;--peach:#FFC89A;--lemon:#E8FF6B;--ink:#0A0A0A;
+  --dim:#4A5248;--faint:#7A8478;--line:rgba(10,10,10,.12);--line-2:rgba(10,10,10,.22);
+  --good:#2F7A1A;--good-soft:rgba(134,224,26,.22);--bad:#C62828;--bad-soft:rgba(198,40,40,.12);
+  --r-lg:24px;--r:16px;--r-sm:10px;--ease:cubic-bezier(.2,.7,.2,1);
+  --font:"Outfit","Segoe UI",system-ui,sans-serif;--display:Anton,Impact,sans-serif;
+  color-scheme:light;
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 "DM Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--soft);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 a{color:inherit}
 svg{width:18px;height:18px;flex:none;fill:currentColor}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--card);color:var(--text);
-  font:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.btn:hover{background:var(--muted);border-color:var(--line-2)}
-.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
-.btn.primary:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
-.btn.dark{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}.btn.dark:hover{background:var(--brand-hi);border-color:var(--brand-hi);color:var(--brand-ink)}
-.btn.sm{height:38px;padding:0 14px;font-size:14px}
-.btn.lg{height:52px;padding:0 26px;font-size:16px}
-.btn:disabled{opacity:.5;cursor:default}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:focus-visible{outline:2px solid var(--jalapeno);outline-offset:3px}
 
-body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--bg)}
-.side{background:#0A0A0A;color:#F4F4F5;padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;min-height:100vh}
-.side img{height:38px}
-.side h1{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#fff;max-width:440px}
-.side h1 em{font-style:normal;background:linear-gradient(120deg,#FF6AD5,#7C5CFF,#46E0FF,#B6FF4A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.side ul{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-direction:column;gap:14px;color:var(--frame-dim);font-size:16px}
-.side li{display:flex;gap:12px;align-items:flex-start}.side li svg{color:var(--brand);margin-top:3px}
-.side small{color:var(--frame-dim);font-size:13px}
-.main{background:var(--card);margin:8px 8px 8px 0;border-radius:var(--r-lg);border:1px solid var(--line);display:grid;place-items:center;padding:32px 20px}
-.card{width:100%;max-width:400px}
-.card h2{font-size:28px;font-weight:700;letter-spacing:-.03em;color:var(--head)}
-#formside>#p{color:var(--dim);margin:8px 0 26px}
-form{display:flex;flex-direction:column;gap:16px}
-label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--dim)}
-input{height:46px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:var(--card);font:inherit;color:var(--text);outline:none;transition:border-color .15s ease,background-color .15s ease}
-input:hover{border-color:var(--line-2)}input:focus{border-color:var(--brand);background:var(--card)}
-input:focus-visible{outline:none}
-input::placeholder{color:var(--faint)}
-.btn{width:100%;height:48px}
-.or{display:flex;align-items:center;gap:14px;color:var(--faint);font-size:13px;margin:20px 0}
-.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
-.err{display:none;background:var(--bad-soft);color:var(--bad);padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--cream);color:var(--ink);
+  font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn:hover{background:var(--ink);color:var(--cream)}
+.btn.primary{background:var(--green);border-color:var(--ink);color:var(--ink)}
+.btn.primary:hover{background:var(--ink);color:var(--green)}
+.btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.side{position:relative;background:var(--jalapeno);color:var(--soft);padding:40px 48px;display:flex;flex-direction:column;min-height:100vh;overflow:hidden}
+.side::before,.side::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.side::before{width:340px;height:340px;background:var(--green);opacity:.85;top:-80px;right:-90px;animation:drift 10s ease-in-out infinite}
+.side::after{width:220px;height:220px;background:var(--gum);opacity:.55;bottom:12%;left:-60px;animation:drift 12s ease-in-out infinite reverse}
+.blob-peach{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--peach);opacity:.8;bottom:-40px;right:18%;pointer-events:none;z-index:0;animation:drift 14s ease-in-out infinite}
+.blob-lemon{position:absolute;width:90px;height:90px;border-radius:28px;background:var(--lemon);border:3px solid var(--ink);top:38%;right:14%;transform:rotate(18deg);pointer-events:none;z-index:0;animation:wiggle 7s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-20px)}}
+@keyframes wiggle{0%,100%{transform:rotate(18deg)}50%{transform:rotate(28deg) translateY(-8px)}}
+.side-top,.side-pitch,.side-foot{position:relative;z-index:1}
+.side-top{flex:none}
+.side-pitch{flex:1;display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+.side-foot{flex:none}
+.side .brand-mark{color:var(--soft);font-size:28px}
+.side .brand-mark i{border-color:var(--soft)}
+.main .brand-mark{color:var(--ink);margin-bottom:22px}
+.side h1{font-family:var(--display);font-size:clamp(34px,3.8vw,48px);line-height:1.22;letter-spacing:.02em;text-transform:uppercase;font-weight:400;color:var(--soft);max-width:14ch;margin:0}
+.side h1 .line{display:block;padding-bottom:.06em}
+.side h1 em{font-style:normal;display:inline-block;background:var(--green);color:var(--ink);padding:.1em .16em .12em;border-radius:.14em;margin-top:.18em;line-height:1.22;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.side ul{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px;color:rgba(245,240,230,.78);font-size:15px;font-weight:500;max-width:380px}
+.side li{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,.18);border:2px solid rgba(245,240,230,.18);border-radius:16px;padding:12px 14px}
+.side li svg{color:var(--green);margin-top:2px}
+.side small{color:rgba(245,240,230,.5);font-size:13px;font-weight:500}
+.side small a:hover{color:var(--green)}
+
+.main{background:var(--soft);margin:0;display:grid;place-items:center;padding:40px 24px;position:relative;min-height:100vh}
+.main::before{content:"";position:absolute;inset:16px;border:2px dashed rgba(10,10,10,.12);border-radius:28px;pointer-events:none}
+.card{width:100%;max-width:420px;position:relative;z-index:1;background:var(--cream);border:3px solid var(--ink);border-radius:28px;padding:36px 32px;box-shadow:12px 12px 0 var(--gum)}
+.card h2{font-family:var(--display);font-size:clamp(34px,4vw,44px);font-weight:400;letter-spacing:.01em;text-transform:uppercase;line-height:.95;color:var(--ink)}
+#formside>#p{color:var(--dim);margin:10px 0 26px;font-weight:500;font-size:15px}
+form{display:flex;flex-direction:column;gap:14px}
+/* Native labels only — do not touch Bencho .lbi-label (letter spans). */
+form > label:not(.lbi-label){display:flex;flex-direction:column;gap:7px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+form > input:not(.lbi-field){height:48px;padding:0 16px;border-radius:14px;border:2px solid var(--ink);background:#fff;font:inherit;font-weight:500;color:var(--ink);outline:none;transition:background-color .15s ease,border-color .15s ease}
+form > input:not(.lbi-field):hover{background:var(--soft)}
+form > input:not(.lbi-field):focus{background:#fff;border-color:var(--gum)}
+form > input:not(.lbi-field):focus-visible{outline:none}
+form > input:not(.lbi-field)::placeholder{color:var(--faint);font-weight:500}
+/* Auth island fields on cream card — nested .bencho-root would otherwise keep dark ink */
+#island-auth-fields,
+#island-auth-fields .bencho-root{
+  --ink:#0A0A0A;--ink-2:#1F1F1F;--ink-3:#4A5248;--ink-4:#6B7468;--ink-5:#8A9286;
+  --fill-on:#0A0A0A;--fill-slab:#FFFEF8;--fill-on-rgb:10,10,10;--on-ink:#FFFEF8;
+  --ink-rgb:10,10,10;color-scheme:light;width:100%;
+}
+#island-auth-fields .auth-islands{width:100%}
+#island-auth-fields .lbi{width:100%;padding-top:14px;color:#0A0A0A}
+#island-auth-fields .lbi-box{width:100%!important;background:#fff;border-radius:inherit}
+#island-auth-fields .lbi-label{display:block;flex-direction:row;width:auto!important;color:#6B7468}
+#island-auth-fields .lbi[data-up=true] .lbi-label{color:#4A5248}
+#island-auth-fields .lbi[data-focus=true] .lbi-label{color:#0A0A0A}
+#island-auth-fields .lbi-label span{display:inline-block}
+#island-auth-fields .lbi-field{
+  color:#0A0A0A!important;-webkit-text-fill-color:#0A0A0A;caret-color:#0A0A0A;
+  font-weight:600;opacity:1;line-height:52px;padding-top:0;padding-bottom:0;
+}
+#island-auth-fields .lbi-field:-webkit-autofill,
+#island-auth-fields .lbi-field:-webkit-autofill:hover,
+#island-auth-fields .lbi-field:-webkit-autofill:focus{
+  -webkit-text-fill-color:#0A0A0A;caret-color:#0A0A0A;
+  box-shadow:0 0 0 1000px #fff inset;transition:background-color 99999s ease-out;
+}
+#island-auth-fields .lbi-ring path{stroke:rgba(10,10,10,.35)}
+#island-auth-fields .lbi[data-focus=true] .lbi-ring path{stroke:#0A0A0A;stroke-width:2}
+#island-auth-fields .lbi-eye{color:#6B7468}
+#island-auth-fields .lbi-eye:hover{color:#0A0A0A}
+.btn{width:100%;height:52px;font-size:16px}
+.or{display:flex;align-items:center;gap:14px;color:var(--faint);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.15}
+.err{display:none;background:var(--bad-soft);color:var(--bad);padding:12px 14px;border-radius:14px;border:2px solid var(--bad);font-size:14px;font-weight:600}
 .err.on{display:block}
-.note{background:var(--good-soft);color:var(--good);padding:11px 14px;border-radius:var(--r);font-size:14px;font-weight:500;margin-bottom:14px}
+.note{background:var(--good-soft);color:var(--jalapeno);padding:12px 14px;border-radius:14px;border:2px solid var(--green);font-size:14px;font-weight:600;margin-bottom:14px}
 .check{display:none;text-align:center}
 .check.on{display:block}
-.check .ico{width:56px;height:56px;border-radius:16px;margin:0 auto 16px;background:var(--brand-soft, rgba(229,230,221,.08));color:var(--deep);display:grid;place-items:center}
+.check .ico{width:64px;height:64px;border-radius:20px;margin:0 auto 16px;background:var(--green);border:3px solid var(--ink);color:var(--ink);display:grid;place-items:center}
 .check .ico svg{width:28px;height:28px;fill:currentColor}
 .check h2{margin:0 0 8px}
-.check p{color:var(--dim);line-height:1.6;margin:0 0 6px}
-.check b{color:var(--text)}
-.check .small{font-size:13px;color:var(--faint);margin-top:14px}
-.check a{color:var(--deep);font-weight:600;text-decoration:none}
-.swap{margin-top:22px;text-align:center;color:var(--dim);font-size:15px}
-.swap a{color:var(--deep);font-weight:600;text-decoration:none}.swap a:hover{text-decoration:underline}
-.hint{font-size:13px;color:var(--faint);font-weight:400}
+.check p{color:var(--dim);line-height:1.6;margin:0 0 6px;font-weight:500}
+.check b{color:var(--ink)}
+.check .small{font-size:13px;color:var(--faint);margin-top:14px;font-weight:500}
+.check a{color:var(--gum);font-weight:700;text-decoration:none}
+.swap{margin-top:22px;text-align:center;color:var(--dim);font-size:15px;font-weight:500}
+.swap a{color:var(--gum);font-weight:800;text-decoration:none}.swap a:hover{text-decoration:underline}
+.hint{font-size:13px;color:var(--faint);font-weight:500}
 .pwrow{display:flex;justify-content:space-between;align-items:baseline}
 .pwbox{position:relative;display:block}
 .pwbox input{width:100%;padding-right:48px}
-.pwbox button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:8px;background:transparent;color:var(--faint);display:grid;place-items:center;cursor:pointer;transition:color .15s ease,background-color .15s ease}
-.pwbox button:hover{color:var(--text);background:var(--muted, #F7F4F1)}
+.pwbox button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:10px;background:transparent;color:var(--faint);display:grid;place-items:center;cursor:pointer;transition:color .15s ease,background-color .15s ease}
+.pwbox button:hover{color:var(--ink);background:var(--soft)}
 .pwbox button svg{width:18px;height:18px;fill:currentColor}
-.pwbox button[aria-pressed=true]{color:var(--deep)}
-.pwrow a{font-size:13px;font-weight:600;color:var(--deep);text-decoration:none}.pwrow a:hover{text-decoration:underline}
-.legal{margin-top:14px;font-size:12px;color:var(--faint);text-align:center;line-height:1.5}
-.legal a{color:var(--dim)}
+.pwbox button[aria-pressed=true]{color:var(--gum)}
+.pwrow a{font-size:13px;font-weight:700;color:var(--gum);text-decoration:none}.pwrow a:hover{text-decoration:underline}
+.legal{margin-top:14px;font-size:12px;color:var(--faint);text-align:center;line-height:1.5;font-weight:500}
+.legal a{color:var(--dim);font-weight:600}
 .g{width:20px;height:20px}
 .mobile-logo{display:none}
-@media (max-width:860px){body{grid-template-columns:1fr;background:var(--card)}.side{display:none}.main{margin:0;border-radius:0;min-height:100vh;align-content:center}.mobile-logo{display:block;height:34px;margin-bottom:28px}}
+.main .brand-mark.mobile-logo{display:none}
+.stamp{position:absolute;top:-14px;right:22px;background:var(--lemon);border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg);z-index:2}
+
+@media (max-width:860px){
+  body{grid-template-columns:1fr;background:var(--soft)}
+  .side{display:none}
+  .main{margin:0;min-height:100vh;align-content:center;padding:28px 16px}
+  .main::before{inset:10px}
+  .card{padding:28px 22px;box-shadow:8px 8px 0 var(--gum)}
+  .mobile-logo{display:inline-flex;margin-bottom:22px}
+}
 </style>
 
-<link rel="stylesheet" href="/islands/assets/mount.css">
-<link rel="stylesheet" href="/islands/assets/auth.css">
+<link rel="stylesheet" href="/islands/assets/mount.css?v=2">
+<link rel="stylesheet" href="/islands/assets/auth.css?v=2">
 </head>
 <body>
 <aside class="side">
-  <a href="/" aria-label="SAWPD home"><img src="/brand/logo-light.svg" alt="SAWPD"></a>
-  <div>
-    <h1>Clips from every stream, <em>without watching all of it.</em></h1>
+  <div class="blob-peach" aria-hidden="true"></div>
+  <div class="blob-lemon" aria-hidden="true"></div>
+  <div class="side-top"><a href="/" class="brand-mark" aria-label="SAWPD home">SAWPD <i aria-hidden="true"></i></a></div>
+  <div class="side-pitch">
+    <h1>
+      <span class="line">Clips from every stream,</span>
+      <span class="line"><em>without watching all of it.</em></span>
+    </h1>
     <ul>
       <li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Records live streams and clips them as they happen</span></li>
       <li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Vertical shorts with word-by-word captions and a hook</span></li>
-      <li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Free and open source: runs on your own AI key</span></li>
+      <li><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><span>Captioned clips ready for Shorts, Reels and TikTok</span></li>
     </ul>
   </div>
-  <small>© <span id="year"></span> SAWPD · <a href="/privacy" style="color:inherit">Privacy</a> · <a href="/terms" style="color:inherit">Terms</a></small>
+  <small class="side-foot">© <span id="year"></span> SAWPD · <a href="/privacy" style="color:inherit">Privacy</a> · <a href="/terms" style="color:inherit">Terms</a></small>
 </aside>
 <main class="main"><div class="card">
-  <a href="/"><img class="mobile-logo" src="/brand/logo.svg" alt="SAWPD"></a>
+  <span class="stamp" id="stamp">Free</span>
+  <a href="/" class="brand-mark sm mobile-logo" aria-label="SAWPD home">SAWPD <i aria-hidden="true"></i></a>
   <div class="check" id="check" role="status">
     <div class="ico"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"/></svg></div>
     <h2>Confirm your email</h2>
@@ -109,10 +180,10 @@ input::placeholder{color:var(--faint)}
   </div>
   <div id="formside">
   <h2 id="h"></h2><p id="p"></p>
-  <a class="btn" id="google" href="/auth/google/start" hidden>
+  <a class="btn" id="google" href="/auth/google/start">
     <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.2C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.6 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.2 5.5-4.7 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.6A14.5 14.5 0 0 1 9.7 24c0-1.6.3-3.2.8-4.6l-7.9-6.2A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.9 6.2C6.5 42.6 14.6 48 24 48z"/></svg>
     <span id="gtext"></span></a>
-  <div class="or" id="or" hidden>or use your email</div>
+  <div class="or" id="or">or use your email</div>
   <form id="f" novalidate>
     <div class="err" id="err" role="alert"></div>
     <div id="island-auth-fields" class="bencho-root"></div>
@@ -137,6 +208,7 @@ $("h").textContent = up ? "Create your account" : "Welcome back";
 $("p").textContent = up ? "Start clipping in a couple of minutes." : "Sign in to get back to your clips.";
 $("go").textContent = up ? "Create account" : "Sign in";
 $("gtext").textContent = up ? "Sign up with Google" : "Sign in with Google";
+$("stamp").textContent = up ? "New" : "Hey";
 $("pwhint").hidden = !up; $("forgot").hidden = up; if ($("forgotrow")) $("forgotrow").hidden = up;
 $("password").autocomplete = up ? "new-password" : "current-password";
 $("password").placeholder = up ? "Choose a password" : "Your password";
@@ -152,13 +224,20 @@ $("google").href = "/auth/google/start?next=" + encodeURIComponent(dest);
 const fail = m => { $("err").textContent = m; $("err").classList.add("on"); };
 const qs = new URLSearchParams(location.search);
 if (qs.get("error") === "google") fail("Google sign-in didn't finish. Try again, or use your email.");
+if (qs.get("error") === "google_off") fail("Google sign-in isn't set up on this server yet. Use email, or add Google OAuth in the server settings.");
 if (qs.get("verify_error")) fail(qs.get("verify_error"));
 if (qs.get("confirm")) fail("Confirm your email first. Sign in and we'll send you a new link.");
 if (qs.get("verified")) { const n = document.createElement("div"); n.className = "note"; n.textContent = "Email confirmed. Sign in to start clipping."; $("f").prepend(n); }
-const checkEmail = mail => { $("ckmail").textContent = mail || "your email"; $("formside").hidden = true; $("check").classList.add("on"); $("h").hidden = $("p").hidden = true; };
+const checkEmail = mail => { $("ckmail").textContent = mail || "your email"; $("formside").hidden = true; $("check").classList.add("on"); $("h").hidden = $("p").hidden = true; $("stamp").hidden = true; };
 fetch("/api/public").then(r => r.json()).then(p => {
-  if (p.google) { $("google").hidden = false; $("or").hidden = false; }
+  if (!p.google) $("google").dataset.off = "1";
 }).catch(() => {});
+$("google").addEventListener("click", e => {
+  if ($("google").dataset.off === "1") {
+    e.preventDefault();
+    fail("Google sign-in isn't set up on this server yet. Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET, then restart.");
+  }
+});
 $("f").addEventListener("submit", async e => {
   e.preventDefault(); $("err").classList.remove("on");
   const email = $("email").value.trim(), password = $("password").value;
@@ -174,6 +253,6 @@ $("f").addEventListener("submit", async e => {
   } catch (err) { fail(err.message); $("go").disabled = false; }
 });
 </script>
-<script type="module" src="/islands/auth.js"></script>
+<script type="module" src="/islands/auth.js?v=2"></script>
 </body>
 </html>

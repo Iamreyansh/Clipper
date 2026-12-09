@@ -21,7 +21,7 @@ import { Eye, EyeOff } from "lucide-react";
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
-const W = 280;
+const DEFAULT_W = 280;
 const H = 52;
 /* the lifted label's size, against its resting one */
 const S = 0.78;
@@ -33,6 +33,8 @@ export function LabelInput({
   field = "Email",
   /* the field's corner, px — at half the height it is a pill */
   corner = 20,
+  /* fixed width; omit to fill the parent */
+  width,
   /* a showcase, not a form: on a touch screen, keep the device's
      keyboard down. Off by default — a real field wants its
      keyboard — and the bench turns it on for its feed */
@@ -45,12 +47,26 @@ export function LabelInput({
 }: {
   field?: string;
   corner?: number;
+  width?: number;
   showcase?: boolean;
   name?: string;
   autoComplete?: string;
   required?: boolean;
   onValueChange?: (value: string) => void;
 } = {}) {
+  const wrap = useRef<HTMLDivElement>(null);
+  const [autoW, setAutoW] = useState(width ?? DEFAULT_W);
+  useLayoutEffect(() => {
+    if (width != null) { setAutoW(width); return; }
+    const el = wrap.current;
+    if (!el) return;
+    const apply = () => setAutoW(Math.max(200, Math.round(el.clientWidth) || DEFAULT_W));
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [width]);
+  const W = width ?? autoW;
   const r = clamp(corner, 0, H / 2);
   const secret = field === "Password";
   const label = field || (secret ? "Password" : "Email");
@@ -109,7 +125,7 @@ export function LabelInput({
   };
 
   return (
-    <div className="lbi" data-up={up} data-focus={focus} data-filled={value.length > 0}>
+    <div className="lbi" ref={wrap} data-up={up} data-focus={focus} data-filled={value.length > 0} style={width == null ? { width: "100%" } : undefined}>
       <div
         className="lbi-box"
         style={{ width: W, height: H, borderRadius: r, "--lbi-x": `${lx}px` } as React.CSSProperties}

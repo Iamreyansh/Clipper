@@ -3,7 +3,7 @@ import "./bencho/label-input/LabelInput.css";
 
 import { useEffect, useState } from "react";
 import { LabelInput } from "./bencho/label-input/LabelInput";
-import { mount, wrap } from "./mount";
+import { mount } from "./mount";
 
 function sync(id: string, value: string) {
   const el = document.getElementById(id) as HTMLInputElement | null;
@@ -23,25 +23,19 @@ function AuthFields({ signup }: { signup: boolean }) {
   useEffect(() => { sync("password", password); }, [password]);
 
   return (
-    <div className="auth-islands" style={{ display: "flex", flexDirection: "column", gap: 14, alignItems: "stretch" }}>
+    <div className="auth-islands" style={{ display: "flex", flexDirection: "column", gap: 14, width: "100%" }}>
       {signup && (
-        <div style={{ display: "flex", justifyContent: "center" }}>
-          <LabelInput field="Your name" name="name" autoComplete="name" corner={16} onValueChange={setName} />
-        </div>
+        <LabelInput field="Your name" name="name" autoComplete="name" corner={16} onValueChange={setName} />
       )}
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <LabelInput field="Email" name="email" autoComplete="email" required corner={16} onValueChange={setEmail} />
-      </div>
-      <div style={{ display: "flex", justifyContent: "center" }}>
-        <LabelInput
-          field="Password"
-          name="password"
-          autoComplete={signup ? "new-password" : "current-password"}
-          required
-          corner={16}
-          onValueChange={setPassword}
-        />
-      </div>
+      <LabelInput field="Email" name="email" autoComplete="email" required corner={16} onValueChange={setEmail} />
+      <LabelInput
+        field="Password"
+        name="password"
+        autoComplete={signup ? "new-password" : "current-password"}
+        required
+        corner={16}
+        onValueChange={setPassword}
+      />
     </div>
   );
 }
@@ -50,7 +44,8 @@ function boot() {
   const host = document.getElementById("island-auth-fields");
   if (!host) return;
   const signup = location.pathname === "/signup";
-  mount(host, wrap(<AuthFields signup={signup} />));
+  /* Host already has .bencho-root — don't wrap again (nested root resets dark ink). */
+  mount(host, <AuthFields signup={signup} />);
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

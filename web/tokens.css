@@ -1,87 +1,95 @@
-/* SAWPD shell — Wowww-inspired dark craft.
-   Black canvas, bone CTAs, muted chrome, iridescent accents via gradients in pages.
+/* SAWPD shell — Envato Soft Serve.
+   Cream canvas, green CTAs, ink text, jalapeño/gum accents.
    Shared by landing, auth, reset, legal, admin, and the signed-in app.
    No box-shadow on chrome; hover changes colour only. */
 :root {
-  --brand: #E5E6DD;
-  --brand-hi: #FFFFFF;
-  --brand-press: #C8C9C0;
+  --soft-serve: #F5F0E6;
+  --cream: #FFFEF8;
+  --green: #86E01A;
+  --green-hi: #9AF03A;
+  --jalapeno: #0E3D2C;
+  --gum: #5B2A8C;
+  --peach: #FFC89A;
+  --lemon: #E8FF6B;
+  --brand: #86E01A;
+  --brand-hi: #9AF03A;
+  --brand-press: #6BC000;
   --brand-ink: #0A0A0A;
-  --brand-soft: rgba(229, 230, 221, 0.08);
-  --brand-line: #454A53;
-  --brand-deep: #8C99A1;
-  --head: #E5E6DD;
-  --ink: #E5E6DD;
-  --soft: rgba(229, 230, 221, 0.08);
-  --line-b: #454A53;
-  --deep: #8C99A1;
-  --frame: #000000;
-  --frame-2: #0C0D10;
-  --frame-text: #E5E6DD;
-  --frame-dim: #8C99A1;
-  --frame-line: #2A2C31;
-  --bg: #000000;
-  --card: #0C0D10;
-  --muted: #141518;
-  --line: #2A2C31;
-  --line-2: #3A3D44;
-  --text: #E5E6DD;
-  --dim: #8C99A1;
-  --faint: #5A616A;
-  --good: #B6FF4A;
-  --good-soft: rgba(182, 255, 74, 0.12);
-  --bad: #FF6B6B;
-  --bad-soft: rgba(255, 107, 107, 0.14);
-  --live: #FF6AD5;
+  --brand-soft: rgba(134, 224, 26, 0.16);
+  --brand-line: #0E3D2C;
+  --brand-deep: #4A5248;
+  --head: #0A0A0A;
+  --ink: #0A0A0A;
+  --soft: rgba(10, 10, 10, 0.06);
+  --line-b: rgba(10, 10, 10, 0.14);
+  --deep: #4A5248;
+  --frame: #F5F0E6;
+  --frame-2: #FFFEF8;
+  --frame-text: #0A0A0A;
+  --frame-dim: #4A5248;
+  --frame-line: rgba(10, 10, 10, 0.12);
+  --bg: #F5F0E6;
+  --card: #FFFEF8;
+  --muted: #EFE8DA;
+  --line: rgba(10, 10, 10, 0.12);
+  --line-2: rgba(10, 10, 10, 0.2);
+  --text: #0A0A0A;
+  --dim: #4A5248;
+  --faint: #7A8478;
+  --good: #86E01A;
+  --good-soft: rgba(134, 224, 26, 0.18);
+  --bad: #C62828;
+  --bad-soft: rgba(198, 40, 40, 0.12);
+  --live: #E5323F;
   --r-lg: 16px;
   --r: 12px;
   --r-sm: 8px;
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font: "Outfit", "DM Sans", "Segoe UI", system-ui, sans-serif;
   --display: "Anton", Impact, sans-serif;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-/* Bencho blocks read --bencho-* (mapped to the same dark palette). */
+/* Bencho blocks — light Soft Serve aliases (avoid bone-on-cream fields). */
 :root {
   --bencho-font-ui: var(--font);
   --bencho-bg: var(--bg);
   --bencho-board: var(--bg);
-  --bencho-card: var(--muted);
+  --bencho-card: var(--card);
   --bencho-surface: var(--muted);
-  --bencho-surface-2: #1A1C20;
-  --bencho-surface-3: #22252A;
-  --bencho-ink: var(--text);
-  --bencho-ink-rgb: 229, 230, 221;
-  --bencho-ink-2: #D2D3CC;
-  --bencho-ink-3: #B4B7B0;
-  --bencho-ink-4: #8C99A1;
-  --bencho-ink-5: #5A616A;
-  --bencho-on-ink: #0A0A0A;
-  --bencho-on-ink-rgb: 10, 10, 10;
-  --bencho-slab: var(--text);
-  --bencho-on-slab: #0A0A0A;
-  --bencho-slab-dark: #E5E6DD;
+  --bencho-surface-2: #E8E0D0;
+  --bencho-surface-3: #DDD4C2;
+  --bencho-ink: #0A0A0A;
+  --bencho-ink-rgb: 10, 10, 10;
+  --bencho-ink-2: #1F1F1F;
+  --bencho-ink-3: #4A5248;
+  --bencho-ink-4: #6B7468;
+  --bencho-ink-5: #8A9286;
+  --bencho-on-ink: #FFFEF8;
+  --bencho-on-ink-rgb: 255, 254, 248;
+  --bencho-slab: #0A0A0A;
+  --bencho-on-slab: #FFFEF8;
+  --bencho-slab-dark: #0A0A0A;
   --bencho-fill-slab: var(--card);
-  --bencho-fill-on: var(--text);
-  --bencho-fill-on-rgb: 229, 230, 221;
+  --bencho-fill-on: #0A0A0A;
+  --bencho-fill-on-rgb: 10, 10, 10;
   --bencho-pane: var(--card);
-  --bencho-pane-edge: rgba(229, 230, 221, 0.1);
-  --bencho-pane-thumb: rgba(229, 230, 221, 0.08);
-  --bencho-inlay: rgba(255, 255, 255, 0.04);
-  --bencho-inlay-hi: rgba(229, 230, 221, 0.1);
-  --bencho-elev-rgb: 12, 13, 16;
-  --bencho-glass-rgb: 12, 13, 16;
-  --bencho-shadow-rgb: 0, 0, 0;
-  --bencho-wash: 0.08;
-  --bencho-pick: #46E0FF;
-  --bencho-signal: #46E0FF;
-  --bencho-focus: #46E0FF;
+  --bencho-pane-edge: rgba(10, 10, 10, 0.12);
+  --bencho-pane-thumb: rgba(10, 10, 10, 0.08);
+  --bencho-inlay: rgba(10, 10, 10, 0.04);
+  --bencho-inlay-hi: rgba(10, 10, 10, 0.08);
+  --bencho-elev-rgb: 255, 254, 248;
+  --bencho-glass-rgb: 245, 240, 230;
+  --bencho-shadow-rgb: 10, 10, 10;
+  --bencho-wash: 0.06;
+  --bencho-pick: #5B2A8C;
+  --bencho-signal: #86E01A;
+  --bencho-focus: #5B2A8C;
   --bencho-ok: var(--good);
-  --bencho-ember: #FF6AD5;
+  --bencho-ember: #E5323F;
 }
 
-/* Shared chrome bits used on public pages */
+/* Shared chrome bits */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -90,26 +98,26 @@
   height: 44px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid var(--line-2);
+  border: 2px solid var(--ink);
   background: var(--card);
   color: var(--text);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 15px;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.btn:hover { background: var(--muted); border-color: var(--line-2); }
+.btn:hover { background: var(--ink); color: var(--cream); }
 .btn.primary {
   background: var(--brand);
-  border-color: var(--brand);
+  border-color: var(--ink);
   color: var(--brand-ink);
 }
-.btn.primary:hover { background: var(--brand-hi); border-color: var(--brand-hi); color: var(--brand-ink); }
-.btn.dark { background: var(--text); border-color: var(--text); color: var(--brand-ink); }
-.btn.dark:hover { background: var(--brand-hi); border-color: var(--brand-hi); }
+.btn.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--brand); }
+.btn.dark { background: var(--ink); border-color: var(--ink); color: var(--cream); }
+.btn.dark:hover { background: var(--jalapeno); border-color: var(--jalapeno); color: var(--cream); }
 .btn.sm { height: 38px; padding: 0 14px; font-size: 14px; }
 .btn.lg { height: 52px; padding: 0 26px; font-size: 16px; }
 .btn:disabled { opacity: .5; cursor: default; }
@@ -124,13 +132,53 @@
   height: 46px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid var(--line-2);
-  background: var(--card);
+  border: 2px solid var(--ink);
+  background: #fff;
   font: inherit;
   color: var(--text);
   outline: none;
   transition: border-color .15s ease, background-color .15s ease;
 }
-.input-shell:hover { border-color: var(--line-2); }
-.input-shell:focus { border-color: var(--brand); }
+.input-shell:hover { background: var(--soft-serve); }
+.input-shell:focus { border-color: var(--gum); background: #fff; }
 .input-shell::placeholder { color: var(--faint); }
+
+/* Wordmark logo — Anton SAWPD + green spark */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display, Anton, Impact, sans-serif);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+.brand-mark i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #86E01A;
+  border: 2px solid currentColor;
+  display: inline-block;
+  flex: none;
+  animation: brand-spark 1.4s ease-in-out infinite;
+}
+.brand-mark.sm { font-size: 22px; gap: 7px; }
+.brand-mark.sm i { width: 8px; height: 8px; }
+.brand-mark.lg {
+  font-size: clamp(26px, 3.5vw, 38px);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.brand-mark.lg i { width: 12px; height: 12px; }
+@keyframes brand-spark {
+  50% { transform: scale(1.3); background: #E8FF6B; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark i { animation: none; }
+}
